@@ -2,17 +2,101 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.416",
-      "build": 470,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.416/COS-Control-macOS-arm64-0.5.416.zip",
-      "sha256": "091b7085289ac9dcf54f0da74f90b72079bbd52fec90ecf78864450805e2abfc",
+      "version": "0.5.429",
+      "build": 483,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.429/COS-Control-macOS-arm64-0.5.429.zip",
+      "sha256": "fb543a80fc2c248d06cb1967640c0347b2c918e5bdc89f3fcc1b037a0fd08120",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.71",
-      "publishedAt": "2026-11-22T20:52:04Z",
-      "notes": "Attach files from your Mac in Sessions and COS Messages, and queue files for a busy agent. Pairs with server 7.0.71.",
+      "serverTarget": "7.0.107",
+      "publishedAt": "2026-11-28T19:25:28Z",
+      "notes": "Start a Claude or Codex session from Sessions, preview the photos and videos you send, and edit, cancel or steer queued follow-ups. Pairs with server 7.0.107.",
       "whatsNew": {
-        "summary": "Attach files from your Mac in Sessions and COS Messages, and queue files for a busy agent. Pairs with server 7.0.71.",
+        "summary": "Control recognizes the phone approval pages served by server 7.0.107. Plus everything in 0.5.428, including Astra and Sol usage costs.",
         "sections": [
+          {
+            "title": "0.5.429",
+            "items": [
+              "Control recognizes the phone approval pages served by server 7.0.107."
+            ]
+          },
+          {
+            "title": "0.5.428",
+            "items": [
+              "Usage records the API-equivalent cost of new GPT-6.2 Astra and Sol sessions, including cached input and long prompts."
+            ]
+          },
+          {
+            "title": "0.5.427",
+            "items": [
+              "Start a Claude or Codex session from Sessions. Choose an assistant, write the first message, and open the resulting thread.",
+              "Control recognizes the phone approval pages served by server 7.0.93."
+            ]
+          },
+          {
+            "title": "0.5.426",
+            "items": [
+              "Control recognizes the phone approval pages served by server 7.0.92.",
+              "Sessions and Messages size the reply field for your current page scale and follow the visible area when the keyboard opens."
+            ]
+          },
+          {
+            "title": "0.5.425",
+            "items": [
+              "Open the running session or its HTML preview from the Today brief. When several sessions are active, choose one by name.",
+              "Find queued follow-ups and your own sent messages more easily in Sessions.",
+              "Open an HTML page from its title and host in Messages.",
+              "Control recognizes the phone approval pages served by server 7.0.91."
+            ]
+          },
+          {
+            "title": "0.5.424",
+            "items": [
+              "In Messages, drag the center divider to give Recent messages or the conversation more room. Your split returns when you exit full screen."
+            ]
+          },
+          {
+            "title": "0.5.423",
+            "items": [
+              "Jump to latest, Full screen, and Exit full screen are easier to tap in Messages on the Duo, including in long conversations."
+            ]
+          },
+          {
+            "title": "0.5.422",
+            "items": [
+              "Scroll Recent messages and the COS conversation independently on the unfolded Duo. In Sessions, edit or cancel a queued message, or steer the first one into a running Claude turn when available."
+            ]
+          },
+          {
+            "title": "0.5.421",
+            "items": [
+              "Preview screenshots from Sources in Sessions. The unfolded Duo Home Screen app can use the status-bar area."
+            ]
+          },
+          {
+            "title": "0.5.420",
+            "items": [
+              "Open the pages cited in COS Messages from the reply or its Sources list on the web."
+            ]
+          },
+          {
+            "title": "0.5.419",
+            "items": [
+              "Queue a message in a working Codex thread with one tap.",
+              "On the Duo, a first-send confirmation for an idle open session takes the place of the reply box."
+            ]
+          },
+          {
+            "title": "0.5.418",
+            "items": [
+              "The reply field and Send stay in the visible part of the screen as the Sessions layout changes."
+            ]
+          },
+          {
+            "title": "0.5.417",
+            "items": [
+              "The Sessions reader fills the available height. In Usage, the navigation stays visible as you scroll."
+            ]
+          },
           {
             "title": "0.5.416",
             "items": [
@@ -52,120 +136,150 @@
             ]
           },
           {
-            "title": "Compare plans in Sessions",
+            "title": "0.5.411",
             "items": [
-              "Open Sessions → Usage → Compare plans to see each provider’s reported plan use, reset and forecast. Select a provider for the chart.",
-              "Codex shows one estimated limit time across the list and detail. Cursor shows its pace per day. Stale and unavailable readings are labeled.",
-              "The plan-use line starts on in Sessions. You can hide it per browser.",
-              "Control supports phone enrollment and approval key changes with server 7.0.68."
+              "In Sessions, open Usage and select a provider to see its reported plan use, forecast and reset time.",
+              "The Codex comparison and forecast use the same estimated limit time. Cursor shows plan usage per day.",
+              "Use the optional plan-use line in Sessions to open the comparison.",
+              "Control recognizes server 7.0.68 when you enroll a phone or manage its approval key."
             ]
           },
           {
-            "title": "Messages on your phone",
+            "title": "0.5.410",
             "items": [
-              "Tap Latest in the pinned COS Messages header to reach the newest reply, even with the reply box collapsed.",
-              "On the folded Duo, long threads keep the side rail visible. Tap the pencil above Back to reopen the reply box.",
-              "Resize the reply area in Messages, Today’s session sheet, Work chat and Meeting Ask for live and saved meetings. The pinned COS thread and individual Messages remember their height on this device."
+              "In the pinned COS conversation on your phone, tap the down arrow in the Messages header to jump to the newest reply.",
+              "Use phone enrollment and approval key management with server 7.0.66.",
+              "The setup guide refreshes the Permissions badge when you return from System Settings."
             ]
           },
           {
-            "title": "Phone approvals and Sessions",
+            "title": "0.5.409",
             "items": [
-              "With phone approvals enabled and a phone enrolled, COS returns to the originating chat after confirming a verified message was sent or queued. If delivery is uncertain, check that chat before retrying.",
-              "Pair this app with server 7.0.66 for phone enrollment and approval-key changes. The app also recognizes the pins for servers 7.0.63 through 7.0.65.",
-              "In an available HTML design preview in Sessions, use Add to reply to draft feedback or Return to chat to close the review.",
-              "For interactive checklists in supported Sessions replies, turn on the experimental Show result cards setting, which starts off in each browser. Checkmarks are saved and Share progress puts them in the composer.",
-              "The Mac setup guide rechecks the Permissions badge when you open it or return from System Settings."
+              "Use phone enrollment and approval key management with server 7.0.65.",
+              "In Control Web on the folded Duo, tap the pencil above Back to reopen a collapsed reply box."
             ]
           },
           {
-            "title": "Custom session pets",
+            "title": "0.5.408",
             "items": [
-              "Choose Install sprite pack in Settings, Pet and appearance, under Session pet, Advanced. Control activates the new pack after all its states load. If installation fails, the current pack stays active.",
-              "On earlier Mac versions, including 0.5.397 and 0.5.405, use Choose beside each state. The older folder installer can remove other local Control data."
+              "Use phone approvals with server 7.0.64 or the previous 7.0.63 release."
             ]
           },
           {
-            "title": "Phone approvals",
+            "title": "0.5.407",
             "items": [
-              "This Mac build includes the signer pins needed to enroll a phone or replace the Mac approval key with server 7.0.62. Existing enrollment carries forward with the update.",
-              "Phone approvals are off by default. Turning them on requires Touch ID on the Mac. A newly registered Mac approval key has a 24-hour waiting period."
+              "Control recognizes server 7.0.63 when you enroll a phone or change the Mac approval key."
             ]
           },
           {
-            "title": "Sessions and Messages in Control Web",
+            "title": "0.5.406",
             "items": [
-              "Tap an available file in Sources to open the shared viewer. The same session file permissions apply.",
-              "All messages opens the full list. Mark all read confirms the result and preserves items waiting for your reply.",
-              "Today and Sessions show the latest known session state. Working sessions on Today have an animated COS mark that respects Reduce Motion.",
-              "Experimental file result cards are off by default in each browser. Turn them on to see a file an assistant created or edited."
+              "Install a custom session pet pack from a folder or its manifest. Control checks the images before switching to the new pack and keeps your current pet if installation fails."
             ]
           },
           {
-            "title": "Amber look",
+            "title": "0.5.405",
             "items": [
-              "Amber is the default look. Switch back to Espresso in Settings, General, App, Look. The choice applies when you leave Settings and is never sent or counted.",
-              "The session pet keeps its own colours in both looks, and the dictation pill and card on it use the pet's colours. Four parts it shares with other views still follow the look."
+              "With server 7.0.60, 7.0.61, or 7.0.62, you can enroll a new phone and manage the Mac's approval key while phone approvals are on."
             ]
           },
           {
-            "title": "Your sessions",
+            "title": "0.5.404",
             "items": [
-              "Typing in a long COS chat is faster: a keystroke redraws only the message box.",
-              "Open result opens the session that replied, with the way back to the chat. An older card that does not name its session opens the Sessions list.",
-              "A live meeting link in a COS answer opens that meeting in Meetings, never a browser, after COS checks the meeting is still live.",
-              "The COS mark on the Activity rail moves while a session works, and rests when the window is hidden, the screen locks or Reduce Motion is on."
+              "With server 7.0.59, this update lets you enroll a new phone and manage the Mac's approval key while phone approvals are on."
             ]
           },
           {
-            "title": "Usage",
+            "title": "0.5.403",
             "items": [
-              "Usage reads again when its window comes back into view, at most once a minute, and once just after a pause or limit ends. It does not poll on a timer.",
-              "Claude CLI and Claude Desktop are their own rows. An ended pause reads \"Pause over\", and a kept reading names its day."
+              "The session pet looks the way it did before Amber, in Amber and in Espresso: the line around its status bar is faint again, and its built-in figure is gold again.",
+              "The dictation pill and card on the pet and on the Dock pill keep those colours too. The Dictation pane still follows your look."
             ]
           },
           {
-            "title": "0.5.397: Shared COS chat",
+            "title": "0.5.402",
             "items": [
-              "With Drop it on, Mac and Control Web show the same saved COS thread, older history, day markers and whole retained answers. Chats sent here stay apart from numbered Messages.",
-              "Scroll back to read, then choose Jump to latest. After jumping, scrolling back pauses following again. Failed or interrupted turns can be retried explicitly."
+              "Amber is the new look: warmer colours across Activity and Settings, the same as COS Control Web.",
+              "Prefer the earlier look? Choose Espresso in Settings, General, App, Look, or in classic Settings. It takes effect when you leave Settings. The choice stays on this Mac and is never sent anywhere.",
+              "Typing in a long COS chat is faster: the message box and the conversation now update on their own.",
+              "Usage stays current: it reads again when you come back to it, says which day a reading is from, and shows when a pause or limit has ended.",
+              "The COS mark at the top of the Activity rail moves while work is running and rests otherwise. Reduce Motion keeps it still.",
+              "A link to a live meeting in a COS answer opens that meeting in the app, and says so if it has ended.",
+              "Works with server 7.0.55, and still with server 7.0.54, 7.0.53, 7.0.52, 7.0.51 and 7.0.50."
             ]
           },
           {
-            "title": "0.5.397: Plan pacing",
+            "title": "0.5.401",
             "items": [
-              "Usage adds a closed row for the tool closest to its plan limit. Open it for the reported percentage, reset time and a labelled pace estimate. Missing readings show no number.",
-              "Opening Usage and Refresh read only when old enough. Cursor plan usage requires a separate opt-in, may ask for Keychain access and is never read by the background timer. Token history and API-value estimates stay separate."
+              "Open result on a COS chat card opens the session that replied, and Back to the COS chat returns you. Before, the button did nothing on the Mac.",
+              "A Reply ready card is headed by its session's name when your session list has it. The line under it still says which agent replied.",
+              "Typing in the COS chat is faster: it no longer rebuilds the whole conversation on every key, and an open chat skips refreshes that changed nothing.",
+              "Works with server 7.0.52, and still with server 7.0.51 and 7.0.50."
             ]
           },
           {
-            "title": "0.5.397: Your phone",
+            "title": "0.5.400",
             "items": [
-              "Phone sign-in QRs and copied links prefer trusted HTTPS with the matching valid certificate and listening HTTPS server. Address updates preserve the code expiry; older servers keep HTTP fallback.",
-              "Optional phone pings need both server push gates and each phone opting in. Tests do not enable real notifications. Words are off by default, with an explicit first-line option. Ordinary pings use the existing quiet hours and interruption limits; reminders you explicitly schedule can arrive at their chosen time. The Mac must be awake and online.",
-              "Session reply pings cover Claude, Codex and Cursor turns. After updating, choose Install hooks or Reinstall hooks in Sessions and enable the session notification category, which is off by default. A reply being ready does not mean the whole task succeeded. Session pings open Sessions; message pings open their COS message, while mixed updates stay in Messages. Phone approval authority is not enabled, and this Control build cannot turn it on."
+              "If turning phone approvals on fails, the phone you already enrolled stays enrolled. Control now refuses to turn them on again while they are on.",
+              "Updating the COS server keeps your phone approvals setting as it was.",
+              "Control accepts the new look of the phone approval page in server 7.0.51, and still works with server 7.0.50."
             ]
           },
           {
-            "title": "0.5.397: Also since Control 0.5.389",
+            "title": "0.5.399",
             "items": [
-              "Reply from a numbered message reader with model and effort choices. Back retraces your route. Meetings and Work’s meeting picker scroll past their calendar in a small window.",
-              "The glasses connection card gives a code to type. Phone sign-in and the Tailscale download keep their own QRs. COS Glasses remains 6.11.681."
+              "Phone enrollment refreshes while Settings is open, with a Check again action when you need it.",
+              "The Mac verifies the phone approval page through its Tailscale address before offering Touch ID enrollment."
             ]
           },
           {
-            "title": "Server 7.0.27",
+            "title": "0.5.398",
             "items": [
-              "Sessions in Control Web is one screen: the list and the conversation scroll by themselves, a session opens at its newest turn, and Send stays in view however many files you attach.",
-              "A new Sessions list: Needs you, Working now, Pinned, your folders, then by day, reaching 30 days. Rows move only when the list is at rest. Move to folder, Pin and Rename from a row's menu.",
-              "A note queued to a busy session goes the first moment the session is really idle, and says why it waits.",
-              "Control Web shows the COS mark at once when you open it, and before the app on a reopen.",
-              "A question a Claude session ends its turn with shows as waiting on your glasses, Control Web and COS Control once your Mac has been idle, and you can answer it there. Your answer reaches the session as a message from COS. COS_TURN_END_ASKS=0 turns it off.",
-              "Control Web stops zooming in and out on the phone: double-tap zoom is off, and on iPhone and iPad the page stays at its normal scale. In the Home Screen app pinch zoom no longer works; in a Safari tab it still does.",
-              "Control Web: a sign-in renews while you use it, up to 30 days. Sign out every browser ends every sign-in at once, including pages already open and sign-in links and codes made before it.",
-              "A session waiting on a question shows the first 80 characters of it on every device. COS_WAITING_QUESTION_WORDS=0 turns that off.",
-              "On the first start after this update, every unread item in the COS inbox is marked read; from then on the Messages badge counts only what is new.",
-              "With the model-written Today summary on, it is rewritten less often and stops jumping while you read it."
+              "Phone approvals stay off until you choose a phone, agree to the exact public certificate name and authorize it with Touch ID on this Mac. Requires the matched server 7.0.50 and an existing mature Mac approval key.",
+              "Turning phone approvals off removes phone authorizations immediately; its server restart waits for running work. Ordinary phone sign-in and reply notifications keep their existing settings.",
+              "Complete phone enrollment and try an approval on your iPhone before relying on phone approvals."
+            ]
+          },
+          {
+            "title": "0.5.397",
+            "items": [
+              "With server 7.0.49, session reply notifications open Sessions; message notifications open their COS message. They require phone notification opt-in and the corresponding notification categories to be enabled. Both stay off by default."
+            ]
+          },
+          {
+            "title": "0.5.396",
+            "items": [
+              "Phone sign-in QRs use the secure address when your server has trusted HTTPS ready.",
+              "An open phone sign-in card refreshes its QR after the server version changes.",
+              "With server 7.0.48, session notifications open Sessions and message notifications open their COS message."
+            ]
+          },
+          {
+            "title": "0.5.395",
+            "items": [
+              "Read the shared COS conversation, load earlier messages, expand full answers, and retry interrupted asks on supported servers. Model and effort choices are remembered.",
+              "Jump to latest takes you to the bottom of the COS chat.",
+              "Usage shows plan use against elapsed time, with reset dates and pace estimates when the server has the required data.",
+              "Answers to session questions stay tied to the question you saw. If the session has moved on, your words remain available."
+            ]
+          },
+          {
+            "title": "0.5.393",
+            "items": [
+              "Meetings scrolls as one page, so the day's meetings are always reachable below the calendar, even in a small window. Work's Review a meeting picker scrolls the same way.",
+              "Connect your glasses: the card shows the code to type and no QR, so the only QRs COS Control draws are for your phone's Camera. Under the code: This code is typed, not scanned.",
+              "Until a phone is paired, the glasses rows say to install the Even Realities app, add COS Glasses from Even Hub, and type the code there, with a Get COS Glasses link. The Devices card has that one link."
+            ]
+          },
+          {
+            "title": "0.5.392",
+            "items": [
+              "Reply to a message from the message reader. Pick the model (Opus first) and, where the server offers it, the effort. Replies share Today's limits: 20 runs a day, and a 15-minute pause after 3 failed runs.",
+              "Back goes the way you came, up to 30 steps, and closes an open detail first. After a jump, a trail of the earlier steps shows in the toolbar, each one a link back.",
+              "In the message reader and archive chats, your words and COS's answer sit on opposite sides.",
+              "Meetings opens on today, ringed, with one tap to the latest earlier day that has meetings. Speakers' buttons read Copy summary and Copy full, and say Copied.",
+              "Connect your glasses with one 14-character code, shown large with Copy. The phone can paste it and connect on its own; nothing connects until you click Allow.",
+              "Update Server says up to date instead of reinstalling, and Run checks warns when Claude's sign-in has expired. The phone row says your phone, not iPhone."
             ]
           },
           {
@@ -235,80 +349,97 @@
             ]
           },
           {
-            "title": "0.5.380 / server 7.0.7",
+            "title": "0.5.380",
             "items": [
-              "Sessions on Mac shows file and image cards beside their turns. Click for Quick Look; cached copies are removed when closed or you leave. Control Web adds cards for local file links, readable document viewers and previews that fit the visible phone area. Cursor prompt/tool images are excluded.",
-              "Today home and the separate Sonnet summary stay opt-in. Summaries per day allows 1 to 100, default 100. Recording, daily caps and failure pauses still apply. Refresh keeps incomplete reads visible; reconnect can request a summary immediately within its spacing limit.",
-              "Choose calendars explicitly. No usable access or selection keeps the previous source; Turn off removes the snapshot and returns to it. Declined events stay out of prep suggestions and the upcoming count.",
-              "Live web session updates have polling fallback. Phone composers fit the keyboard and remove obsolete bottom space; Back to sessions returns to the list. Only text-only supported busy Claude messages may land at the next tool step; Codex, Cursor and files wait for the turn to end.",
-              "Memories counts only items needing a decision, with low-confidence suggestions in Learning. Work plans remain proposals until Work Send. Prep needs Add prep to this meeting for the selected live recording and later edits require re-add. Physical Duo acceptance remains unverified; no phone approval authority, speaker-profile or cleanup setting changes."
+              "Sessions shows the files and images a session made, under the reply that made them: pictures it sent or looked at, files it sent, and files it linked to.",
+              "Click a card to open it with Quick Look. COS fetches a copy only you can read through the COS server and deletes it when Quick Look closes.",
+              "A file whose name says it may hold secrets never opens. A file that is gone, or outside the session's folder, says so.",
+              "Cards follow “Show session files, screenshots and images” in Settings, Privacy, on COS Control Web. When it is off, Sessions shows no cards and fetches nothing.",
+              "Linked files need COS server 7.0.5 or later. Pictures and sent files also show with earlier COS servers that have the session files switch; with an older one Sessions shows no cards, as before.",
+              "Settings, Activity home: Summaries per day sets how many Today summaries COS may write a day, from 1 to 100. It starts at 100.",
+              "When COS reconnects after it could not read your sessions, Today asks for a fresh summary right away, once.",
+              "Messages and the Drop it COS chat: numbered lists in a COS answer now sit on their own lines, as on COS Control Web. Copy answer and Copy turn still copy the answer exactly as COS wrote it.",
+              "Sessions: a link to a file on your Mac reads as the file’s name or the link’s words, not a folder path, and its card shows under the reply.",
+              "Settings, Sessions: Extra folders for previews lists the folders a session’s files may also open from. Add a project folder or remove one. It starts empty."
             ]
           },
           {
-            "title": "Server 6.99.33 / Control 0.5.377",
+            "title": "0.5.379",
             "items": [
-              "Today session panels follow the visible viewport above keyboards, hardware-keyboard strips and browser bottom bars at folded and unfolded widths. The header folds for the larger keyboard. The backdrop extends to the bottom while reply controls stay in view; attachment chips scroll in a capped tray.",
-              "Opening Other reveals its field again after the keyboard rises. Question picks and Other text survive a reload in this tab. In session and question reply boxes, Return adds a newline on touch; Command-Return or Control-Return sends. A desktop keyboard with a fine pointer keeps Return to send. Text composition never sends.",
-              "A failed connection or timed-out read marks the Mac as not answering in the rail, session panel and waiting question controls. A hung question read gives up after 15 seconds and polling continues. Any HTTP response restores connected status; a timed-out write alone does not mark the Mac down.",
-              "Session state changes use the Mac clock. Desktop pet counts still exclude delegated Codex children and browser rows refresh and deduplicate; counts can briefly differ while refreshing. Today shows Not sent with a refused or expired message reason; recover in Sessions. Weather sits under Today’s date even with no next meeting.",
-              "The existing Control 0.5.377 build 431 download is unchanged. This includes private 6.99.30 layout work, not the separate 6.99.31 phone-approval work. Physical Duo Safari and Comet acceptance remains unverified; automated emulation is the layout evidence. No phone-key enrollment, web approval authority or Philippine calendar feature. Prep carryover remains explicit, the staged Work bridge remains inactive, and transcription-cleanup and live-cue settings stay unchanged."
+              "Today shows the summary COS writes about your sessions, the same one COS Control Web shows, with when it was updated.",
+              "Refresh reads everything on Today again and asks for a new summary, at most every 30 seconds. If the daily limit is reached, a meeting is recording or COS is updating, Today says so.",
+              "Settings, Activity home has the switch “Write the Today summary with a model”, the same one COS Control Web shows. When it is off, or the COS server is older, Today keeps its own headline.",
+              "Work items waiting on your answer or review appear in Today and Work again, dated by when they started waiting, and Work handoffs still in flight show in Needs you so you can check on them. One you already answered in its session leaves the list. If COS cannot read them, Today says so instead of calling you caught up. A COS server without Work’s list no longer stops Today from settling.",
+              "Memories, To review: only items that need a decision are counted, and Today’s “Next 7 of N” counts the same way COS Control Web does. Suggested rules still under their confidence bar sit in a calm Learning group.",
+              "Held voices: if one row from the server cannot be read, Speakers shows an error instead of quietly leaving it out. Leaving Speakers for Today no longer leaves voices stuck loading.",
+              "Sessions: if the COS server does not answer, Today says it could not read your sessions instead of waiting forever, and keeps trying. After a quick relaunch with the pet on, Today reads your sessions again on its own.",
+              "The summary also hears how many sub-agents each session is running. If one session row from the server cannot be read, Today uses your saved session list rather than a partial one, and the pet keeps finished sessions until COS has read the full list.",
+              "Today says some of it could not update when a calendar, job or routine read fails, and Work reads give up after a few seconds instead of hanging.",
+              "Calendars: picking no calendar no longer reads as an empty day, add-only calendar access keeps your previous calendar source, and Turn off cannot be undone by a refresh in flight. Turn off returns COS to the calendar source it used before.",
+              "Calendar attendees keep display names only; an email address in the name field is dropped."
             ]
           },
           {
-            "title": "0.5.377 / server 6.99.29",
+            "title": "0.5.378",
             "items": [
-              "Today session replies stay above the phone keyboard, including wide layouts. The closed-keyboard sheet reaches the bottom edge. Back to sessions and browser Back return to the pet list. These layouts were checked in emulation; physical Duo Safari acceptance remains unverified.",
-              "Session panels show images Claude or Codex produced inside their workspace. Desktop pet discovery excludes delegated Codex children; browser pet rows refresh and deduplicate. Session badges and controls share one state.",
-              "Refused or expired parked messages keep their reason and recovery in Sessions. If a message parked from Today is refused, open Sessions to recover; Today does not yet offer that recovery. Background video compression alone no longer refuses a parked attachment.",
-              "Control includes a staged Work transfer helper with verified copies and retry checks. It remains inactive until matching server ownership, retention and importer-capability checks are available. This release does not enable browser Work attachments end to end or pre-planner file access.",
-              "Prep notes and ready files reach live Ask and saved review only after Add prep to this meeting for the selected live recording. Later edits require another explicit add. Interrupted binding can retry its saved revision with an applied receipt.",
-              "Control Web messages remain requests, not verified approval to publish or install. No phone-key enrollment is enabled. Transcription-cleanup and live-cue settings stay unchanged; no glasses package is promoted."
+              "Settings, Activity home, Calendars: choose Connect and allow calendar access, then tick the calendars that count. None are ticked until you do.",
+              "Next up and Today use your real day from every account in macOS Calendar. Declined meetings, all-day items and shared family travel are left out.",
+              "The calendar stays on this Mac in a file only you can read. Meeting notes are never saved. Turn it off any time; COS stops using it at once.",
+              "Today's calendar needs the matching COS server update."
             ]
           },
           {
-            "title": "Server 6.99.25",
+            "title": "0.5.377",
             "items": [
-              "Mobile recording controls have larger touch targets and prep suggestions fit narrow screens. Carryover still requires explicitly adding saved prep to the selected live recording.",
-              "Browser Today opens actionable panels. Work chat prepares plans for review and sends through the Mac; a receipt confirms dispatch. Memories now has a native browser pane.",
-              "The optional pet picker applies to this browser. Opening its OpenPets gallery fetches artwork from openpets.dev through your server.",
-              "Known limits: Work chat history stays in the browser, and Control 0.5.376 may call a web plan From glasses. Transcription-cleanup and live-cue choices stay unchanged."
+              "The desktop pet no longer adds delegated Codex child sessions as extra running sessions. Its session list follows the parent conversations you work in."
             ]
           },
           {
             "title": "0.5.376",
             "items": [
-              "Prep me opens a draft for notes and files. Click Prep to start the brief; follow-ups stay in the same prep conversation. Your ordinary COS chat draft stays separate.",
-              "Choose a saved prep and use Add prep to this meeting for a specific live recording. Its saved notes and files become available to live Meeting Ask and saved review. This is an explicit action, not automatic calendar matching.",
-              "Interrupted sends keep their request identity for status lookup and retry. File conflicts preserve unsent edits, and a missing receipt does not silently start another request.",
-              "Pairs with COS server 6.99.20. That server fixes Prep discovery for this Control build; 6.99.19 does not. Prep works even when Drop it is off."
+              "Prep me opens a draft where you can add context and files before asking. Leave the notes empty to use the standard prep brief.",
+              "Follow up in the same prep conversation. Your ordinary COS chat draft stays separate.",
+              "Choose Add prep to this meeting to copy the saved notes and files into a specific live recording. That snapshot stays available when you review the saved meeting.",
+              "If saving or sending is interrupted, COS keeps the request and its files available for status checks and an explicit retry.",
+              "Requires a matching COS server with meeting prep support. Files are attached to a recording only when you choose to add the prep."
             ]
           },
           {
             "title": "0.5.375",
             "items": [
-              "Ask COS: Plan for Work lets you choose an existing Work card, prepare a proposal, and explicitly add it to the card for review.",
-              "Preparing or importing a proposal does not send assignments. Use the existing Work Send controls after reviewing it.",
-              "Changed tasks, attachments, references, servers or unavailable targets stop import so you can refresh the proposal. Planning uses the task and cached session evidence, not the full COS conversation or local file contents."
+              "Choose Plan for Work under the COS chat, select an existing Work card, and prepare a proposal. You choose whether to add it to the card's review.",
+              "Preparing a proposal and adding it to Work never send assignments. Work's existing Send controls and delivery receipts handle the next step.",
+              "If the card, its context, or a proposed session changes, COS asks you to prepare a new proposal before continuing.",
+              "Proposals use the task and cached session evidence. They do not read the full COS conversation or local attachment contents. This needs a matching COS server update."
             ]
           },
           {
             "title": "0.5.374",
             "items": [
-              "With Drop it enabled and a compatible server, Ask continues the COS conversation. New thread starts fresh; saved threads remain searchable. Older context carries forward as a short summary at the thread size limit.",
-              "Messages shows clearer question titles, two-line answer previews, model names and attachment types. The wider search and simpler pinned COS row make the list easier to scan.",
-              "The leading COS-WORK status prefix is hidden in chat and Messages previews. Work still reads the full status."
+              "The COS chat keeps one thread: each Ask continues the last one, so a follow-up like \"and the other one?\" works. When the thread gets long, the next Ask starts fresh carrying a short summary, which keeps each question from costing more and more.",
+              "New thread, beside History, starts a fresh thread. Every thread is kept on your Mac and stays searchable.",
+              "Answers in the chat and in Messages no longer start with the \"COS-WORK\" tracking line.",
+              "Messages: each row leads with what you asked, with its time on the same line, the answer under it, and one quiet line with the message number, Routine or Task, the model and any attachments.",
+              "Long asks use the row's full width instead of stopping at 57 characters, and answers whose progress lines ran together read as separate sentences. The search box is wider and Meaning sits right beside it.",
+              "The thread needs the matching COS server update. With an older server every Ask starts fresh, as before."
             ]
           },
           {
             "title": "0.5.373",
             "items": [
-              "With Drop it on, reminders and follow-ups on your drops show as Mac notifications. Clicking one opens the COS chat. Everything else lands in the chat without a notification.",
-              "Every pending reminder is also scheduled on your Mac, so it fires on time even when the server is busy. Done, Snooze, Tomorrow and the reminder time choices work from the chat.",
-              "Settings, Work and agents, COS reaching out: how often COS may interrupt, quiet hours, what it pings about, follow-ups, a weekly check-in and reminder defaults. Each change shows what the server saved.",
-              "When a drop’s Work card finishes, two notifications can show: the Work notice and the follow-up.",
-              "Dragging a file onto the Drop it box shows where it will land, after the files already attached.",
-              "Updates now ask COS Control to quit before they swap, instead of closing it by force. This takes effect from the update after this one.",
-              "Notifications and COS reaching out need COS server 6.99.11 or newer. While Drop it is off, nothing changes."
+              "An update started outside COS Control, from the command line or an install script, now asks Control to quit. Before, Control was never asked, waited 20 seconds and was closed by force.",
+              "Updates from Control's own Install button already closed by themselves and work as before.",
+              "This applies from the next update on: the copy of Control you are running now is the one that closes for this update."
+            ]
+          },
+          {
+            "title": "0.5.372",
+            "items": [
+              "COS reaching out: with Drop it on, reminders and follow-ups on your drops now notify you on this Mac. Clicking one opens the COS chat.",
+              "Reminders fire on time even when the server is busy. Done, Snooze and Tomorrow work right in the chat.",
+              "A new Settings card, Work and agents, COS reaching out, decides what COS may interrupt you about, how often, quiet hours, a weekly check-in and your reminder defaults.",
+              "Dragging a file over the message box now shows where it will land, after the files already attached, without covering them.",
+              "Nothing changes while Drop it is off."
             ]
           },
           {
@@ -347,7 +478,7 @@
           {
             "title": "0.5.367",
             "items": [
-              "Settings, Glasses and iPhone has a new row, Open COS on your phone. Scan its QR with your iPhone camera and Safari opens COS already signed in. The QR works once, for 2 minutes, and only on your tailnet.",
+              "Settings, Glasses, phone and web has a new row, Open COS on your phone. Scan its QR with your iPhone camera and Safari opens COS already signed in. The QR works once, for 2 minutes, and only on your tailnet.",
               "Show a sign-in code gives you a short code to type on the sign-in page instead. It works once, for 5 minutes.",
               "COS makes the QR only while the row is on screen, and a new one about every 90 seconds. It needs the newer COS server: on an older one the row says to update it, and without Tailscale on this Mac it says to turn it on.",
               "The row sits first under Devices, and the glasses pairing QR now says it is for the COS Glasses app, not the iPhone Camera."
@@ -467,7 +598,7 @@
           {
             "title": "0.5.352",
             "items": [
-              "Settings opens in Activity with ten categories on the left: General, AI and accounts, Glasses and iPhone, Meetings, Dictation, Transcription and voice, Work and agents, Privacy and permissions, Pet and appearance, and System and updates.",
+              "Settings opens in Activity with ten categories on the left: General, AI and accounts, Glasses, phone and web, Meetings, Dictation, Transcription and voice, Work and agents, Privacy and permissions, Pet and appearance, and System and updates.",
               "Each category is a set of cards. The settings you rarely need sit under Advanced in each card. On this page lists the cards in the category and jumps to the one you pick.",
               "Many settings have clearer, shorter names, for example Run checks for Run Doctor and Notes folder for COS Data. Search settings (Command-F) finds a setting by its new or its old name and says where it is. Your saved preferences do not change.",
               "Command-comma, the Dock menu, the pet, the welcome window and links from other views open the new Settings at the right place.",

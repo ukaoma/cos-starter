@@ -37,8 +37,8 @@
 <script>document.documentElement.className+=' js';</script>
 <!--
   gotcos.com/control/docs · COS Control user guide for Mac.
-  Covers COS Control 0.5.416 (build 470) · server @gotcos/glasses-server 7.0.71.
-  Every claim is grounded in the 0.5.317 to 0.5.416 app source, its CHANGELOG and What's New,
+  Covers COS Control 0.5.429 (build 483) · server @gotcos/glasses-server 7.0.107.
+  Every claim is grounded in the 0.5.317 to 0.5.429 app source, its CHANGELOG and What's New,
   or copy already published on /control, /docs and /wizard.
   Recent release notes mirror the shipped facts documented in /docs.
 -->
@@ -61,7 +61,7 @@
     "name": "COS Control",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later, Apple Silicon",
-    "softwareVersion": "0.5.416",
+    "softwareVersion": "0.5.429",
     "url": "https://www.gotcos.com/control/"
   }
 }
@@ -492,7 +492,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 <aside class="docs-side" aria-label="Guide contents">
   <div class="sb-head">
     <span class="sb-title">Mac user guide</span>
-    <span class="sb-ver">Control 0.5.416</span>
+    <span class="sb-ver">Control 0.5.429</span>
   </div>
   <nav class="sb-nav" aria-label="Chapters">
     <a href="#top">Start</a>
@@ -521,14 +521,15 @@ p a.btn,.lead a.btn{text-decoration:none}
   <h1>COS Control, <span class="it goldt">from first run to fixes.</span></h1>
   <p class="lead">COS Control is the Mac companion for COS. It runs the COS server for you, puts your Claude, Codex and Cursor sessions in one place, dictates into any app, records Mac meetings and tracks Work. This guide covers every view and setting in the current release, and what to do when something looks stuck.</p>
   <div class="badges">
-    <span class="chip">Control <b>0.5.416</b> · build 470</span>
-    <span class="chip">Server <b>7.0.71</b></span>
+    <span class="chip">Control <b>0.5.429</b> · build 483</span>
+    <span class="chip">Server <b>7.0.107</b></span>
     <span class="chip">macOS 14+</span>
     <span class="chip">Apple silicon</span>
   </div>
   <div class="whatsnew" aria-labelledby="wn-h">
     <h2 id="wn-h">What&rsquo;s new</h2>
     <ul class="wn-list">
+      <li><a href="#release-429"><b>0.5.429 / server 7.0.107</b><span>Start a Claude or Codex session from Sessions, preview the photos and videos you send, and edit, cancel or steer queued follow-ups.</span></a></li>
       <li><a href="#release-416"><b>0.5.416 / server 7.0.71</b><span>Attach files from your Mac in Sessions and COS Messages, and queue files for a busy agent.</span></a></li>
       <li><a href="#release-414"><b>0.5.414 / server 7.0.70</b><span>See when each assistant replied in Sessions on your Mac.</span></a></li>
     <li><a href="#release-413"><b>0.5.413 / server 7.0.70</b><span>See the latest job milestone or decision first in Today, followed by agent updates in bullets.</span></a></li>
@@ -830,7 +831,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Prepare before the call</h3>
     <p><strong>Prep me</strong> opens a draft on Mac and COS Control Web. Add notes and up to 10 files, then press <strong>Prep</strong>. With no notes, Prep uses the default brief. Keep replying to steer the preparation; your ordinary Ask draft stays separate.</p>
     <p>When the call starts, choose <strong>Add prep to this meeting</strong> and check the title, date and context preview. This adds a frozen copy of your prep notes and ready files to that specific live recording, where Live Ask and saved review can use them. COS does not attach prep automatically by matching titles or times. Later draft edits need another explicit add. Files without readable text remain in the draft but add no text to the prompt.</p>
-    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.71</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
+    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.107</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
   </div>
 
   <div class="sub" id="view-memories">
@@ -1159,9 +1160,9 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="sec-head">
     <h2><span class="num">8.</span> Sessions</h2>
     <p class="ch-sub">Claude, Codex and Cursor chats on this Mac, in one list.</p>
-    <p class="lead">Read any agent session on this Mac and send a message into the real thread, whichever tool started it.</p>
+    <p class="lead">Read any agent session on this Mac and send a message into the real thread, whichever tool started it, or start a new Claude or Codex session.</p>
     <p><strong>Files and images.</strong> Cards appear beside their conversation turn. Click a card to open Quick Look; images load thumbnails when they appear. Closing Quick Look, opening another card or leaving the session removes its private cached copy. Missing files and secret-file refusals explain why they cannot open. The server&rsquo;s <strong>Show session files, screenshots and images</strong> switch governs the cards. In Settings, Sessions, <strong>Extra folders for previews</strong> lets you add restricted folders beyond the session&rsquo;s own project; the list starts empty. Cursor prompt/tool images are not included.</p>
-    <p><strong>Usage (Control 0.5.361).</strong> The Sessions switch has three views: Sessions, Usage and COS cost. Open Sessions, then Usage. It opens on <strong>Last 30 days</strong> and leads with API value, new tokens, all tokens, API value a day and this month so far with an estimate for the month. API value and new tokens show their change from the period before when your history reaches that far. Choose Last 7, 30 or 90 days, <strong>Last weekend</strong>, <strong>Custom dates</strong>, a month or <strong>All history</strong>, then one tool or model. Dates use the ledger&rsquo;s timezone, and a reversed custom range shows no records and asks you to correct it.</p>
+    <p><strong>Usage (Control 0.5.361).</strong> The Sessions switch has three views: Sessions, Usage and COS cost. On Control Web with server 7.0.107 or newer, the three views share one dropdown that shows the current view and lets you switch or refresh. Open Sessions, then Usage. It opens on <strong>Last 30 days</strong> and leads with API value, new tokens, all tokens, API value a day and this month so far with an estimate for the month. API value and new tokens show their change from the period before when your history reaches that far. Choose Last 7, 30 or 90 days, <strong>Last weekend</strong>, <strong>Custom dates</strong>, a month or <strong>All history</strong>, then one tool or model. Dates use the ledger&rsquo;s timezone, and a reversed custom range shows no records and asks you to correct it.</p>
     <p><strong>Plan pacing.</strong> Above the usage ledger, a closed row shows the tool closest to its reported plan limit. Open it for each tool&rsquo;s percentage, reset and labelled pace estimate. An unavailable reading never appears as zero. Opening Usage checks a reading over 10 minutes old; Refresh checks one over 2 minutes old. Cursor plan usage is separately off unless <code>COS_CURSOR_PLAN_USAGE=1</code>; it can ask for Keychain access and is never read by the background timer. This is separate from Count Cursor tokens and from the API-value ledger below.</p>
     <p><strong>The chart.</strong> One line sets it: <strong>All tokens</strong>, <strong>New tokens</strong> or <strong>API value</strong>, by tool, model or token type, per day, week or month, as stacked bars or lines. New tokens are input, output and cache writes. Weeks and months that are only partly over are lighter and stay out of the average line. Hover a bar to see what is in it. Click it, or use the arrows on the panel beside the chart, to see that period there, and <strong>Show the whole period</strong> to go back.</p>
     <p><strong>Day by day.</strong> For a period of about three weeks or more, a calendar shows every day, and each weekday row ends in that weekday&rsquo;s average. Click a day to look at it. An empty square means no logs, or no records when a tool or model is selected, which is not the same as zero. Past a year, the calendar shows the most recent weeks that fit, with a line saying so. <strong>Daily breakdown</strong> lists recorded days and sorts by date, tokens, records or API value.</p>
@@ -1188,6 +1189,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 
   <div class="sub" id="sessions-composer">
     <h3>Write into a session</h3>
+    <p><strong>Start a session</strong> (Control 0.5.429 and newer) opens a new Claude or Codex thread. Pick an available model under <strong>Assistant</strong>, write the first message and choose <strong>Start session</strong>. When the assistant reports its thread, <strong>Open session</strong> takes you to it. If no Claude or Codex model is available on this Mac, the sheet says so.</p>
     <p>Type under the transcript and press <strong>Send</strong> (<kbd>⌘Return</kbd>). The message lands in the real thread and the reply comes back in the pane. Long turns keep running after you close the window. This needs <strong>Continue sessions</strong> in Settings, Work and agents, which is on by default.</p>
     <p>On Mac and in Control Web, use the paperclip to attach a file before sending. If the agent is working, use the regular message queue. A queued message with files lands when the current turn ends. On Control Web, <strong>Queue with passkey</strong> is available for text-only messages when phone approvals are set up.</p>
     <ul>
@@ -1461,6 +1463,15 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p class="ch-sub">Recent COS Control releases, newest first.</p>
     <p class="lead">Each release also opens in What's New inside the app. The full history is in the COS Control changelog.</p>
   </div>
+    <section class="note" id="release-429"><h3>Control 0.5.429 / server 7.0.107</h3>
+    <p><strong>Start a session.</strong> Open <strong>Sessions</strong> and choose <strong>Start a session</strong>. Pick an available Claude or Codex model, write the first message and choose <strong>Start session</strong>. Once the assistant reports its thread, choose <strong>Open session</strong> to follow it. On Control Web you can also set a reasoning level, pick a supported workspace skill and add photos or files.</p>
+    <p><strong>See what you sent.</strong> On Control Web, tap a photo in a draft, a queued message or a sent turn to see it full size, and swipe through that message&rsquo;s images. Tap a video to play or scrub it in place.</p>
+    <p><strong>Queued follow-ups.</strong> Edit or cancel a queued message, or steer the first one into a running Claude turn when it can take it. Queue a message for a working Codex thread with one tap. Queued follow-ups and your own sent messages are easier to find in the list.</p>
+    <p><strong>Links and sources.</strong> Web addresses in session replies open with one tap. Open the pages a COS Messages reply cites from the reply or its <strong>Sources</strong> list, and preview screenshots under Sources in Sessions. From the Today brief, open the running session or its HTML preview.</p>
+    <p><strong>Messages and the Duo.</strong> Drag the center divider in Messages to give Recent messages or the conversation more room; your split returns when you exit full screen. Jump to latest and Full screen are easier to tap. On the Duo, you can keep typing as you fold or unfold, the reply field and Send stay in view, and the header recovers after you switch apps.</p>
+    <p><strong>Usage.</strong> On Control Web, Sessions, Usage and COS cost share one dropdown that shows the current view and lets you switch or refresh. Usage now records the API-equivalent cost of GPT-6.2 Astra and Sol sessions, including cached input and long prompts.</p>
+    <p>Control recognizes the phone approval pages served by server 7.0.107. <a href="/docs/#release-control-429">Matched server release notes</a>.</p>
+    </section>
     <section class="note" id="release-416"><h3>Control 0.5.416 / server 7.0.71</h3>
     <p><strong>Attach files.</strong> Use the paperclip in Sessions to send files, queue them for a busy agent, or include them when forking a session. Editing a queued message keeps its files. In COS Messages and replies, choose <strong>Attach files</strong> to browse your Mac.</p>
     <p><strong>Follow the conversation.</strong> Your messages appear on the right in tinted bubbles. Agent replies appear on the left with their timestamps.</p>
