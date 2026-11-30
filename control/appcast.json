@@ -2,17 +2,24 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.429",
-      "build": 483,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.429/COS-Control-macOS-arm64-0.5.429.zip",
-      "sha256": "fb543a80fc2c248d06cb1967640c0347b2c918e5bdc89f3fcc1b037a0fd08120",
+      "version": "0.5.430",
+      "build": 484,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.430/COS-Control-macOS-arm64-0.5.430.zip",
+      "sha256": "96a255f99ef44672fb6f0c38b173e2c8b8a68200395b109dd2e74dae8bcdb819",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.107",
-      "publishedAt": "2026-11-28T19:25:28Z",
-      "notes": "Start a Claude or Codex session from Sessions, preview the photos and videos you send, and edit, cancel or steer queued follow-ups. Pairs with server 7.0.107.",
+      "serverTarget": "7.0.117",
+      "publishedAt": "2026-11-30T17:51:59Z",
+      "notes": "Control Web now shows when a follow-up will queue and keeps task and answer fields usable on folded screens. Pairs with server 7.0.117.",
       "whatsNew": {
-        "summary": "Control recognizes the phone approval pages served by server 7.0.107. Plus everything in 0.5.428, including Astra and Sol usage costs.",
+        "summary": "Pairs with server 7.0.117 and its new Control Web, and new phones can sign up on it. Plus everything in 0.5.429.",
         "sections": [
+          {
+            "title": "0.5.430",
+            "items": [
+              "Pairs with server 7.0.117. Control Web gets the compact reply box everywhere, actions on the folded Duo's side rail, photo thumbnails and a viewer, and counts that follow your theme.",
+              "Control recognizes the phone approval pages served by server 7.0.117, so new phones can sign up."
+            ]
+          },
           {
             "title": "0.5.429",
             "items": [

@@ -37,8 +37,8 @@
 <script>document.documentElement.className+=' js';</script>
 <!--
   gotcos.com/control/docs · COS Control user guide for Mac.
-  Covers COS Control 0.5.429 (build 483) · server @gotcos/glasses-server 7.0.107.
-  Every claim is grounded in the 0.5.317 to 0.5.429 app source, its CHANGELOG and What's New,
+  Covers COS Control 0.5.430 (build 484) · server @gotcos/glasses-server 7.0.117.
+  Every claim is grounded in the 0.5.317 to 0.5.430 app source, its CHANGELOG and What's New,
   or copy already published on /control, /docs and /wizard.
   Recent release notes mirror the shipped facts documented in /docs.
 -->
@@ -61,7 +61,7 @@
     "name": "COS Control",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later, Apple Silicon",
-    "softwareVersion": "0.5.429",
+    "softwareVersion": "0.5.430",
     "url": "https://www.gotcos.com/control/"
   }
 }
@@ -492,7 +492,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 <aside class="docs-side" aria-label="Guide contents">
   <div class="sb-head">
     <span class="sb-title">Mac user guide</span>
-    <span class="sb-ver">Control 0.5.429</span>
+    <span class="sb-ver">Control 0.5.430</span>
   </div>
   <nav class="sb-nav" aria-label="Chapters">
     <a href="#top">Start</a>
@@ -521,14 +521,15 @@ p a.btn,.lead a.btn{text-decoration:none}
   <h1>COS Control, <span class="it goldt">from first run to fixes.</span></h1>
   <p class="lead">COS Control is the Mac companion for COS. It runs the COS server for you, puts your Claude, Codex and Cursor sessions in one place, dictates into any app, records Mac meetings and tracks Work. This guide covers every view and setting in the current release, and what to do when something looks stuck.</p>
   <div class="badges">
-    <span class="chip">Control <b>0.5.429</b> · build 483</span>
-    <span class="chip">Server <b>7.0.107</b></span>
+    <span class="chip">Control <b>0.5.430</b> · build 484</span>
+    <span class="chip">Server <b>7.0.117</b></span>
     <span class="chip">macOS 14+</span>
     <span class="chip">Apple silicon</span>
   </div>
   <div class="whatsnew" aria-labelledby="wn-h">
     <h2 id="wn-h">What&rsquo;s new</h2>
     <ul class="wn-list">
+      <li><a href="#release-430"><b>0.5.430 / server 7.0.117</b><span>Preview attached photos from the reply box, see when a follow-up will queue, and reach the current view’s actions from the folded Duo sidebar.</span></a></li>
       <li><a href="#release-429"><b>0.5.429 / server 7.0.107</b><span>Start a Claude or Codex session from Sessions, preview the photos and videos you send, and edit, cancel or steer queued follow-ups.</span></a></li>
       <li><a href="#release-416"><b>0.5.416 / server 7.0.71</b><span>Attach files from your Mac in Sessions and COS Messages, and queue files for a busy agent.</span></a></li>
       <li><a href="#release-414"><b>0.5.414 / server 7.0.70</b><span>See when each assistant replied in Sessions on your Mac.</span></a></li>
@@ -831,7 +832,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Prepare before the call</h3>
     <p><strong>Prep me</strong> opens a draft on Mac and COS Control Web. Add notes and up to 10 files, then press <strong>Prep</strong>. With no notes, Prep uses the default brief. Keep replying to steer the preparation; your ordinary Ask draft stays separate.</p>
     <p>When the call starts, choose <strong>Add prep to this meeting</strong> and check the title, date and context preview. This adds a frozen copy of your prep notes and ready files to that specific live recording, where Live Ask and saved review can use them. COS does not attach prep automatically by matching titles or times. Later draft edits need another explicit add. Files without readable text remain in the draft but add no text to the prompt.</p>
-    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.107</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
+    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.117</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
   </div>
 
   <div class="sub" id="view-memories">
@@ -1463,6 +1464,9 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p class="ch-sub">Recent COS Control releases, newest first.</p>
     <p class="lead">Each release also opens in What's New inside the app. The full history is in the COS Control changelog.</p>
   </div>
+    <section class="note" id="release-430"><h3>Control 0.5.430 / server 7.0.117</h3>
+    <p>In Control Web, tap a draft photo to review it and swipe through the other photos. While a session is working, the reply button shows when your message will queue. Work keeps the task and answer fields wide enough to type in on the folded Duo.</p><p>Control 0.5.430 recognizes the approval pages in server 7.0.117 when you enroll a new phone.</p>
+    </section>
     <section class="note" id="release-429"><h3>Control 0.5.429 / server 7.0.107</h3>
     <p><strong>Start a session.</strong> Open <strong>Sessions</strong> and choose <strong>Start a session</strong>. Pick an available Claude or Codex model, write the first message and choose <strong>Start session</strong>. Once the assistant reports its thread, choose <strong>Open session</strong> to follow it. On Control Web you can also set a reasoning level, pick a supported workspace skill and add photos or files.</p>
     <p><strong>See what you sent.</strong> On Control Web, tap a photo in a draft, a queued message or a sent turn to see it full size, and swipe through that message&rsquo;s images. Tap a video to play or scrub it in place.</p>
