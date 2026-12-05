@@ -2,17 +2,50 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.430",
-      "build": 484,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.430/COS-Control-macOS-arm64-0.5.430.zip",
-      "sha256": "96a255f99ef44672fb6f0c38b173e2c8b8a68200395b109dd2e74dae8bcdb819",
+      "version": "0.5.449",
+      "build": 504,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.449/COS-Control-macOS-arm64-0.5.449.zip",
+      "sha256": "41ea9a5d00c49c47ad8a79e068791d7c3bfee83b34f4bfc36485617b0f27f4eb",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.117",
-      "publishedAt": "2026-11-30T17:51:59Z",
-      "notes": "Control Web now shows when a follow-up will queue and keeps task and answer fields usable on folded screens. Pairs with server 7.0.117.",
+      "serverTarget": "7.0.122",
+      "publishedAt": "2026-12-05T06:06:57Z",
+      "notes": "Set up COS in one click or step by step. This release also improves the Today question field and Mac and G2 transcripts.",
       "whatsNew": {
-        "summary": "Pairs with server 7.0.117 and its new Control Web, and new phones can sign up on it. Plus everything in 0.5.429.",
+        "summary": "One button sets up COS on this Mac, or go step by step and see what each part does. COS installs only the AI accounts you use. Plus everything in 0.5.448.",
         "sections": [
+          {
+            "title": "0.5.449",
+            "items": [
+              "One button sets up COS: Connecting AI, the COS server, Dictation, Notifications and open at login, and the session pet, in one pass. COS stops only when macOS or your browser needs a click, and moves on by itself once it sees the change.",
+              "Set up step by step runs the same steps and says what each group will do before it starts, with Continue or Skip. Show me each step and Do the rest for me switch between the two.",
+              "COS installs and signs in only the AI accounts you use: the ones it finds on this Mac, or the ones you pick.",
+              "Push to talk starts on a free key, Right Option, and you can change it to any key in Settings, Dictation.",
+              "Nothing says done until COS has checked it. A step that does not finish gets Retry on its own row."
+            ]
+          },
+          {
+            "title": "0.5.448",
+            "items": [
+              "Dictation says when your shortcut cannot be heard yet: a Fn or single-key shortcut needs Allow typing in apps, and the card on the pet turns it on. COS sets the shortcut up again as soon as you allow it.",
+              "If macOS uses the 🌐 key for emoji or input sources, COS says so where you choose the key and on the pet, with Open Keyboard settings.",
+              "Setup names a stopped server first, with Start server. Review in the Permissions step opens the list where you can see it.",
+              "On Apple silicon, voice setup installs Parakeet (654 MB) first and uses it for live preview, saved meetings and dictation. Whisper is an optional download, shown with its size.",
+              "Typing in apps and the session pet are steps in setup. Check again under Microphone says what it found.",
+              "On a call through your Mac's speakers, dictation suggests headphones once per call.",
+              "Choosing a Jedi character keeps the window responsive while it sets up.",
+              "Plan use shows why it could not be read, for example a server that does not report it yet. Update Server checks registry.npmjs.org and says where it looked."
+            ]
+          },
+          {
+            "title": "0.5.447",
+            "items": [
+              "Follow your microphone and Mac playback in the live transcript. When COS recognizes an enrolled speaker, their name appears live and in the saved meeting.",
+              "Combine overlapping Mac and G2 recordings in one saved transcript with repeated speech and playback echoes removed when matched.",
+              "Select up to ten photos or files together in Messages and Sessions. Messages leaves room to read the conversation while the keyboard is open.",
+              "Open Sessions from a notification, start a new session, show or hide the list, or switch to full screen.",
+              "Today can generate your summary after a recording finishes."
+            ]
+          },
           {
             "title": "0.5.430",
             "items": [
