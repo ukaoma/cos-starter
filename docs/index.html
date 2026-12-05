@@ -1058,8 +1058,8 @@ Tap=Latest  ↓ Menu  ↑ Messages
       <p><a class="btn primary" href="/control/#install">Download COS Control</a> for Apple silicon and macOS 14 or later. Move it to Applications and open it. The app is signed with Developer ID and notarized by Apple, and includes its own Node/npm runtime. You need internet access and a signed-in Codex app, Claude Code or Cursor Agent. Keep the Mac awake while using the glasses.</p>
     </li>
     <li>
-      <h3>Choose Get started</h3>
-      <p>The welcome window checks for your AI provider, downloads the COS server and starts it automatically. No Homebrew, npm or npx installation is required for this step. When ready, choose Open Sessions. For glasses, use Copy pairing token and your Mac&rsquo;s network address in the next step.</p>
+      <h3>Choose Set up everything</h3>
+      <p>Choose <strong>Set up everything</strong> to connect the AI you use and start the server. Choose <strong>Set up step by step</strong> to review each group first. No Homebrew, npm or npx installation is required for this step. When ready, choose Open Sessions. For glasses, use Copy pairing token and your Mac&rsquo;s network address in the next step.</p>
       <details><summary>Developer alternative and optional local voice setup</summary>
       <div class="cmd"><span class="p">$</span><code>npx --yes @gotcos/glasses-server@latest --setup-transcription --transcription-tier balanced</code><button type="button">Copy</button></div>
       <p>First run writes its config to <code>~/.cos-glasses/.env</code>, then prints your server URLs and an API token. The token is saved, so it stays the same across restarts.</p>

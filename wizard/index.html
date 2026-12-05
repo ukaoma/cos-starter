@@ -483,7 +483,7 @@ p a.btn,.lead a.btn{text-decoration:none}
       <ul class="enable">
         <li><a href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.449/COS-Control-macOS-arm64-0.5.449.zip" style="color:var(--accent-green)">Download COS Control</a> (macOS 14 or later, Apple Silicon), unzip it, and move it into your <b>Applications</b> folder. The <a href="/control/">Control page</a> has the checksum and the details.</li>
         <li>Open COS Control from Applications. The current download is Developer ID signed and notarized by Apple, so it opens without an unidentified-developer warning. When updating manually, quit the old Control first and choose Replace in Applications. Keep rollback copies outside Applications and open only the installed COS Control.app.</li>
-        <li>Sign in to a supported AI provider if prompted, then choose <b>Get started</b>. COS prepares and starts the server. When it is ready, choose <b>Open Sessions</b>. Add local voice separately before testing voice prompts or meetings.</li>
+        <li>Choose <b>Set up everything</b> or <b>Set up step by step</b>, then sign in to your AI provider when prompted. COS prepares and starts the server. When it is ready, choose <b>Open Sessions</b>. Add local voice separately before testing voice prompts or meetings.</li>
 
       </ul>
       <p>Want an optional phone ping when a Claude, Codex or Cursor session reply is ready? After updating, choose <b>Install hooks</b> or <b>Reinstall hooks</b> in Sessions. Phone pings and the session notification category stay off by default; each phone must opt in. <a href="/docs/#release-server-7049">Setup, privacy choices and limits</a>.</p>
@@ -703,7 +703,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     </div>
 
     <div class="res-label">1 · Start COS on your Mac</div>
-    <p style="font-size:0.88rem;margin:0 0 0.5rem;">Open <a href="/control/#install">COS Control</a>, connect your AI and choose <b>Get started</b>. For optional local voice afterward, open Settings, search for <b>Voice setup</b>, set <b>Quality tier</b> to <b id="r-control-tier">Balanced</b> and choose <b>Set up and test voice</b>.</p>
+    <p style="font-size:0.88rem;margin:0 0 0.5rem;">Open <a href="/control/#install">COS Control</a>, choose <b>Set up everything</b> and connect the AI you use. For optional local voice afterward, open Settings, search for <b>Voice setup</b>, set <b>Quality tier</b> to <b id="r-control-tier">Balanced</b> and choose <b>Set up and test voice</b>.</p>
     <details><summary>Manual terminal alternative (requires Node.js)</summary>
     <div class="cmd" onclick="copyCmd(this)"><span class="prompt">$ </span><span id="r-server-command">npx --yes @gotcos/glasses-server@latest --setup-transcription --transcription-tier balanced</span><span class="copy-hint">click to copy</span></div>
     <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem;">The glasses app installs from the Even Hub on your iPhone. See Add your glasses above.</p></details>
@@ -752,7 +752,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 
       <div class="step" data-step="1 · Server"><h2>Start the COS Glasses server</h2>
         <p class="sub">Runs on your own Mac, as a background service under COS Control or in a terminal you keep open.</p>
-        <div class="note"><strong>No terminal: COS Control.</strong> <a href="/control/">Download COS Control</a>, move it into Applications, open it, connect your AI provider and choose <b>Get started</b>. It installs this same server, starts it, and keeps it running at login; Checks, safe restart, update and rollback live in the menu bar. Skip the command below, and pair with the code in step 4. Already running the server in a terminal? Stop it with Ctrl-C first; Control refuses to take over a process it does not own.</div>
+        <div class="note"><strong>No terminal: COS Control.</strong> <a href="/control/">Download COS Control</a>, move it into Applications, open it and choose <b>Set up everything</b>. It installs this same server, starts it, and keeps it running at login; Checks, safe restart, update and rollback live in the menu bar. Skip the command below, and pair with the code in step 4. Already running the server in a terminal? Stop it with Ctrl-C first; Control refuses to take over a process it does not own.</div>
         <p class="sub">Or in the terminal:</p>
         <div class="cmd" onclick="copyCmd(this)"><span class="prompt">$ </span>npx --yes @gotcos/glasses-server@latest<span class="copy-hint">click to copy</span></div>
         <div class="note"><strong>Voice runs locally.</strong> Mac whisper.cpp remains the authoritative meeting engine and costs zero per minute. Install once: <code>brew install whisper-cpp</code>. Since COS Glasses 6.8.336, you can also choose on-phone Moonshine Tiny or Base for rolling Message and Meeting preview. Text forms and may revise while you speak; the shared glossary + AI finalizer cleans settled phrases, while speaker-attributed Large-v3 remains canonical for meetings. This requires server 6.27.2 or newer. Cloud fallback stays off unless the server operator explicitly enables it with <code>COS_OPENAI_WHISPER_FALLBACK=1</code> and configures a key.</div>
