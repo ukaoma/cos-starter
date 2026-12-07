@@ -49,7 +49,7 @@ html[data-dictation="hold"] .dt-tap{display:none!important}
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <!--
   gotcos.com/docs · canonical COS Glasses user guide.
-   Covers COS Glasses 6.11.681 (build 681, Hub pin 6.11.681) · server @gotcos/glasses-server 7.0.122 · COS Control 0.5.449.
+   Covers COS Glasses 6.11.681 (build 681, Hub pin 6.11.681) · server @gotcos/glasses-server 7.0.130 · COS Control 0.5.458.
   Every behavioral claim is grounded in cos-glasses-app / cos-glasses-server source.
   On each release: re-check against cos-glasses-app CHANGELOG.md and Settings labels.
 -->
@@ -808,14 +808,15 @@ section.light .hud-cap{color:rgba(46,31,16,.66)}
     <p class="lead">COS Glasses turns your Even Realities G2 into a heads-up chief of staff, powered by the AI agents already on your Mac. Ten minutes here and the glasses feel like muscle memory.</p>
     <div class="badges">
       <span class="chip">App <b>6.11.681</b> · build 681</span>
-      <span class="chip">Server <b>7.0.122</b></span>
-      <span class="chip">Control <b>0.5.449</b></span>
+      <span class="chip">Server <b>7.0.130</b></span>
+      <span class="chip">Control <b>0.5.458</b></span>
       <span class="chip">Even G2</span>
       <span class="chip">Even app 2.2.10+</span>
     </div>
     <div class="whatsnew" aria-labelledby="wn-h">
       <h2 id="wn-h">What&rsquo;s new</h2>
       <ul class="wn-list">
+      <li><a href="#release-control-458"><b>0.5.458 / server 7.0.130</b><span>Miles Windu walks into Session 1 with his saber lit, Control Web gains Work &gt; Coordination, and the Node that COS sets up moves to 22.23.5 with two security updates.</span></a></li>
       <li><a href="#release-control-449"><b>0.5.449 / server 7.0.122</b><span>Set up COS in one click or step by step. This release also improves the Today question field and Mac and G2 transcripts.</span></a></li>
       <li><a href="#release-control-430"><b>0.5.430 / server 7.0.117</b><span>Preview attached photos from the reply box, see when a follow-up will queue, and reach the current view’s actions from the folded Duo sidebar.</span></a></li>
       <li><a href="#release-control-429"><b>0.5.429 / server 7.0.107</b><span>Start a Claude or Codex session from Sessions, preview the photos and videos you send, and edit, cancel or steer queued follow-ups.</span></a></li>
@@ -1091,7 +1092,7 @@ Tap=Latest  ↓ Menu  ↑ Messages
   </div>
   <div class="note release" id="release-package">
     <p><strong>Local and hosted COS are separate.</strong> This guide describes the self-hosted server and COS Control. The authenticated app.gotcos.com service has its own tenant storage, source permissions and releases; local memory settings and deletion receipts do not govern hosted copies.</p>
-    <p><strong>Latest release package: Control 0.5.449, glasses 6.11.681, server 7.0.122.</strong> COS Control 0.5.449 is the public Mac download. COS Glasses 6.11.681 is the current companion pack: since November 10, 2026 it has been the canonical alias in the Hub repo, and Even Hub lists 6.11.681. Server identity is 7.0.122, which <code>npx --yes @gotcos/glasses-server@latest</code> installs and COS Control&rsquo;s Update Server brings in.</p>
+    <p><strong>Latest release package: Control 0.5.458, glasses 6.11.681, server 7.0.130.</strong> COS Control 0.5.458 is the public Mac download. COS Glasses 6.11.681 is the current companion pack: since November 10, 2026 it has been the canonical alias in the Hub repo, and Even Hub lists 6.11.681. Server identity is 7.0.130, which <code>npx --yes @gotcos/glasses-server@latest</code> installs and COS Control&rsquo;s Update Server brings in.</p>
     <p>Every change by version is in <a href="#releases">Release notes</a>.</p>
   </div>
   <div class="btns"><a class="btn primary" href="/wizard/">Open the setup wizard</a></div>
@@ -1762,7 +1763,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
     <div>
       <h3>Retries do not duplicate meetings</h3>
       <p style="font-size:.95rem">Saving is idempotent: repeating the same save request returns the original receipt and filename instead of creating another meeting. Closed-session markers also prevent delayed uploads from recreating a meeting after it has been saved.</p>
-      <p style="font-size:.95rem"><strong>Compatibility:</strong> glasses 6.11.681 plus server 7.0.122 is the current companion pair; Even Hub lists 6.11.681. The public store build also works with this server. Cue tuning and Open COS on the web are available with server 6.99.12 or newer.</p>
+      <p style="font-size:.95rem"><strong>Compatibility:</strong> glasses 6.11.681 plus server 7.0.130 is the current companion pair; Even Hub lists 6.11.681. The public store build also works with this server. Cue tuning and Open COS on the web are available with server 6.99.12 or newer.</p>
       <ul class="tight">
         <li>Server 6.42.0 and newer withhold display content unless the glasses app presents a display-stream ticket. 6.8.441 and 6.9.442 do; older glasses builds get lifecycle events only on the display, while meeting capture and sync keep working.</li>
         <li>The default Tiny configuration uses Mac Whisper while the Mac answers and the built-in phone model when it does not. Tiny or Base adds rolling provisional text without changing canonical capture, speaker attribution, save, HQ polish, recovery, or sync.</li>
@@ -2144,7 +2145,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
     <div class="card">
       <h3>Updating</h3>
       <p>For a Control app update, use the in-app Update action. For a manual download, quit the old Control, replace <code>/Applications/COS Control.app</code>, then open that installed copy. Keep rollback copies outside Applications so macOS does not register one as your login app. Updating Control does not restart the server.</p>
-      <p>Current supported versions are COS Control <strong>0.5.449</strong>, server <strong>7.0.122</strong>, and COS Glasses <strong>6.11.681</strong> from Even Hub&rsquo;s public channel. The newest versioned Hub pack is <strong>6.11.685</strong>; its beta submission is <strong>In review</strong>, separate from the public listing. Install <strong>6.11.681</strong> for the canonical companion alias; Even Hub lists 6.11.681. Earlier builds are retained as versioned sideloads from the Hub repo.</p>
+      <p>Current supported versions are COS Control <strong>0.5.458</strong>, server <strong>7.0.130</strong>, and COS Glasses <strong>6.11.681</strong> from Even Hub&rsquo;s public channel. The newest versioned Hub pack is <strong>6.11.685</strong>; its beta submission is <strong>In review</strong>, separate from the public listing. Install <strong>6.11.681</strong> for the canonical companion alias; Even Hub lists 6.11.681. Earlier builds are retained as versioned sideloads from the Hub repo.</p>
       <ul>
         <li><strong>Update the server:</strong> rerun <code>npx --yes @gotcos/glasses-server@latest --setup-transcription --transcription-tier balanced</code>, then compare <code>/api/health</code> with <code>npm view @gotcos/glasses-server dist-tags.latest</code>. The <a href="https://raw.githubusercontent.com/ukaoma/cos-starter/main/skills/cos-glasses.md"><code>/cos-glasses</code> skill</a> handles server health and updates.</li>
         <li><strong>Feature rollback:</strong> select <strong>Mac only</strong> under Settings, Voice, Transcription, or turn off Final polish.</li>
@@ -2166,7 +2167,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
   <div class="faq">
     <details>
       <summary>Which hardware and app versions do I need?</summary>
-      <p>Even Realities G2 glasses with the Even Realities app 2.2.10 or newer for build 6.11.681. The current supported pair is COS Glasses 6.11.681 (Even Hub lists 6.11.681) and server 7.0.122; COS Control 0.5.449 is recommended on Apple silicon. Control bundles its runtime for core Mac setup. Manual terminal installations on macOS, Windows or Linux need Node.js 20.11 or newer. Phone-local Moonshine Tiny and Base are English-only; Tiny ships inside the app and Base downloads on demand. Mac Whisper remains required for canonical speaker-attributed meetings. Optional Kokoro spoken replies require Python 3.11 or 3.12, ffmpeg, and espeak-ng.</p>
+      <p>Even Realities G2 glasses with the Even Realities app 2.2.10 or newer for build 6.11.681. The current supported pair is COS Glasses 6.11.681 (Even Hub lists 6.11.681) and server 7.0.130; COS Control 0.5.458 is recommended on Apple silicon. Control bundles its runtime for core Mac setup. Manual terminal installations on macOS, Windows or Linux need Node.js 20.11 or newer. Phone-local Moonshine Tiny and Base are English-only; Tiny ships inside the app and Base downloads on demand. Mac Whisper remains required for canonical speaker-attributed meetings. Optional Kokoro spoken replies require Python 3.11 or 3.12, ffmpeg, and espeak-ng.</p>
     </details>
     <details>
       <summary>Do I need Claude Code, Codex, and Cursor?</summary>
@@ -2204,6 +2205,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
   </div>
   <div class="rn-wrap">
     <h3 class="rn-group">Server</h3>
+      <details class="release-detail rn" id="release-control-458"><summary><span class="rn-t">Control 0.5.458 / server 7.0.130</span><span class="rn-g">Miles Windu walks into Session 1 with his saber lit, Control Web gains Work &gt; Coordination, and the Node that COS sets up moves to 22.23.5 with two security updates.</span></summary><div class="rn-b"><p><strong>Session pet.</strong> With one session running, Miles Windu walks in with his saber lit, held low in a natural forward grip that swings with his arm, then raises it into the two-hand guard. The whole figure is drawn, and Session 1 plays on the same 20 ms beat as the other sessions.</p><p><strong>Control Web.</strong> Work &gt; Coordination shows coordinations from your COORD file: who owns each one, live builds and tests, and steps waiting on you. With phone approval on, Add a note offers Approve on this phone, and the phone&rsquo;s signer page shows the note as a record, never an approval.</p><p><strong>Security.</strong> The bundled Node runtime is 22.23.5, which includes two Node security releases. If COS set up its own Node on your Mac, it moves to 22.23.5 the next time the server updates. A Node you installed yourself is left alone. Mac recordings that never received sound no longer hold Update and Restart.</p></div></details>
       <details class="release-detail rn" id="release-control-449"><summary><span class="rn-t">Control 0.5.449 / server 7.0.122</span><span class="rn-g">Set up COS in one click or step by step. This release also improves the Today question field and Mac and G2 transcripts.</span></summary><div class="rn-b"><p><strong>Meetings.</strong> With a configured speaker recognizer and enrolled voices, Mac recordings can display recognized names live and after saving. With the COS operations meeting importer configured, overlapping Mac and G2 recordings can be combined. Matching repeated speech and playback echoes appear once.</p><p><strong>Control Web.</strong> Today keeps its question field and Send button on one row on phone, folded and unfolded Duo, and desktop. Add up to ten photos or files at once. Messages keeps the latest reply visible when you resize its editor. Sessions restores New session, full screen and the list toggle.</p><p><strong>Setup.</strong> Set Up COS offers one-click or step-by-step setup and verifies each step. Setup explains typing permissions and Globe shortcut conflicts, reports microphone checks, and offers Start server when it is stopped. On supported Apple silicon Macs, new voice setup offers Parakeet first. Whisper remains available separately. Update Server requests the public npm registry ahead of the default registry configured on a Mac. Plan use explains when the server cannot report usage.</p><p>After updating Control, choose <strong>Update Server</strong> to get the phone homepage fix in server 7.0.122.</p></div></details>
       <details class="release-detail rn" id="release-control-430"><summary><span class="rn-t">Control 0.5.430 / server 7.0.117</span><span class="rn-g">Preview attached photos from the reply box, see when a follow-up will queue, and reach the current view’s actions from the folded Duo sidebar.</span></summary><div class="rn-b"><p>In Control Web, tap a draft photo to review it and swipe through the other photos. While a session is working, the reply button shows when your message will queue. Work keeps the task and answer fields wide enough to type in on the folded Duo.</p><p>Control 0.5.430 recognizes the approval pages in server 7.0.117 when you enroll a new phone.</p></div></details>
       <details class="release-detail rn" id="release-control-429"><summary><span class="rn-t">Control 0.5.429 / server 7.0.107</span><span class="rn-g">Start a Claude or Codex session from Sessions, preview the photos and videos you send, and edit, cancel or steer queued follow-ups.</span></summary><div class="rn-b"><p><strong>Start a session.</strong> In Sessions on Mac and Control Web, choose <strong>Start a session</strong>, pick an available Claude or Codex model and write the first message. Once the assistant reports its thread, choose <strong>Open session</strong>. On Control Web you can also set a reasoning level, pick a supported workspace skill and add photos or files.</p><p><strong>Attachments.</strong> On Control Web, tap a photo in a draft, a queued message or a sent turn to see it full size and swipe through that message&rsquo;s images. Tap a video to play or scrub it in place. Stored uploads appear when you reopen older threads.</p><p><strong>Queued follow-ups.</strong> Edit or cancel a queued message, or steer the first one into a running Claude turn when it can take it. A working Codex thread takes a queued message with one tap.</p><p><strong>Messages, links and Sources.</strong> Drag the center divider in Messages to resize Recent messages and the conversation. Jump to latest and Full screen are easier to tap. Web addresses in session replies open with one tap, cited pages open from a reply or its Sources list, and Sources previews screenshots.</p><p><strong>Duo.</strong> Keep typing as you fold or unfold. The reply field, Send and the passkey action stay in reach, and the header recovers after you switch apps.</p><p><strong>Usage.</strong> Sessions, Usage and COS cost share one dropdown on Control Web. Usage records the API-equivalent cost of GPT-6.2 Astra and Sol sessions.</p><p><strong>Copy session</strong> confirms the copy on the button you tapped, and offers a retry if the browser blocks it. <a href="/control/docs/#release-429">Mac and web release notes</a>.</p></div></details>
@@ -2796,7 +2798,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
     });
   });
 
-  // NEW / UPDATED badges (grounded vs glasses 6.11.681 / Control 0.5.449 / server 7.0.122, 2026-12-05; Hub packs to 6.11.685)
+  // NEW / UPDATED badges (grounded vs glasses 6.11.681 / Control 0.5.458 / server 7.0.130, 2026-12-07; Hub packs to 6.11.685)
   var BADGES = { 'ring-path':'NEW', sessions:'UPD', setup:'UPD', 'mac-control':'UPD', photos:'UPD', lens:'UPD', meetings:'NEW', dictation:'UPD', models:'UPD', settings:'UPD', privacy:'UPD', fixes:'UPD', faq:'UPD' };
   function badgeEl(kind, cls){ var s=document.createElement('span'); s.className=cls; s.textContent=kind; return s; }
   sideLinks.forEach(function(a){ var id=a.getAttribute('href').slice(1); if (BADGES[id]) a.appendChild(badgeEl(BADGES[id],'sb-badge')); });

@@ -2,17 +2,73 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.449",
-      "build": 504,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.449/COS-Control-macOS-arm64-0.5.449.zip",
-      "sha256": "41ea9a5d00c49c47ad8a79e068791d7c3bfee83b34f4bfc36485617b0f27f4eb",
+      "version": "0.5.458",
+      "build": 513,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.458/COS-Control-macOS-arm64-0.5.458.zip",
+      "sha256": "855563c8c5d2d840a4ae6e60dbffb931c9aa2eddbaee1f223a1cba1b38693068",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.122",
-      "publishedAt": "2026-12-05T06:06:57Z",
-      "notes": "Set up COS in one click or step by step. This release also improves the Today question field and Mac and G2 transcripts.",
+      "serverTarget": "7.0.130",
+      "publishedAt": "2026-12-07T16:33:06Z",
+      "notes": "Miles Windu walks into Session 1 with his saber lit and his figure whole, Control Web gains Work > Coordination, and the Node that COS sets up moves to 22.23.5 with two security updates.",
       "whatsNew": {
-        "summary": "One button sets up COS on this Mac, or go step by step and see what each part does. COS installs only the AI accounts you use. Plus everything in 0.5.448.",
+        "summary": "COS-managed Node moves to the security-patched 22.23.5 at the next server update. Plus everything in 0.5.457.",
         "sections": [
+          {
+            "title": "0.5.458",
+            "items": [
+              "If COS set up its own Node on this Mac, it moves to the security-patched Node 22.23.5 the next time the server updates. A Node you installed yourself is left alone."
+            ]
+          },
+          {
+            "title": "0.5.457",
+            "items": [
+              "Pairs with server 7.0.130: Coordination shows a clear empty state when this Mac has no COORD file, and the opt-in speaker identification setting arrives."
+            ]
+          },
+          {
+            "title": "0.5.456",
+            "items": [
+              "The bundled Node runtime moves to 22.23.5, which includes the Node security releases of October and November."
+            ]
+          },
+          {
+            "title": "0.5.455",
+            "items": [
+              "Work > Coordination credits heading-style COORD entries and the bullets under them to their author, and counts step words only as a line's own marker.",
+              "With phone approval on, Add a note in Coordination offers Approve on this phone, and the phone's signer page shows the note as a record."
+            ]
+          },
+          {
+            "title": "0.5.454",
+            "items": [
+              "With one session running, Miles Windu walks in with his saber lit and held forward in a natural grip, then raises it into the two-hand guard. The walk is smoother, and his glove and coat are no longer cut away beside the blade."
+            ]
+          },
+          {
+            "title": "0.5.453",
+            "items": [
+              "Control recognizes the phone approval pages served by server 7.0.126, which adds Work > Coordination to Control Web."
+            ]
+          },
+          {
+            "title": "0.5.452",
+            "items": [
+              "With one session running, Miles Windu’s cross-step plays on the same beat as the other sessions, with a longer saber and opponents that fade in at the edge instead of showing a thin line."
+            ]
+          },
+          {
+            "title": "0.5.451",
+            "items": [
+              "With one session running, Miles Windu plays the cross-step and cycles through four opponents on your phone at the Mac’s timing."
+            ]
+          },
+          {
+            "title": "0.5.450",
+            "items": [
+              "A recording the server is no longer receiving audio for does not hold Update and Restart, and does not say Recording in progress. Control now reads the server's count of live recordings.",
+              "What's New after an update is no longer held back by such a recording."
+            ]
+          },
           {
             "title": "0.5.449",
             "items": [
