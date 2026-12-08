@@ -37,8 +37,8 @@
 <script>document.documentElement.className+=' js';</script>
 <!--
   gotcos.com/control/docs · COS Control user guide for Mac.
-  Covers COS Control 0.5.458 (build 513) · server @gotcos/glasses-server 7.0.130.
-  Every claim is grounded in the 0.5.317 to 0.5.458 app source, its CHANGELOG and What's New,
+  Covers COS Control 0.5.459 (build 514) · server @gotcos/glasses-server 7.0.131.
+  Every claim is grounded in the 0.5.317 to 0.5.459 app source, its CHANGELOG and What's New,
   or copy already published on /control, /docs and /wizard.
   Recent release notes mirror the shipped facts documented in /docs.
 -->
@@ -61,7 +61,7 @@
     "name": "COS Control",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later, Apple Silicon",
-    "softwareVersion": "0.5.458",
+    "softwareVersion": "0.5.459",
     "url": "https://www.gotcos.com/control/"
   }
 }
@@ -492,7 +492,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 <aside class="docs-side" aria-label="Guide contents">
   <div class="sb-head">
     <span class="sb-title">Mac user guide</span>
-    <span class="sb-ver">Control 0.5.458</span>
+    <span class="sb-ver">Control 0.5.459</span>
   </div>
   <nav class="sb-nav" aria-label="Chapters">
     <a href="#top">Start</a>
@@ -521,14 +521,15 @@ p a.btn,.lead a.btn{text-decoration:none}
   <h1>COS Control, <span class="it goldt">from first run to fixes.</span></h1>
   <p class="lead">COS Control is the Mac companion for COS. It runs the COS server for you, puts your Claude, Codex and Cursor sessions in one place, dictates into any app, records Mac meetings and tracks Work. This guide covers every view and setting in the current release, and what to do when something looks stuck.</p>
   <div class="badges">
-    <span class="chip">Control <b>0.5.458</b> · build 513</span>
-    <span class="chip">Server <b>7.0.130</b></span>
+    <span class="chip">Control <b>0.5.459</b> · build 514</span>
+    <span class="chip">Server <b>7.0.131</b></span>
     <span class="chip">macOS 14+</span>
     <span class="chip">Apple silicon</span>
   </div>
   <div class="whatsnew" aria-labelledby="wn-h">
     <h2 id="wn-h">What&rsquo;s new</h2>
     <ul class="wn-list">
+      <li><a href="#release-459"><b>0.5.459 / server 7.0.131</b><span>Work tasks run on any Mac with COS Control&rsquo;s own Python, Memories stops offering a Retry that cannot help, and reviewing a meeting recorded on a Mac without the COS pipeline works again.</span></a></li>
       <li><a href="#release-458"><b>0.5.458 / server 7.0.130</b><span>Miles Windu walks into Session 1 with his saber lit, Control Web gains Work &gt; Coordination, and the Node that COS sets up moves to 22.23.5 with two security updates.</span></a></li>
       <li><a href="#release-449"><b>0.5.449 / server 7.0.122</b><span>Set up COS in one click or step by step. This release also improves the Today question field and Mac and G2 transcripts.</span></a></li>
       <li><a href="#release-430"><b>0.5.430 / server 7.0.117</b><span>Preview attached photos from the reply box, see when a follow-up will queue, and reach the current view’s actions from the folded Duo sidebar.</span></a></li>
@@ -835,7 +836,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Prepare before the call</h3>
     <p><strong>Prep me</strong> opens a draft on Mac and COS Control Web. Add notes and up to 10 files, then press <strong>Prep</strong>. With no notes, Prep uses the default brief. Keep replying to steer the preparation; your ordinary Ask draft stays separate.</p>
     <p>When the call starts, choose <strong>Add prep to this meeting</strong> and check the title, date and context preview. This adds a frozen copy of your prep notes and ready files to that specific live recording, where Live Ask and saved review can use them. COS does not attach prep automatically by matching titles or times. Later draft edits need another explicit add. Files without readable text remain in the draft but add no text to the prompt.</p>
-    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.130</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
+    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.131</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
   </div>
 
   <div class="sub" id="view-memories">
@@ -1467,6 +1468,9 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p class="ch-sub">Recent COS Control releases, newest first.</p>
     <p class="lead">Each release also opens in What's New inside the app. The full history is in the COS Control changelog.</p>
   </div>
+    <section class="note" id="release-459"><h3>Control 0.5.459 / server 7.0.131</h3>
+    <p><strong>Work.</strong> Work tasks now run on a Mac without Homebrew Python. COS Control carries its own Python and gives it to the server, so the glasses no longer say your Python is out of date. Restart COS from the COS Control menu once after updating.</p><p><strong>Meetings.</strong> Reviewing a meeting recorded on a Mac without the COS pipeline works again. When a review is refused, Work now says why and what to do.</p><p><strong>Memories.</strong> On a Mac without the COS pipeline, Recent learning and Knowledge say they are optional parts this Mac does not have, on Mac and in Control Web, and the Retry that could never help is gone. Your saved memories work as before.</p><p><strong>Settings.</strong> Troubleshooting has Export diagnostics. It shows you everything in a redacted file first, then saves it to your Desktop so you can email it to the COS team. Nothing is sent for you.</p><p><strong>Download.</strong> COS Control&rsquo;s own Python adds about 26 MB to the installed app.</p>
+    </section>
     <section class="note" id="release-458"><h3>Control 0.5.458 / server 7.0.130</h3>
     <p><strong>Session pet.</strong> With one session running, Miles Windu walks in with his saber lit, held low in a natural forward grip that swings with his arm, then raises it into the two-hand guard. The whole figure is drawn, and Session 1 plays on the same 20 ms beat as the other sessions.</p><p><strong>Control Web.</strong> Work &gt; Coordination shows coordinations from your COORD file: who owns each one, live builds and tests, and steps waiting on you. With phone approval on, Add a note offers Approve on this phone, and the phone&rsquo;s signer page shows the note as a record, never an approval.</p><p><strong>Security.</strong> The bundled Node runtime is 22.23.5, which includes two Node security releases. If COS set up its own Node on your Mac, it moves to 22.23.5 the next time the server updates. A Node you installed yourself, for example with Homebrew, is left alone. Mac recordings that never received sound no longer hold Update and Restart.</p>
     </section>

@@ -2,17 +2,26 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.458",
-      "build": 513,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.458/COS-Control-macOS-arm64-0.5.458.zip",
-      "sha256": "855563c8c5d2d840a4ae6e60dbffb931c9aa2eddbaee1f223a1cba1b38693068",
+      "version": "0.5.459",
+      "build": 514,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.459/COS-Control-macOS-arm64-0.5.459.zip",
+      "sha256": "c4f684cf81a4ca0e1be77e4df33fc7b5032e6e073bec028e1bb670d6aa6e1799",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.130",
-      "publishedAt": "2026-12-07T16:33:06Z",
-      "notes": "Miles Windu walks into Session 1 with his saber lit and his figure whole, Control Web gains Work > Coordination, and the Node that COS sets up moves to 22.23.5 with two security updates.",
+      "serverTarget": "7.0.131",
+      "publishedAt": "2026-12-08T12:49:44Z",
+      "notes": "Work tasks run on any Mac with COS Control's own Python, Memories stops offering a Retry that cannot help, reviewing a meeting recorded on a Mac without the COS pipeline works again, and Settings can export a redacted diagnostics file.",
       "whatsNew": {
-        "summary": "COS-managed Node moves to the security-patched 22.23.5 at the next server update. Plus everything in 0.5.457.",
+        "summary": "Work tasks run on any Mac, with COS Control's own Python. Plus everything in 0.5.458.",
         "sections": [
+          {
+            "title": "0.5.459",
+            "items": [
+              "Work tasks now run on a Mac without Homebrew Python. COS Control carries its own Python and gives it to the server, so the glasses no longer say your Python is out of date. Restart COS from the COS Control menu once after updating.",
+              "Memories on a Mac without the COS pipeline: Recent learning and Knowledge now say they are optional parts this Mac does not have, and the Retry that could never help is gone. Your saved memories work as before.",
+              "Reviewing a meeting recorded on a Mac without the COS pipeline works again. When a review is refused, Work now says why and what to do.",
+              "Settings, Troubleshooting has Export diagnostics: it shows you everything in a redacted file first, then saves it to your Desktop so you can email it to the COS team."
+            ]
+          },
           {
             "title": "0.5.458",
             "items": [
