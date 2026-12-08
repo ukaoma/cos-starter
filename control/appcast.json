@@ -2,17 +2,36 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.459",
-      "build": 514,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.459/COS-Control-macOS-arm64-0.5.459.zip",
-      "sha256": "c4f684cf81a4ca0e1be77e4df33fc7b5032e6e073bec028e1bb670d6aa6e1799",
+      "version": "0.5.461",
+      "build": 516,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.461/COS-Control-macOS-arm64-0.5.461.zip",
+      "sha256": "79bcbf853a1b6d48db899b47510c3af231daadf19f3ed4655af5a6c03970923c",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.131",
-      "publishedAt": "2026-12-08T12:49:44Z",
-      "notes": "Work tasks run on any Mac with COS Control's own Python, Memories stops offering a Retry that cannot help, reviewing a meeting recorded on a Mac without the COS pipeline works again, and Settings can export a redacted diagnostics file.",
+      "serverTarget": "7.0.132",
+      "publishedAt": "2026-12-08T16:48:07Z",
+      "notes": "Download recommended local models such as Qwen4 from Settings with live progress, setup ends on one ready screen, and Settings has one More per card.",
       "whatsNew": {
-        "summary": "Work tasks run on any Mac, with COS Control's own Python. Plus everything in 0.5.458.",
+        "summary": "Download recommended local models from Settings with live progress, and setup ends on one ready screen. Plus everything in 0.5.459.",
         "sections": [
+          {
+            "title": "0.5.461",
+            "items": [
+              "Settings, Local model, lists the recommended Ollama models that fit this Mac, with Download, live progress, Cancel and Use. Nothing downloads until you click.",
+              "A download keeps going when you close Settings, and reopening Settings shows its progress again. Update pulls only what changed.",
+              "Pairs with server 7.0.132: with no model chosen, COS uses the best recommended model you have downloaded. The list of recommended models is read from gotcos.com, so a new model can be recommended without an app update."
+            ]
+          },
+          {
+            "title": "0.5.460",
+            "items": [
+              "Setup ends on one ready screen. It shows one line of proof, then only what this Mac has not set up yet, each with one button: your phone and glasses, your AI sessions, your calendars and a key. When nothing is left, try a dictation right there.",
+              "Pairing your phone and glasses is part of Set up everything when you choose My Mac and glasses, or when your phone is on Tailscale. It is optional and never holds setup up.",
+              "Show your AI sessions has a Turn on button in setup and in Sessions. Continue is already on.",
+              "Connecting your calendars picks the ones you own and leaves out shared, holiday and birthday calendars. Change the picks in Settings, Meetings, where Calendars now lives.",
+              "Settings has one More per card in place of Show all settings and Advanced. Search still finds every setting, and Use classic Settings is still there.",
+              "Times follow your Mac's 12 or 24-hour setting unless you chose one. Glasses settings wait until you pair glasses or choose My Mac and glasses."
+            ]
+          },
           {
             "title": "0.5.459",
             "items": [

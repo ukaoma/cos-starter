@@ -37,8 +37,8 @@
 <script>document.documentElement.className+=' js';</script>
 <!--
   gotcos.com/control/docs · COS Control user guide for Mac.
-  Covers COS Control 0.5.459 (build 514) · server @gotcos/glasses-server 7.0.131.
-  Every claim is grounded in the 0.5.317 to 0.5.459 app source, its CHANGELOG and What's New,
+  Covers COS Control 0.5.461 (build 516) · server @gotcos/glasses-server 7.0.132.
+  Every claim is grounded in the 0.5.317 to 0.5.461 app source, its CHANGELOG and What's New,
   or copy already published on /control, /docs and /wizard.
   Recent release notes mirror the shipped facts documented in /docs.
 -->
@@ -61,7 +61,7 @@
     "name": "COS Control",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later, Apple Silicon",
-    "softwareVersion": "0.5.459",
+    "softwareVersion": "0.5.461",
     "url": "https://www.gotcos.com/control/"
   }
 }
@@ -492,7 +492,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 <aside class="docs-side" aria-label="Guide contents">
   <div class="sb-head">
     <span class="sb-title">Mac user guide</span>
-    <span class="sb-ver">Control 0.5.459</span>
+    <span class="sb-ver">Control 0.5.461</span>
   </div>
   <nav class="sb-nav" aria-label="Chapters">
     <a href="#top">Start</a>
@@ -521,14 +521,15 @@ p a.btn,.lead a.btn{text-decoration:none}
   <h1>COS Control, <span class="it goldt">from first run to fixes.</span></h1>
   <p class="lead">COS Control is the Mac companion for COS. It runs the COS server for you, puts your Claude, Codex and Cursor sessions in one place, dictates into any app, records Mac meetings and tracks Work. This guide covers every view and setting in the current release, and what to do when something looks stuck.</p>
   <div class="badges">
-    <span class="chip">Control <b>0.5.459</b> · build 514</span>
-    <span class="chip">Server <b>7.0.131</b></span>
+    <span class="chip">Control <b>0.5.461</b> · build 516</span>
+    <span class="chip">Server <b>7.0.132</b></span>
     <span class="chip">macOS 14+</span>
     <span class="chip">Apple silicon</span>
   </div>
   <div class="whatsnew" aria-labelledby="wn-h">
     <h2 id="wn-h">What&rsquo;s new</h2>
     <ul class="wn-list">
+      <li><a href="#release-461"><b>0.5.461 / server 7.0.132</b><span>Download recommended local models such as Qwen4 from Settings with live progress, setup ends on one ready screen, and Settings has one More per card.</span></a></li>
       <li><a href="#release-459"><b>0.5.459 / server 7.0.131</b><span>Work tasks run on any Mac with COS Control&rsquo;s own Python, Memories stops offering a Retry that cannot help, and reviewing a meeting recorded on a Mac without the COS pipeline works again.</span></a></li>
       <li><a href="#release-458"><b>0.5.458 / server 7.0.130</b><span>Miles Windu walks into Session 1 with his saber lit, Control Web gains Work &gt; Coordination, and the Node that COS sets up moves to 22.23.5 with two security updates.</span></a></li>
       <li><a href="#release-449"><b>0.5.449 / server 7.0.122</b><span>Set up COS in one click or step by step. This release also improves the Today question field and Mac and G2 transcripts.</span></a></li>
@@ -603,7 +604,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <li><h3>Let COS get ready</h3><p>COS checks your Mac, downloads its components, checks the download, starts the server and checks your AI connection. You can close the window while it works and reopen <strong>Setup guide</strong> from the COS menu later. If a step fails, choose <strong>Try again</strong>. An internet connection is needed for setup.</p></li>
     <li><h3>Choose access</h3><p>Each permission switches on one feature, and macOS asks before anything changes. Skip any of them: COS starts without them, and <strong>Permissions</strong> in the menu bar panel brings the list back. See <a href="#permissions">Permissions</a>.</p></li>
     <li><h3>Connect glasses (optional)</h3><p>COS checks <strong>Tailscale on this Mac</strong> and <strong>Tailscale on your phone</strong>, then shows a pairing code to type in COS Glasses. The card says <strong>This code is typed, not scanned.</strong> Its address line supports a companion that still asks for the Mac address. Pairing needs server 6.67 or newer. <strong>Allow pairing on this Wi-Fi (home only)</strong> is an opt-in alternative to Tailscale. Choose <strong>Set up later</strong> or <strong>Use just my Mac</strong> to skip. The <a href="/docs/">COS Glasses guide</a> covers the phone side.</p></li>
-    <li><h3>Make yourself at home</h3><p>The last step introduces Work, Sessions and Meetings, and the session pet, with Keep, Calm or Hide. Choose <strong>Finish setup</strong>. On a Mac new to COS Control, Activity then opens on <strong>Today</strong>, with the Ask box and <kbd>&#8984;K</kbd>, and Settings opens in a <strong>Basic</strong> view. A Mac that had COS Control before keeps its home and sees every setting.</p></li>
+    <li><h3>Make yourself at home</h3><p>Setup ends on one ready screen. It shows one line of proof, then only what this Mac has not set up yet, each with one button and <strong>Not now</strong>: your phone and glasses, your AI sessions, your calendars and a key. When nothing is left, try a dictation right there. The session pet offers Keep, Calm or Hide. Choose <strong>Finish setup</strong> or <strong>Open Activity</strong>. On a Mac new to COS Control, Activity then opens on <strong>Today</strong>, with the Ask box and <kbd>&#8984;K</kbd>. A Mac that had COS Control before keeps its home.</p></li>
   </ol>
 
   <div class="sub" id="setup-guide">
@@ -668,7 +669,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>When Accessibility is on but does not count</h3>
     <p>macOS keys the Accessibility switch to the app's signature. After an update the list can keep an old entry that no longer matches the installed app, so the switch looks on while COS still cannot use it. COS says so on the Permissions row: <strong>An update changed COS Control's signature, so the old switch no longer counts.</strong></p>
     <ul>
-      <li>In COS Control: <strong>Settings, Pet and appearance, Reset and add again</strong>, or the <strong>Already on? Reset and add again</strong> link on the Permissions row. It removes COS Control's old entry, asks macOS again and opens the list. Then switch COS Control on.</li>
+      <li>In COS Control: <strong>Already on? Reset and add again</strong> on the Accessibility row in Settings, Privacy and permissions, or the same link on the Permissions row. It removes COS Control's old entry, asks macOS again and opens the list. Then switch COS Control on.</li>
       <li>By hand: open <strong>System Settings, Privacy &amp; Security, Accessibility</strong>, select COS Control, click the minus button, then click plus, choose COS Control in Applications and switch it on.</li>
     </ul>
     <p>Switching the toggle off and on is often not enough. Since COS Control 0.5.318 the dictation card offers <strong>Reset</strong> beside <strong>Allow…</strong>, which does the same as Reset and add again.</p>
@@ -709,13 +710,13 @@ p a.btn,.lead a.btn{text-decoration:none}
 
   <div class="sub" id="settings">
     <h3>Settings</h3>
-    <p>Settings opens in Activity with ten categories on the left: General; AI and accounts; Glasses, phone and web; Meetings; Dictation; Transcription and voice; Work and agents; Privacy and permissions; Pet and appearance; System and updates. The categories arrived in 0.5.352. Since 0.5.389, Glasses and iPhone is named Glasses, phone and web, with a Phone and web section first.</p><p>A new install opens Settings in a <strong>Basic</strong> view: the settings most people change, with one <strong>Show all settings</strong> switch on every page. A Mac that had COS Control before opens on All settings. Your choice is kept once you flip the switch. Search finds every setting, including ones Basic leaves out, and says why a row is hidden: the server is not running, dictation is off, or it is in All settings. When the COS server is not answering, Settings says so at the top with Start, Install or Repair.</p>
+    <p>Settings opens in Activity with ten categories on the left: General; AI and accounts; Glasses, phone and web; Meetings; Dictation; Transcription and voice; Work and agents; Privacy and permissions; Pet; System and updates. The categories arrived in 0.5.352. Since 0.5.389, Glasses and iPhone is named Glasses, phone and web, with a Phone and web section first.</p><p>Each card shows the settings most people change, then one <strong>More</strong> with a count for the rest. A card with nothing shown before More keeps its title and a closed More. Search finds every setting. A result inside More opens that More, and search says why a row is hidden, for example when the server is not running or dictation is off. When the COS server is not answering, Settings says so at the top with Start, Install or Repair.</p>
     <ul>
-      <li>Each category is a set of cards. Settings you rarely need sit under <strong>Advanced</strong> in each card.</li>
+      <li>Each category is a set of cards. Settings you rarely need sit under <strong>More</strong> at the foot of each card.</li>
       <li><strong>On this page</strong> lists the cards in the category you are in. Click one to jump to it.</li>
       <li><strong>Search settings</strong> (<kbd>⌘F</kbd>) finds a setting by name and says where it is. A setting renamed in 0.5.352 is still found by its old name.</li>
       <li><kbd>⌘,</kbd>, the Dock menu, the pet, the welcome window and links from other views all open Settings here.</li>
-      <li>Prefer the old single page? Turn on <strong>Use classic Settings</strong> in General, Advanced. <strong>Use new Settings</strong>, at the top of the classic page, switches back.</li>
+      <li>Prefer the old single page? Turn on <strong>Use classic Settings</strong> in General, under More on the App card. <strong>Use new Settings</strong>, at the top of the classic page, switches back.</li>
     </ul>
   </div>
 
@@ -755,11 +756,11 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h4>Characters and pet settings</h4>
     <p>Windu&rsquo;s one-session running bursts now have matching cadence, with a shorter raised-saber pause. A failed cast load becomes eligible to retry on a later refresh after a five-second wait, rather than keeping the failed request latched. Healthy artwork is retained. This recovery fix does not establish why the reported running app repeated a lineup; that behavior was not reproduced. Exact stock packs update; custom artwork, timing and scale stay yours.</p>
     <p>Since 0.5.341, Nia, Elara and Rowan each have distinct Session 2 and 3 choreography and a 360 attack with four or more working sessions. Three opponent casts shuffle without immediate repeats. Sharper Retina artwork, saber contact, blaster deflections and recovery transitions carry through each encounter. Unmodified stock Jedi packs update automatically; custom artwork, timing, scale and Miles Windu are preserved.</p>
-    <p><strong>Cloud Puff</strong> is the default. Under Settings, Pet and appearance you can choose one of four animated Jedi (<strong>Jedi Miles Windu</strong>, <strong>Jedi Nia Solari</strong>, <strong>Jedi Elara Vale</strong>, <strong>Jedi Rowan Vale</strong>), a community pet from openpets.dev, or your own art using <strong>Choose</strong> beside an animation state. <strong>Use Cloud Puff</strong> goes back. Use the <a href="/control/#custom-pet-pack">custom pet builder</a> to copy a sprite prompt into your preferred image tool or bring your own video or image frames. Preview the motion, then enter your email to download the pack. Unzip the download. In Control 0.5.406, expand <strong>Advanced</strong> under <strong>Session pet</strong>, choose <strong>Install sprite pack</strong> and select the folder containing <code>manifest.json</code>. On earlier versions, including 0.5.397 and 0.5.405, use <strong>Choose</strong> beside each state and set its frame count. The older folder installer can remove other local Control data.</p>
+    <p><strong>Cloud Puff</strong> is the default. Under Settings, Pet you can choose one of four animated Jedi (<strong>Jedi Miles Windu</strong>, <strong>Jedi Nia Solari</strong>, <strong>Jedi Elara Vale</strong>, <strong>Jedi Rowan Vale</strong>), a community pet from openpets.dev, or your own art using <strong>Choose</strong> beside an animation state. <strong>Use Cloud Puff</strong> goes back. Use the <a href="/control/#custom-pet-pack">custom pet builder</a> to copy a sprite prompt into your preferred image tool or bring your own video or image frames. Preview the motion, then enter your email to download the pack. Unzip the download. In Control 0.5.461, turn on <strong>Session pet</strong>, open <strong>More</strong> on the Session pet card, choose <strong>Install sprite pack</strong> and select the folder containing <code>manifest.json</code>. From 0.5.406 to 0.5.459, the same button is under <strong>Advanced</strong> on that card. On earlier versions, including 0.5.397 and 0.5.405, use <strong>Choose</strong> beside each state and set its frame count. The older folder installer can remove other local Control data.</p>
     <ul>
       <li><strong>Session pet</strong> switches the pet on or off. It is on by default.</li>
       <li>Pet size (Small, Medium, Large or Custom), <strong>Character size</strong> (default 300%), <strong>Character speed</strong> (default 100%, which matches the pack) and <strong>Motion</strong> (Full, Calm or None). macOS Reduce Motion freezes animated strips.</li>
-      <li><strong>Jump to session needs Accessibility</strong>, with <strong>Allow</strong> and <strong>Reset and add again</strong>.</li>
+      <li>If the pet cannot jump to a session, the card says <strong>Needs Accessibility</strong>, with <strong>Open Privacy</strong>. <strong>Reset and add again</strong> is there, on the Accessibility row.</li>
       <li>Dictation start and stop sounds follow the pet unless you choose others. See <a href="#dictation-sounds">Sounds</a>.</li>
     </ul>
   </div>
@@ -836,7 +837,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Prepare before the call</h3>
     <p><strong>Prep me</strong> opens a draft on Mac and COS Control Web. Add notes and up to 10 files, then press <strong>Prep</strong>. With no notes, Prep uses the default brief. Keep replying to steer the preparation; your ordinary Ask draft stays separate.</p>
     <p>When the call starts, choose <strong>Add prep to this meeting</strong> and check the title, date and context preview. This adds a frozen copy of your prep notes and ready files to that specific live recording, where Live Ask and saved review can use them. COS does not attach prep automatically by matching titles or times. Later draft edits need another explicit add. Files without readable text remain in the draft but add no text to the prompt.</p>
-    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.131</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
+    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.132</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
   </div>
 
   <div class="sub" id="view-memories">
@@ -1357,7 +1358,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     </div>
     <div class="card" id="fix-accessibility">
       <h3>Accessibility is on, but dictation only copies the text</h3>
-      <p>The card says <strong>Allow COS Control in Accessibility</strong> while System Settings shows COS Control switched on. macOS can keep an old entry that no longer matches the installed app, often after an update. Remove it and add it again: open <strong>System Settings, Privacy &amp; Security, Accessibility</strong>, select <strong>COS Control</strong>, click the minus button, then click plus, choose COS Control in Applications and switch it on. In COS Control you can do the same from <strong>Settings, Pet and appearance, Reset and add again</strong>. Switching the toggle off and on is often not enough.</p>
+      <p>The card says <strong>Allow COS Control in Accessibility</strong> while System Settings shows COS Control switched on. macOS can keep an old entry that no longer matches the installed app, often after an update. Remove it and add it again: open <strong>System Settings, Privacy &amp; Security, Accessibility</strong>, select <strong>COS Control</strong>, click the minus button, then click plus, choose COS Control in Applications and switch it on. In COS Control you can do the same from <strong>Settings, Privacy and permissions, Reset and add again</strong>. Switching the toggle off and on is often not enough.</p>
     </div>
     <div class="card" id="fix-system-audio">
       <h3>COS Control is missing from Screen &amp; System Audio Recording</h3>
@@ -1410,7 +1411,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     </div>
     <div class="card">
       <h3>Jump to session does not bring the window forward</h3>
-      <p>Jumping needs Accessibility. Choose <strong>Allow</strong> under Settings, Pet and appearance; if it is already on, use <strong>Reset and add again</strong>.</p>
+      <p>Jumping needs Accessibility. When it is missing, the Session pet card says <strong>Needs Accessibility</strong>, with <strong>Open Privacy</strong>. In Privacy, choose <strong>Allow</strong> on the Accessibility row; if it is already on, use <strong>Reset and add again</strong>.</p>
     </div>
     <div class="card">
       <h3>Restart or Update Server is greyed out</h3>
@@ -1468,6 +1469,9 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p class="ch-sub">Recent COS Control releases, newest first.</p>
     <p class="lead">Each release also opens in What's New inside the app. The full history is in the COS Control changelog.</p>
   </div>
+    <section class="note" id="release-461"><h3>Control 0.5.461 / server 7.0.132</h3>
+    <p><strong>Local models.</strong> Settings, Local model, lists the recommended Ollama models that fit this Mac, with Download, live progress, Cancel and Use. Nothing downloads until you click. A download keeps going when you close Settings, and reopening Settings shows its progress again. Update pulls only what changed.</p><p><strong>Server 7.0.132.</strong> With no model chosen, COS uses the best recommended model you have downloaded. The list of recommended models is read from gotcos.com, so a new model can be recommended without an app update.</p><p><strong>Setup.</strong> Setup ends on one ready screen. It shows one line of proof, then only what this Mac has not set up yet, each with one button: your phone and glasses, your AI sessions, your calendars and a key. When nothing is left, try a dictation right there. Pairing your phone and glasses is part of Set up everything when you choose My Mac and glasses, or when your phone is on Tailscale. It is optional and never holds setup up.</p><p><strong>Sessions.</strong> Show your AI sessions has a Turn on button in setup and in Sessions. Continue is already on.</p><p><strong>Calendars.</strong> Connecting your calendars picks the ones you own and leaves out shared, holiday and birthday calendars. Change the picks in Settings, Meetings, where Calendars now lives.</p><p><strong>Settings.</strong> Each card has one More in place of Show all settings and Advanced. Search still finds every setting, and Use classic Settings is still there. Times follow your Mac&rsquo;s 12 or 24-hour setting unless you chose one. On a new install, glasses settings wait until you pair glasses or choose My Mac and glasses.</p><p><strong>Includes 0.5.460.</strong> 0.5.460 was not released on its own. Its changes are part of this release.</p>
+    </section>
     <section class="note" id="release-459"><h3>Control 0.5.459 / server 7.0.131</h3>
     <p><strong>Work.</strong> Work tasks now run on a Mac without Homebrew Python. COS Control carries its own Python and gives it to the server, so the glasses no longer say your Python is out of date. Restart COS from the COS Control menu once after updating.</p><p><strong>Meetings.</strong> Reviewing a meeting recorded on a Mac without the COS pipeline works again. When a review is refused, Work now says why and what to do.</p><p><strong>Memories.</strong> On a Mac without the COS pipeline, Recent learning and Knowledge say they are optional parts this Mac does not have, on Mac and in Control Web, and the Retry that could never help is gone. Your saved memories work as before.</p><p><strong>Settings.</strong> Troubleshooting has Export diagnostics. It shows you everything in a redacted file first, then saves it to your Desktop so you can email it to the COS team. Nothing is sent for you.</p><p><strong>Download.</strong> COS Control&rsquo;s own Python adds about 26 MB to the installed app.</p>
     </section>
