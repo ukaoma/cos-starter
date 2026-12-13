@@ -1341,13 +1341,15 @@ Tap=Latest  ↓ Menu  ↑ Messages
   <div class="sec-head">
     <h2 class="ch"><span class="num">2C.</span> Hey Even</h2>
     <p class="ch-sub">Your own COS as the Even AI agent.</p>
-    <p class="lead">Say &ldquo;Hey Even&rdquo; on your Even glasses and COS answers from your own Mac. Ask a question, check your sessions, ask about your day, or store a thought and recall it later. Even sends what you say to the COS server on your Mac, and the answer comes back to the lens.</p>
+    <p class="lead">Say &ldquo;Hey Even&rdquo; on your Even glasses and COS answers from your own Mac. Ask a question, check your sessions, ask about your day, or keep a thought as a note. The Even app passes what you say to the COS server on your Mac, and the answer comes back to the lens.</p>
   </div>
   <p style="font-size:.95rem"><strong>Needs</strong> server {{SERVER_VERSION}} or newer. The Hey Even card in COS Control Settings needs COS Control {{CONTROL_VERSION}} or newer, and the Set up Hey Even page needs COS Glasses {{GLASSES_VERSION}} or newer. Either one gives you the same URL and token.</p>
+  <p style="font-size:.95rem;margin-top:10px"><strong>New install or update.</strong> On a new install, Hey Even and its actions start on. Updating an existing install does not turn Hey Even on: open the Hey Even card in COS Control Settings and turn it on there.</p>
 
   <h3 id="hey-even-need" style="margin-top:24px">What you need</h3>
   <ul style="font-size:.95rem;margin:8px 0 0 1.1rem;padding:0">
     <li><strong>The COS server on your Mac</strong>, running under COS Control or in a terminal. Keep the Mac awake.</li>
+    <li><strong>Claude Code installed and signed in on the Mac.</strong> Hey Even answers with it, even if you use Codex or Cursor for everything else.</li>
     <li><strong>Tailscale on the phone and the Mac</strong>, signed in to the same account. Keep Tailscale on in the phone.</li>
     <li><strong>The COS Glasses app token.</strong> Hey Even uses the same token you used to connect COS Glasses. Keep it private and never paste it into a chat.</li>
   </ul>
@@ -1357,7 +1359,8 @@ Tap=Latest  ↓ Menu  ↑ Messages
     <li>
       <h3>Copy the URL and token</h3>
       <p>On the Mac, open COS Control, then <strong>Settings</strong>, and search for <strong>Hey Even</strong>. Or on the phone, open COS Glasses and go to <strong>Set up Hey Even</strong>. Copy the URL first, then the token. Only the last four characters of the token are shown.</p>
-      <p>The best address is listed first. A Tailscale name starting with <code>https://</code> and ending in <code>:3143/v1/chat/completions</code> works anywhere your phone has Tailscale. A Tailscale address such as <code>http://100.x.y.z:3141/v1/chat/completions</code> works the same way. An address starting with <code>192.168.</code> works only on the same Wi-Fi as the Mac. Never use <code>localhost</code> or <code>127.0.0.1</code>: on the phone those mean the phone itself.</p>
+      <p>Your URL looks like <code>http://100.x.y.z:3141/v1/chat/completions</code>. That is your Mac&rsquo;s Tailscale address, and Tailscale already encrypts the link, so plain <code>http</code> is right here. Never use <code>localhost</code> or <code>127.0.0.1</code>: on the phone those mean the phone itself.</p>
+      <p style="font-size:.9rem"><strong>Optional:</strong> if you turned on the HTTPS name for your Mac in COS Control Settings, the card also offers an address starting with <code>https://</code> and ending in <code>:3143/v1/chat/completions</code>. Either one works.</p>
     </li>
     <li>
       <h3>Open Custom agent in the Even App</h3>
@@ -1377,28 +1380,37 @@ Tap=Latest  ↓ Menu  ↑ Messages
     </li>
   </ol>
 
+  <div class="note" id="hey-even-actions">
+    <h3>What it can do without asking you first</h3>
+    <p>Hey Even can act on your Mac. After it asks and hears a spoken &ldquo;yes&rdquo; near the glasses, it can <strong>start a new agent session</strong>, <strong>nudge a session that is running</strong>, or <strong>run a routine</strong>. Those agents then work on your Mac without asking you for permission, the same way they do when you start them yourself. COS cannot tell whose voice said yes.</p>
+    <p style="margin-top:8px">To turn these off, open COS Control <strong>Settings</strong>, <strong>Hey Even</strong>, and switch off its actions.</p>
+  </div>
+
   <!-- Default capabilities: confirm each row against the published server {{SERVER_VERSION}} changelog before release. -->
-  <h3 id="hey-even-can" style="margin-top:30px">What it can do by default</h3>
+  <h3 id="hey-even-can" style="margin-top:30px">What you can ask</h3>
   <div class="tw"><table>
     <tr><th>Ask</th><th>What happens</th></tr>
     <tr><td><strong>Questions</strong></td><td>Short spoken answers. It can search the web for current facts, which takes longer. It cannot open a specific web page.</td></tr>
     <tr><td><strong>Your sessions</strong></td><td>&ldquo;What are my open sessions?&rdquo; or &ldquo;Which sessions are working?&rdquo; reads your Claude, Codex and Cursor sessions on the Mac.</td></tr>
     <tr><td><strong>Your day</strong></td><td>Ask what is coming up. COS answers from the same sources as Today on your Mac.</td></tr>
-    <tr><td><strong>Store a thought</strong></td><td>Start with &ldquo;Remember this&rdquo; and COS saves it to your memory on the Mac. The reply says where it went.</td></tr>
-    <tr><td><strong>Recall it later</strong></td><td>Ask what you said about it, even days later. COS looks it up in your memory.</td></tr>
+    <tr><td><strong>Keep a thought</strong></td><td>Say what you want to keep and COS saves it as a note on the Mac. Start with &ldquo;Remember this&rdquo; to save it to memory instead. The reply says where it went.</td></tr>
+    <tr><td><strong>Look it up</strong></td><td>Ask for your recent notes, or ask who someone is, or what a company or project is. COS looks the name up in your memory.</td></tr>
   </table></div>
-  <p style="font-size:.95rem">It remembers the conversation. Say <strong>&ldquo;new conversation&rdquo;</strong> to start fresh; it also starts fresh after 8 hours without a message. Anything that changes something, such as nudging a session, asks for your yes first.</p>
+  <p style="font-size:.95rem">It remembers the conversation. Say <strong>&ldquo;new conversation&rdquo;</strong> to start fresh; it also starts fresh after 8 hours without a message.</p>
+
+  <div class="note" id="hey-even-privacy">
+    <h3>What it reads, and where it goes</h3>
+    <p>The Even app passes what you say to the COS server on your Mac. To answer, COS reads what it already has on the Mac, such as your calendar, sessions, tasks, meetings and recent messages, and sends your question with that context to Claude, Anthropic&rsquo;s model, through Claude Code. The answer goes back through the Even app to the lens. Apple is involved only if you turn on phone notifications. Your notes, memory, meeting recordings, session history and the token stay on your Mac.</p>
+  </div>
 
   <h3 id="hey-even-fixes" style="margin-top:30px">If something goes wrong</h3>
   <div class="tw"><table>
     <tr><th>You see</th><th>Try this</th></tr>
     <tr><td><strong>Network error on Save</strong></td><td>Check that Tailscale says Connected on the phone and the Mac is awake. Then copy the URL and token again and paste both. The URL must end in <code>/v1/chat/completions</code>.</td></tr>
+    <tr><td><strong>Save works, but every question says try again</strong></td><td>Claude Code is not signed in on the Mac. Open Claude Code on the Mac, sign in, then ask again.</td></tr>
     <tr><td><strong>Save works, but a question fails or is slow</strong></td><td>Short questions usually answer in a few seconds. A question that needs a web search takes about 10 to 15 seconds, and a long one can take longer than Even waits. Ask a shorter question, or ask it again.</td></tr>
-    <tr><td><strong>Works at home, not away</strong></td><td>You are probably using the <code>192.168.</code> address, which works only on the same Wi-Fi. Copy the Tailscale name or the <code>100.</code> address instead, and keep Tailscale on in the phone.</td></tr>
-    <tr><td><strong>The Tailscale name stops working</strong></td><td>Its certificate has an expiry date. Use the <code>100.</code> address instead until the Mac renews it.</td></tr>
+    <tr><td><strong>Tailscale is off on the phone</strong></td><td>The <code>100.</code> address only works while Tailscale is on. Turn it on, check it says Connected, and ask again. You can also use your Mac&rsquo;s Wi-Fi address, starting with <code>192.168.</code>, but only on the same Wi-Fi, and your token then travels over the network unencrypted. Use the Tailscale address wherever you can.</td></tr>
   </table></div>
-
-  <div class="note" id="sessions-widget"><p><strong>Sessions on the Even dashboard.</strong> The COS Glasses app also puts your sessions on the Even dashboard on your glasses. The card lists up to four sessions, the ones waiting on you first, then the ones working. Expanded, it lists up to eight, or shows one session in depth when you pin it with <strong>Show on Dashboard</strong> in COS, Sessions on the phone. Turn it on in COS Glasses Settings, System, <strong>Sessions widget</strong>. A widget cannot open COS, so pinning is how you pick a session.</p></div>
 </section>
 
 <!-- ── 03 ASK ── -->
