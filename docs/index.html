@@ -1344,7 +1344,7 @@ Tap=Latest  ↓ Menu  ↑ Messages
     <p class="lead">Say &ldquo;Hey Even&rdquo; on your Even glasses and COS answers from your own Mac. Ask a question, check your sessions, ask about your day, or keep a thought as a note. The Even app passes what you say to the COS server on your Mac, and the answer comes back to the lens.</p>
   </div>
   <p style="font-size:.95rem"><strong>Needs</strong> server {{SERVER_VERSION}} or newer. The Hey Even card in COS Control Settings needs COS Control {{CONTROL_VERSION}} or newer, and the Set up Hey Even page needs COS Glasses {{GLASSES_VERSION}} or newer. Either one gives you the same URL and token.</p>
-  <p style="font-size:.95rem;margin-top:10px"><strong>New install or update.</strong> On a new install, Hey Even and its actions start on. Updating an existing install does not turn Hey Even on: open the Hey Even card in COS Control Settings and turn it on there.</p>
+  <p style="font-size:.95rem;margin-top:10px"><strong>New install or update.</strong> On a new install, Hey Even and its actions start on. Updating an existing install does not turn Hey Even on: open COS Control Settings, Hey Even, and turn on the <strong>Hey Even</strong> switch.</p>
 
   <h3 id="hey-even-need" style="margin-top:24px">What you need</h3>
   <ul style="font-size:.95rem;margin:8px 0 0 1.1rem;padding:0">
@@ -1358,9 +1358,9 @@ Tap=Latest  ↓ Menu  ↑ Messages
   <ol class="steps">
     <li>
       <h3>Copy the URL and token</h3>
-      <p>On the Mac, open COS Control, then <strong>Settings</strong>, and search for <strong>Hey Even</strong>. Or on the phone, open COS Glasses and go to <strong>Set up Hey Even</strong>. Copy the URL first, then the token. Only the last four characters of the token are shown.</p>
+      <p>On the Mac, open COS Control, then <strong>Settings</strong>, and search for <strong>Hey Even</strong>. Or on the phone, open COS Glasses, then <strong>Settings</strong>, <strong>System</strong>, <strong>Set up Hey Even</strong>. Copy the URL first, then the token. Only the last four characters of the token are shown.</p>
       <p>Your URL looks like <code>http://100.x.y.z:3141/v1/chat/completions</code>. That is your Mac&rsquo;s Tailscale address, and Tailscale already encrypts the link, so plain <code>http</code> is right here. Never use <code>localhost</code> or <code>127.0.0.1</code>: on the phone those mean the phone itself.</p>
-      <p style="font-size:.9rem"><strong>Optional:</strong> if you turned on the HTTPS name for your Mac in COS Control Settings, the card also offers an address starting with <code>https://</code> and ending in <code>:3143/v1/chat/completions</code>. Either one works.</p>
+      <p style="font-size:.9rem">If your Mac already serves COS at an <code>https://</code> address ending in <code>.ts.net</code> (set up with phone approvals), the card lists that address too. Otherwise use the <code>http://100.x</code> address.</p>
     </li>
     <li>
       <h3>Open Custom agent in the Even App</h3>
@@ -1383,7 +1383,7 @@ Tap=Latest  ↓ Menu  ↑ Messages
   <div class="note" id="hey-even-actions">
     <h3>What it can do without asking you first</h3>
     <p>Hey Even can act on your Mac. After it asks and hears a spoken &ldquo;yes&rdquo; near the glasses, it can <strong>start a new agent session</strong>, <strong>nudge a session that is running</strong>, or <strong>run a routine</strong>. Those agents then work on your Mac without asking you for permission, the same way they do when you start them yourself. COS cannot tell whose voice said yes.</p>
-    <p style="margin-top:8px">To turn these off, open COS Control <strong>Settings</strong>, <strong>Hey Even</strong>, and switch off its actions.</p>
+    <p style="margin-top:8px">To stop this, open COS Control <strong>Settings</strong>, <strong>Hey Even</strong>, and turn off <strong>&ldquo;Let Hey Even start and steer agents&rdquo;</strong>. Answers, weather, notes, tasks and reminders keep working.</p>
   </div>
 
   <!-- Default capabilities: confirm each row against the published server {{SERVER_VERSION}} changelog before release. -->
