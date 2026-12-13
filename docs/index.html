@@ -742,6 +742,7 @@ section.light .hud-cap{color:rgba(46,31,16,.66)}
     <a href="#setup">Setup</a>
     <a href="#mac-control">Mac app</a>
     <a href="#sessions">Sessions</a>
+    <a href="#hey-even">Hey Even</a>
     <a href="#ask">Ask</a>
     <a href="#photos">Rich media</a>
     <a href="#lens">The Lens</a>
@@ -779,6 +780,7 @@ section.light .hud-cap{color:rgba(46,31,16,.66)}
     <a href="#setup">Setup</a>
     <a href="#mac-control">Mac app</a>
     <a href="#sessions">Sessions</a>
+    <a href="#hey-even">Hey Even</a>
     <a href="#ask">Ask</a>
     <a href="#photos">Rich media</a>
     <a href="#lens">The Lens</a>
@@ -1331,6 +1333,72 @@ Tap=Latest  ↓ Menu  ↑ Messages
   </table></div>
   <p style="font-size:.95rem">Same rules as every footer menu: one tap opens it on Back, the ring moves the cursor and wraps at both ends, a second tap selects. Scroll up twice at the top of the queue (or down twice at the bottom) to return to Sessions on the row you came from. Queue availability follows the provider and connected server. A server older than 6.48.1 has no queue route and the page says to update it; native Codex queue management and in-place edits need 6.61.6.</p>
 
+</section>
+
+<!-- ── 2C HEY EVEN ── -->
+<!-- Version placeholders {{SERVER_VERSION}}, {{CONTROL_VERSION}}, {{GLASSES_VERSION}} are filled only after each release is published (npm latest, appcast, Even Hub). Once filled they are since-facts: never sweep them forward. -->
+<section class="wrap reveal light" id="hey-even">
+  <div class="sec-head">
+    <h2 class="ch"><span class="num">2C.</span> Hey Even</h2>
+    <p class="ch-sub">Your own COS as the Even AI agent.</p>
+    <p class="lead">Say &ldquo;Hey Even&rdquo; on your Even glasses and COS answers from your own Mac. Ask a question, check your sessions, ask about your day, or store a thought and recall it later. Even sends what you say to the COS server on your Mac, and the answer comes back to the lens.</p>
+  </div>
+  <p style="font-size:.95rem"><strong>Needs</strong> server {{SERVER_VERSION}} or newer. The Hey Even card in COS Control Settings needs COS Control {{CONTROL_VERSION}} or newer, and the Set up Hey Even page needs COS Glasses {{GLASSES_VERSION}} or newer. Either one gives you the same URL and token.</p>
+
+  <h3 id="hey-even-need" style="margin-top:24px">What you need</h3>
+  <ul style="font-size:.95rem;margin:8px 0 0 1.1rem;padding:0">
+    <li><strong>The COS server on your Mac</strong>, running under COS Control or in a terminal. Keep the Mac awake.</li>
+    <li><strong>Tailscale on the phone and the Mac</strong>, signed in to the same account. Keep Tailscale on in the phone.</li>
+    <li><strong>The COS Glasses app token.</strong> Hey Even uses the same token you used to connect COS Glasses. Keep it private and never paste it into a chat.</li>
+  </ul>
+
+  <h3 id="hey-even-steps" style="margin-top:30px">Set it up</h3>
+  <ol class="steps">
+    <li>
+      <h3>Copy the URL and token</h3>
+      <p>On the Mac, open COS Control, then <strong>Settings</strong>, and search for <strong>Hey Even</strong>. Or on the phone, open COS Glasses and go to <strong>Set up Hey Even</strong>. Copy the URL first, then the token. Only the last four characters of the token are shown.</p>
+      <p>The best address is listed first. A Tailscale name starting with <code>https://</code> and ending in <code>:3143/v1/chat/completions</code> works anywhere your phone has Tailscale. A Tailscale address such as <code>http://100.x.y.z:3141/v1/chat/completions</code> works the same way. An address starting with <code>192.168.</code> works only on the same Wi-Fi as the Mac. Never use <code>localhost</code> or <code>127.0.0.1</code>: on the phone those mean the phone itself.</p>
+    </li>
+    <li>
+      <h3>Open Custom agent in the Even App</h3>
+      <p>In the Even App on your phone, open <strong>Even AI</strong>, then <strong>Settings</strong>, <strong>Agent configuration</strong>, <strong>Custom agent</strong>.</p>
+    </li>
+    <li>
+      <h3>Name it COS and paste</h3>
+      <p>Name the agent <strong>COS</strong>. Paste the URL into the URL field and the token into the token field. Even reserves these names, so do not use them: Even Agent, Even AI, Muse, Grok Bot, Hark Pro and Dot.</p>
+    </li>
+    <li>
+      <h3>Save</h3>
+      <p>Tap <strong>Save</strong>. Even checks the connection before it saves, so a wrong URL or token shows up here, not later. Then select <strong>COS</strong> as your agent.</p>
+    </li>
+    <li>
+      <h3>Run the blue lantern test</h3>
+      <p>Say &ldquo;Hey Even, my test phrase is blue lantern.&rdquo; Then ask &ldquo;Hey Even, what was my test phrase?&rdquo; It should answer <strong>blue lantern</strong>. That proves the answer came from your Mac and that COS kept the conversation.</p>
+    </li>
+  </ol>
+
+  <!-- Default capabilities: confirm each row against the published server {{SERVER_VERSION}} changelog before release. -->
+  <h3 id="hey-even-can" style="margin-top:30px">What it can do by default</h3>
+  <div class="tw"><table>
+    <tr><th>Ask</th><th>What happens</th></tr>
+    <tr><td><strong>Questions</strong></td><td>Short spoken answers. It can search the web for current facts, which takes longer. It cannot open a specific web page.</td></tr>
+    <tr><td><strong>Your sessions</strong></td><td>&ldquo;What are my open sessions?&rdquo; or &ldquo;Which sessions are working?&rdquo; reads your Claude, Codex and Cursor sessions on the Mac.</td></tr>
+    <tr><td><strong>Your day</strong></td><td>Ask what is coming up. COS answers from the same sources as Today on your Mac.</td></tr>
+    <tr><td><strong>Store a thought</strong></td><td>Start with &ldquo;Remember this&rdquo; and COS saves it to your memory on the Mac. The reply says where it went.</td></tr>
+    <tr><td><strong>Recall it later</strong></td><td>Ask what you said about it, even days later. COS looks it up in your memory.</td></tr>
+  </table></div>
+  <p style="font-size:.95rem">It remembers the conversation. Say <strong>&ldquo;new conversation&rdquo;</strong> to start fresh; it also starts fresh after 8 hours without a message. Anything that changes something, such as nudging a session, asks for your yes first.</p>
+
+  <h3 id="hey-even-fixes" style="margin-top:30px">If something goes wrong</h3>
+  <div class="tw"><table>
+    <tr><th>You see</th><th>Try this</th></tr>
+    <tr><td><strong>Network error on Save</strong></td><td>Check that Tailscale says Connected on the phone and the Mac is awake. Then copy the URL and token again and paste both. The URL must end in <code>/v1/chat/completions</code>.</td></tr>
+    <tr><td><strong>Save works, but a question fails or is slow</strong></td><td>Short questions usually answer in a few seconds. A question that needs a web search takes about 10 to 15 seconds, and a long one can take longer than Even waits. Ask a shorter question, or ask it again.</td></tr>
+    <tr><td><strong>Works at home, not away</strong></td><td>You are probably using the <code>192.168.</code> address, which works only on the same Wi-Fi. Copy the Tailscale name or the <code>100.</code> address instead, and keep Tailscale on in the phone.</td></tr>
+    <tr><td><strong>The Tailscale name stops working</strong></td><td>Its certificate has an expiry date. Use the <code>100.</code> address instead until the Mac renews it.</td></tr>
+  </table></div>
+
+  <div class="note" id="sessions-widget"><p><strong>Sessions on the Even dashboard.</strong> The COS Glasses app also puts your sessions on the Even dashboard on your glasses. The card lists up to four sessions, the ones waiting on you first, then the ones working. Expanded, it lists up to eight, or shows one session in depth when you pin it with <strong>Show on Dashboard</strong> in COS, Sessions on the phone. Turn it on in COS Glasses Settings, System, <strong>Sessions widget</strong>. A widget cannot open COS, so pinning is how you pick a session.</p></div>
 </section>
 
 <!-- ── 03 ASK ── -->
@@ -3019,7 +3087,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
   var sIn = document.getElementById('docSearch');
   var sPanel = document.getElementById('searchPanel');
   if (sIn && sPanel) {
-    var SEC = [['top','Start'],['ring-path','Ring controls'],['how','How it works'],['setup','Setup'],['mac-control','Mac app'],['sessions','Sessions'],['ask','Ask'],['photos','Rich media'],['lens','The Lens'],['jobs','Jobs'],['recall','Recall'],['meetings','Meetings'],['dictation','Dictation'],['models','Models'],['privacy','Privacy'],['settings','Settings'],['fixes','Fixes'],['faq','FAQ'],['releases','Release notes']];
+    var SEC = [['top','Start'],['ring-path','Ring controls'],['how','How it works'],['setup','Setup'],['mac-control','Mac app'],['sessions','Sessions'],['hey-even','Hey Even'],['ask','Ask'],['photos','Rich media'],['lens','The Lens'],['jobs','Jobs'],['recall','Recall'],['meetings','Meetings'],['dictation','Dictation'],['models','Models'],['privacy','Privacy'],['settings','Settings'],['fixes','Fixes'],['faq','FAQ'],['releases','Release notes']];
     var idx = [];
     SEC.forEach(function(pair){
       var sec = document.getElementById(pair[0]); if (!sec) return;
