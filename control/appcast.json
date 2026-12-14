@@ -2,17 +2,127 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.461",
-      "build": 516,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.461/COS-Control-macOS-arm64-0.5.461.zip",
-      "sha256": "79bcbf853a1b6d48db899b47510c3af231daadf19f3ed4655af5a6c03970923c",
+      "version": "0.5.474",
+      "build": 529,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.474/COS-Control-macOS-arm64-0.5.474.zip",
+      "sha256": "2203af87eba357804b74804983dc0be70aec49f56b03a89cb99868415e63bb5a",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.132",
-      "publishedAt": "2026-12-08T16:48:07Z",
-      "notes": "Download recommended local models such as Qwen4 from Settings with live progress, setup ends on one ready screen, and Settings has one More per card.",
+      "serverTarget": "7.0.181",
+      "publishedAt": "2026-12-14T22:17:02Z",
+      "notes": "Make your own COS the Even AI agent with Hey Even, set it up from Settings on the Mac or in Control Web, and build Routines step by step. Meeting chat works while you record.",
       "whatsNew": {
-        "summary": "Download recommended local models from Settings with live progress, and setup ends on one ready screen. Plus everything in 0.5.459.",
+        "summary": "No more freeze when a Mac recording and a glasses recording of the same meeting are live together. Pairs with server 7.0.181. Plus everything in 0.5.473: chat with COS while recording, then pick up where you left off in the saved meeting.",
         "sections": [
+          {
+            "title": "0.5.474",
+            "items": [
+              "Fixed a freeze when a Mac recording and a glasses recording of the same meeting were live at the same time. The live view now switches between them smoothly.",
+              "Pairs with server 7.0.181. Set up Hey Even from the Hey Even card in Control Web Settings, under Glasses, phone and web. Questions about a session keep getting an answer when COS can't confirm which session you mean."
+            ]
+          },
+          {
+            "title": "0.5.473",
+            "items": [
+              "Ask a follow-up as the transcript grows. Each reply shows how far into the call COS read.",
+              "Select a citation to read its source. Confidence stays below the answer.",
+              "Quick prompts are in the sparkles menu. Save a next step for review in Work from a completed meeting.",
+              "In Control Web, choose Sonnet or Haiku for Hey Even in Settings under Glasses, phone and web."
+            ]
+          },
+          {
+            "title": "0.5.472",
+            "items": [
+              "Open Settings and choose Glasses, phone and web. The Hey Even card helps you copy the address and token for this Mac, set up COS in the Even App and test the connection.",
+              "You can turn on Hey Even without enabling agent controls. Starting and steering agents requires a separate confirmation.",
+              "Use your own Hey Even COS agent from your glasses: say Hey Even, tell COS a thought to keep, and ask for it again later.",
+              "The card shows what your Mac reports, such as Tailscale not being connected, and what Hey Even needs: Claude Code, installed and signed in on this Mac. If your Mac runs an older COS, it says to update COS on this Mac and still shows the steps.",
+              "Setting up from your iPhone? Open Control Web on the phone, go to Settings, Glasses, phone and web, and use the same Hey Even card to copy the address and token.",
+              "Today and Work know you by the name in your COS profile, so your own suggestions read as yours and you are not listed among the people in your meetings.",
+              "New since 0.5.461: Routines with a canvas builder and Ask COS on a routine's page, no length limit on what you type or paste, a round Send button, and Today's Needs you card listing what waits on you."
+            ]
+          },
+          {
+            "title": "0.5.471",
+            "items": [
+              "Routines, with server 7.0.142: Ask COS on a routine's page proposes changes to its steps, and nothing changes until you tick them and press Accept. Turn it on or off under Settings, Work and agents, Routines."
+            ]
+          },
+          {
+            "title": "0.5.470",
+            "items": [
+              "Messages, Sessions and Work chat, with server 7.0.141: no more character limit on what you type or paste. Ask, Drop, replies, session messages, Start a session and Work card requests all go whole.",
+              "Long messages show their start with a Show all button, so screens stay quick. Ask again sends the whole question, never just the start.",
+              "Your message history keeps working however long your messages get: long ones are stored in full beside it."
+            ]
+          },
+          {
+            "title": "0.5.469",
+            "items": [
+              "Messages, Sessions and Today, with server 7.0.140: Send is always a 44 by 44 circle. It no longer stretches into an oval with the keyboard up, a request card open or a long draft."
+            ]
+          },
+          {
+            "title": "0.5.468",
+            "items": [
+              "Routines, with server 7.0.139: the builder shows the canvas from 600 points wide, so an unfolded phone gets the canvas. A folded phone keeps the list.",
+              "Messages and Sessions: Send is a round button with the keyboard up as well as down."
+            ]
+          },
+          {
+            "title": "0.5.467",
+            "items": [
+              "Routines, with server 7.0.138: on a wide screen the builder is a canvas. Drag a box to arrange it, drag the background to move around, and use Zoom, Fit and Tidy up.",
+              "Where a box sits never changes the order. Steps run by their numbers; use Move earlier or Move later to change it.",
+              "A long routine opens zoomed out, and the page says when some steps are out of view. On a folded phone the steps show as a list in run order.",
+              "While a routines file cannot be read, routines are held: nothing runs on its own and Run now waits, and the page says so. A failed save never turns a routine off."
+            ]
+          },
+          {
+            "title": "0.5.466",
+            "items": [
+              "Messages has an Archived agents row under New agent. Open it, see what you archived, and press Restore to bring one back as it was. The row steps aside while New agent or that page is open.",
+              "A restore that cannot happen says why on that row: another agent has the name, or you are at the 12 agent limit.",
+              "Routines, with server 7.0.137: a step's words can no longer carry characters no screen shows, and a routines file that could not be read is never written over.",
+              "When agents are off, COS says why in the server's own words when the server gives a reason.",
+              "Roll back server checks for waiting agent turns before it moves to a server older than 7.0.133. If it cannot check, it asks a second question, with Cancel and Roll back anyway, before it goes ahead."
+            ]
+          },
+          {
+            "title": "0.5.465",
+            "items": [
+              "Open Routines to pick days and a time, then add a skill and the steps that follow it.",
+              "Run through a step to check the result. A full run delivers one answer to Messages, with each step available in run history.",
+              "Use the week view in Control Web to check what is coming up. Multi-step routines can run up to three times a day."
+            ]
+          },
+          {
+            "title": "0.5.464",
+            "items": [
+              "New agent in Messages opens a full card in place of the list: name, description, model, effort and instructions in one place. Create agent and Cancel sit at the top, so they stay in view at any window size.",
+              "The card uses the same model and effort lists as an agent's Settings. A new agent still starts Read only; change that in its Settings.",
+              "The card says why Create agent is off, and a long answer from the server shows on two lines with the whole text on hover.",
+              "If an agent is made but its instructions do not save, the text you typed is kept until COS Control quits. The card offers Save instructions again, a line under New agent opens that agent's Settings, and Settings offers Put them back. A retry never writes over instructions saved somewhere else.",
+              "Control Web, with server 7.0.135: an agent's Settings and New agent fit the open phone at full screen, the form scrolls in its own column, and archived agents can be listed and restored."
+            ]
+          },
+          {
+            "title": "0.5.463",
+            "items": [
+              "Today's Needs you card shows one row for a batch of chat questions waiting on your reply, with how many there are, in place of a row for each one. Up to three are still listed one by one.",
+              "Today's number counts that batch once, so it no longer jumps when many questions arrive together."
+            ]
+          },
+          {
+            "title": "0.5.462",
+            "items": [
+              "Named agents, a preview that stays off until agents are turned on for this Mac. Agents sit in Messages under COS. Each one has its own chat, its own instructions, a model, an access level and a daily turn cap.",
+              "A new agent is Read only: it can search and read, and it cannot change anything. Full access and computer use can be turned on only from this Mac. From the phone or the glasses an agent only reads.",
+              "An agent with Full access and computer use can use Chrome on this Mac. The menu bar shows which agent is using the browser, with Stop.",
+              "The COS chat has a context meter that shows how full the conversation is.",
+              "Today's Needs you card also lists what the server has waiting on you: questions and approvals, Work items that need input, sessions waiting on a reply and routine runs that failed.",
+              "The pet keeps moving while setup waits for your phone. A check that could stall the app for a fraction of a second on every poll now runs in the background."
+            ]
+          },
           {
             "title": "0.5.461",
             "items": [
@@ -1034,7 +1144,7 @@
           {
             "title": "0.5.323",
             "items": [
-              "Before COS types a dictation, it reads the words already in the text box, so a name or term written there comes out spelled the same way. If the box says Ukaoma, a dictated Ukoma is typed as Ukaoma.",
+              "Before COS types a dictation, it reads the words already in the text box, so a name or term written there comes out spelled the same way. If the box says Quellmara, a dictated Kwelmara is typed as Quellmara.",
               "When you fix a dictated word to a spelling the same text box already has, such as a name in a prompt you pasted, Learn from my edits takes it even when it sounds less alike. Its suggestion says why: Also in the text around your dictation.",
               "COS keeps that text only for the one dictation and never saves or sends it. Never in terminals or password fields. Turn it off in Settings, Dictation: Spell words the way the text box has them."
             ]
