@@ -1531,7 +1531,7 @@ html[data-head] #glasses .dv-t>.it.g{font-style:normal!important;font-weight:inh
 .dv-facts dd{margin:6px 0 0;font-size:.9rem;line-height:1.55;color:var(--muted)}
 .dv-facts dd a{text-decoration:underline;text-underline-offset:3px}
 .dv-right .ctl-rail{flex-wrap:wrap}
-.dv-right .ctl-tab{flex:1 1 auto;gap:5px;padding:9px 6px 10px;font-size:.76rem}
+.dv-right .ctl-tab{flex:1 1 auto;gap:4px;padding:9px 4px 10px;font-size:.76rem}
 .ctl-rail .ctl-tab{cursor:pointer;transition:color .2s ease,border-color .2s ease}
 .ctl-rail .ctl-tab.on{color:var(--ink-on-cream);border-bottom-color:#8f3d14}
 .ctl-rail .ctl-tab:hover{color:var(--ink-on-cream)}
@@ -1634,6 +1634,7 @@ html[data-head] #glasses .dv-t>.it.g{font-style:normal!important;font-weight:inh
   <symbol id="i-person" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.1"/><path d="M4.2 16.3c.4-3.1 3-4.8 5.8-4.8s5.4 1.7 5.8 4.8"/></symbol>
   <symbol id="i-org" viewBox="0 0 20 20"><rect x="4.5" y="3" width="11" height="14" rx="1"/><path d="M7.6 6h1.6M7.6 9h1.6M7.6 12h1.6M11.2 6h1.6M11.2 9h1.6M11.2 12h1.6"/></symbol>
   <symbol id="i-task" viewBox="0 0 20 20"><rect x="3.2" y="3.2" width="13.6" height="13.6" rx="2.4"/><path d="M6.6 10.2l2.5 2.5 5-5.4"/></symbol>
+  <symbol id="i-routine" viewBox="0 0 20 20"><path d="M10.5 16.5H4.6A1.6 1.6 0 0 1 3 14.9V6.1a1.6 1.6 0 0 1 1.6-1.6h10.8A1.6 1.6 0 0 1 17 6.1v3.4M3 8.5h14M7 3v3M13 3v3"/><circle cx="14.6" cy="14.6" r="3"/><path d="M14.6 13.2v1.5l1 .7"/></symbol>
   <symbol id="i-mic" viewBox="0 0 20 20"><rect x="7.4" y="2.4" width="5.2" height="9" rx="2.6"/><path d="M4.8 9.2a5.2 5.2 0 0 0 10.4 0M10 14.4v3"/></symbol>
   <symbol id="i-spark" viewBox="0 0 20 20"><path d="M10 2.2l1.7 4.7 4.7 1.7-4.7 1.7L10 15l-1.7-4.7L3.6 8.6l4.7-1.7z"/></symbol>
   <symbol id="i-play" viewBox="0 0 20 20"><rect x="2.6" y="5.2" width="10.4" height="9.6" rx="2.2"/><path d="M13 8.4l4.2-2.2v7.6L13 11.6z"/></symbol>
@@ -2121,14 +2122,14 @@ html[data-head] #glasses .dv-t>.it.g{font-style:normal!important;font-weight:inh
         </span>
       </div>
       <div class="dv-copy on">
-        <p class="dv-t">One window. <span class="it g">Eight views into the work your COS already holds.</span></p>
+        <p class="dv-t">One window. <span class="it g">Nine views into the work your COS already holds.</span></p>
         <p class="dv-lead">Start with your Mac. Connect glasses whenever you are ready. A menu bar app runs the same open-source server, keeps it running, and opens an Activity window with every message, voice, call, memory, thread, agent session, and task your COS holds.</p>
         <div class="dv-cta"><a href="/control/#install" class="btn primary">Download for Mac</a><a href="/control/" class="btn ghost">Meet the Mac companion</a></div>
         <p class="dv-more"><a href="/docs/#mac-control">Read the Control chapter in the docs</a></p>
       </div>
       <div class="dv-copy">
         <p class="dv-t">The same COS on the lens of your glasses.</p>
-        <p class="dv-lead">Every green screen on this page lives here: the Even G2 smart glasses. A chief of staff on the lens, with the context you built following you off the screen. COS Glasses 6.11.681 is on Even Hub and in the Glasses Hub; <a href="/docs/#release-681">read what is new</a>.</p>
+        <p class="dv-lead">Every green screen on this page lives here: the Even G2 smart glasses. A chief of staff on the lens, with the context you built following you off the screen. COS Glasses 6.12.696 is on Even Hub and in the Glasses Hub; <a href="/docs/#release-696">read what is new</a>.</p>
         <div class="dv-cta"><a href="wizard/" class="btn primary">Get Started</a><a href="https://hub.evenrealities.com/landing?package_id=com.gotcos.glasses.apr3sdk&amp;scene_id=1002&amp;token=U5eh86Pir9tKbyoIoOarzWkMLDgRwOaadtiXA_32rSE" class="btn ghost">Get it on the Even Hub</a><a href="https://www.npmjs.com/package/@gotcos/glasses-server" class="btn ghost">View on npm</a></div>
         <p class="dv-more"><a href="/docs/">Read the lens guide</a></p>
       </div>
@@ -2142,7 +2143,7 @@ html[data-head] #glasses .dv-t>.it.g{font-style:normal!important;font-weight:inh
     <div class="dv-right">
 <div class="dview on" id="control">
     <!-- data-view on the rail and tiles is read by scripts/check-version-drift.py (check 11): keep the keys and their order equal to the /control tab rail -->
-    <div class="ctl-win" aria-label="The COS Control Activity window, showing one view at a time: Messages, Speakers, Meetings, Memories, Threads, Sessions, Work, and Dictation.">
+    <div class="ctl-win" aria-label="The COS Control Activity window, showing one view at a time: Messages, Speakers, Meetings, Memories, Threads, Sessions, Work, Dictation, and Routines.">
       <div class="ctl-bar"><span class="ctl-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="ctl-title">COS Activity</span></div>
       <div class="ctl-tool" aria-hidden="true">
         <span class="ctl-lockup"><img src="assets/logo-mark.svg" alt="" width="15" height="16" loading="lazy"><b>COS</b></span>
@@ -2151,11 +2152,11 @@ html[data-head] #glasses .dv-t>.it.g{font-style:normal!important;font-weight:inh
         <span class="ctl-crumb">COS Control</span>
         <span class="ctl-conn"><i></i>Server connected</span>
       </div>
-      <div class="ctl-rail" role="group" aria-label="Activity views"><span class="ctl-tab on" data-view="messages" role="button" tabindex="0" aria-pressed="true"><svg aria-hidden="true"><use href="#i-chat"/></svg>Messages</span><span class="ctl-tab" data-view="speakers" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-wave"/></svg>Speakers</span><span class="ctl-tab" data-view="meetings" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cal"/></svg>Meetings</span><span class="ctl-tab" data-view="memories" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-spark"/></svg>Memories</span><span class="ctl-tab" data-view="threads" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-thread"/></svg>Threads</span><span class="ctl-tab" data-view="sessions" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-term"/></svg>Sessions</span><span class="ctl-tab" data-view="tasks" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-task"/></svg>Work</span><span class="ctl-tab" data-view="dictation" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-mic"/></svg>Dictation</span></div>
+      <div class="ctl-rail" role="group" aria-label="Activity views"><span class="ctl-tab on" data-view="messages" role="button" tabindex="0" aria-pressed="true"><svg aria-hidden="true"><use href="#i-chat"/></svg>Messages</span><span class="ctl-tab" data-view="speakers" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-wave"/></svg>Speakers</span><span class="ctl-tab" data-view="meetings" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cal"/></svg>Meetings</span><span class="ctl-tab" data-view="memories" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-spark"/></svg>Memories</span><span class="ctl-tab" data-view="threads" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-thread"/></svg>Threads</span><span class="ctl-tab" data-view="sessions" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-term"/></svg>Sessions</span><span class="ctl-tab" data-view="tasks" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-task"/></svg>Work</span><span class="ctl-tab" data-view="dictation" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-mic"/></svg>Dictation</span><span class="ctl-tab" data-view="routines" role="button" tabindex="0" aria-pressed="false"><svg aria-hidden="true"><use href="#i-routine"/></svg>Routines</span></div>
       <div class="ctl-body">
         <div class="ctl-head"><span class="ctl-lockup"><img src="assets/logo-mark.svg" alt="" width="20" height="22" loading="lazy"><b>COS</b></span><span class="ctl-gotcos">gotcos</span></div>
         <p class="ctl-h">Activity</p>
-        <p class="ctl-sub">Eight views into the work your COS already holds.</p>
+        <p class="ctl-sub">Nine views into the work your COS already holds.</p>
         <div class="ctl-grid ctl-one">
         <div class="ctl-tile on" data-view="messages"><div class="ctl-tt"><svg aria-hidden="true"><use href="#i-chat"/></svg><b>Messages</b><span class="ctl-n">30</span></div><p>Glasses messages and one shared COS chat on Mac and web, with older history and Jump to latest.</p><i>Recent</i></div>
         <div class="ctl-tile" data-view="speakers"><div class="ctl-tt"><svg aria-hidden="true"><use href="#i-wave"/></svg><b>Speakers</b><span class="ctl-n">38</span></div><p>See enrolled voices, match quality, appearances, and meetings to review.</p><i>Enrolled</i></div>
@@ -2165,6 +2166,7 @@ html[data-head] #glasses .dv-t>.it.g{font-style:normal!important;font-weight:inh
         <div class="ctl-tile" data-view="sessions"><div class="ctl-tt"><svg aria-hidden="true"><use href="#i-term"/></svg><b>Sessions</b><span class="ctl-n">63</span></div><p>Agent sessions, file previews, local token history and plan pacing. <a href="/docs/#release-server-7049">Optional phone pings when a reply is ready</a>.</p><i>Sessions &amp; usage</i></div>
         <div class="ctl-tile" data-view="tasks"><div class="ctl-tt"><svg aria-hidden="true"><use href="#i-task"/></svg><b>Work</b><span class="ctl-n">17</span></div><p>Manage your tasks and turn meeting decisions into prepared work.</p><i>Open</i></div>
         <div class="ctl-tile" data-view="dictation"><div class="ctl-tt"><svg aria-hidden="true"><use href="#i-mic"/></svg><b>Dictation</b><span class="ctl-n">50</span></div><p>Your dictations, the corrections COS learned from your edits, and the dictionary.</p><i>Recent</i></div>
+        <div class="ctl-tile" data-view="routines"><div class="ctl-tt"><svg aria-hidden="true"><use href="#i-routine"/></svg><b>Routines</b><span class="ctl-n">3</span></div><p>The things COS does on a schedule: what ran, what is next, and how each one stops.</p><i>This week</i></div>
         </div>
       </div>
     </div>
@@ -2186,8 +2188,8 @@ html[data-head] #glasses .dv-t>.it.g{font-style:normal!important;font-weight:inh
     <dl class="dv-facts">
       <div><dt>Talk and listen</dt><dd>On-lens chat through Claude, Codex, Cursor, or a local model. Review voice dictation before Send, then follow the run on the lens. Read the <a href="/docs/#hud-states">current HUD guide</a>.</dd></div>
       <div><dt>Keep your session with you</dt><dd>Read Claude, Codex or Cursor activity from the lens. Continue in the same thread, inspect its queue, and keep older context above the latest reply.</dd></div>
-      <div><dt>MIT, self-hosted</dt><dd>On your own server with your own keys. An OpenAI-compatible endpoint drops it into Even's agent slot.</dd></div>
-      <div><dt>What is new</dt><dd>COS Glasses 6.11.681 is on Even Hub and in the Glasses Hub. Setup and help now send you to a named row in COS Control's Settings instead of Terminal. <a href="/docs/#release-681">Read what is new</a>, or <a href="/docs/">read the complete guide</a>.</dd></div>
+      <div><dt>MIT, self-hosted</dt><dd>On your own server with your own keys. An OpenAI-compatible endpoint drops it into Even's agent slot: <a href="/docs/#hey-even">set up Hey Even</a>.</dd></div>
+      <div><dt>What is new</dt><dd>COS Glasses 6.12.696 is on Even Hub and in the Glasses Hub. Pair with the code from your Mac, and see what your sessions are waiting on in one list. <a href="/docs/#release-696">Read what is new</a>, or <a href="/docs/">read the complete guide</a>.</dd></div>
     </dl>
   </div>
 <div class="dview" data-dv="phone">

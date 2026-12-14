@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>COS Control Docs · Mac User Guide</title>
-<meta name="description" content="The COS Control user guide for Mac: install and first run, permissions, the menu bar and session pet, the eight Activity views, dictation, Mac meeting recording, Work, Sessions, the managed server, updates and troubleshooting.">
+<meta name="description" content="The COS Control user guide for Mac: install and first run, permissions, the menu bar and session pet, the nine Activity views, dictation, Mac meeting recording, Work, Sessions, the managed server, updates and troubleshooting.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.gotcos.com/control/docs/">
 <meta property="og:type" content="article">
@@ -37,8 +37,8 @@
 <script>document.documentElement.className+=' js';</script>
 <!--
   gotcos.com/control/docs · COS Control user guide for Mac.
-  Covers COS Control 0.5.461 (build 516) · server @gotcos/glasses-server 7.0.132.
-  Every claim is grounded in the 0.5.317 to 0.5.461 app source, its CHANGELOG and What's New,
+  Covers COS Control {{CONTROL_VER}} (build {{CONTROL_BUILD}}) · server @gotcos/glasses-server {{SERVER_VER}}.
+  Every claim is grounded in the 0.5.317 to {{CONTROL_VER}} app source, its CHANGELOG and What's New,
   or copy already published on /control, /docs and /wizard.
   Recent release notes mirror the shipped facts documented in /docs.
 -->
@@ -61,7 +61,7 @@
     "name": "COS Control",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later, Apple Silicon",
-    "softwareVersion": "0.5.461",
+    "softwareVersion": "{{CONTROL_VER}}",
     "url": "https://www.gotcos.com/control/"
   }
 }
@@ -492,14 +492,14 @@ p a.btn,.lead a.btn{text-decoration:none}
 <aside class="docs-side" aria-label="Guide contents">
   <div class="sb-head">
     <span class="sb-title">Mac user guide</span>
-    <span class="sb-ver">Control 0.5.461</span>
+    <span class="sb-ver">Control {{CONTROL_VER}}</span>
   </div>
   <nav class="sb-nav" aria-label="Chapters">
     <a href="#top">Start</a>
     <a href="#install">Install and first run</a>
     <a href="#permissions">Permissions</a>
     <a href="#menu-bar">Menu bar, Dock and pet</a>
-    <a href="#activity">Activity: the eight views</a>
+    <a href="#activity">Activity: the nine views</a>
     <a href="#dictation">Dictation</a>
     <a href="#recording">Mac meeting recording</a>
     <a href="#work">Work</a>
@@ -521,14 +521,15 @@ p a.btn,.lead a.btn{text-decoration:none}
   <h1>COS Control, <span class="it goldt">from first run to fixes.</span></h1>
   <p class="lead">COS Control is the Mac companion for COS. It runs the COS server for you, puts your Claude, Codex and Cursor sessions in one place, dictates into any app, records Mac meetings and tracks Work. This guide covers every view and setting in the current release, and what to do when something looks stuck.</p>
   <div class="badges">
-    <span class="chip">Control <b>0.5.461</b> · build 516</span>
-    <span class="chip">Server <b>7.0.132</b></span>
+    <span class="chip">Control <b>{{CONTROL_VER}}</b> · build {{CONTROL_BUILD}}</span>
+    <span class="chip">Server <b>{{SERVER_VER}}</b></span>
     <span class="chip">macOS 14+</span>
     <span class="chip">Apple silicon</span>
   </div>
   <div class="whatsnew" aria-labelledby="wn-h">
     <h2 id="wn-h">What&rsquo;s new</h2>
     <ul class="wn-list">
+      <li><a href="#release-{{CONTROL_PATCH}}"><b>{{CONTROL_VER}} / server {{SERVER_VER}}</b><span>Make your own COS the Even AI agent with Hey Even, set it up from Settings on the Mac or in Control Web, and build Routines step by step. Meeting chat works while you record.</span></a></li>
       <li><a href="#release-461"><b>0.5.461 / server 7.0.132</b><span>Download recommended local models such as Qwen4 from Settings with live progress, setup ends on one ready screen, and Settings has one More per card.</span></a></li>
       <li><a href="#release-459"><b>0.5.459 / server 7.0.131</b><span>Work tasks run on any Mac with COS Control&rsquo;s own Python, Memories stops offering a Retry that cannot help, and reviewing a meeting recorded on a Mac without the COS pipeline works again.</span></a></li>
       <li><a href="#release-458"><b>0.5.458 / server 7.0.130</b><span>Miles Windu walks into Session 1 with his saber lit, Control Web gains Work &gt; Coordination, and the Node that COS sets up moves to 22.23.5 with two security updates.</span></a></li>
@@ -568,7 +569,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <a class="chapcard" href="#install"><span class="chap-t"><span class="n">01</span>Install and first run</span><span class="chap-d">Download, connect your AI, finish the setup guide.</span></a>
     <a class="chapcard" href="#permissions"><span class="chap-t"><span class="n">02</span>Permissions</span><span class="chap-d">What each macOS permission switches on, and how to repair one.</span></a>
     <a class="chapcard" href="#menu-bar"><span class="chap-t"><span class="n">03</span>Menu bar, Dock and pet</span><span class="chap-d">The panel, the Dock menu and the session pet's pills.</span></a>
-    <a class="chapcard" href="#activity"><span class="chap-t"><span class="n">04</span>Activity</span><span class="chap-d">Eight views: Messages to Dictation.</span></a>
+    <a class="chapcard" href="#activity"><span class="chap-t"><span class="n">04</span>Activity</span><span class="chap-d">Nine views: Messages to Routines.</span></a>
     <a class="chapcard" href="#dictation"><span class="chap-t"><span class="n">05</span>Dictation</span><span class="chap-d">Hold a key, talk, and the text lands where you type.</span></a>
     <a class="chapcard" href="#recording"><span class="chap-t"><span class="n">06</span>Mac meeting recording</span><span class="chap-d">Record a call, follow it live, ask about it.</span></a>
     <a class="chapcard" href="#work"><span class="chap-t"><span class="n">07</span>Work</span><span class="chap-d">The board, Work chat and the sessions doing the work.</span></a>
@@ -720,6 +721,18 @@ p a.btn,.lead a.btn{text-decoration:none}
     </ul>
   </div>
 
+  <div class="sub" id="hey-even">
+    <h3>Hey Even</h3>
+    <p>Settings, Glasses, phone and web, Hey Even sets up Even&rsquo;s own assistant on your glasses to answer from this Mac. It needs COS Control {{CONTROL_VER}} or newer, server {{SERVER_VER}} or newer, and Claude Code installed and signed in on this Mac. The Even App reaches this Mac directly, so no COS Glasses pairing is needed.</p>
+    <ul>
+    <li>Copy the agent name, COS, this Mac&rsquo;s Tailscale address and the token, then paste them into the Even App, Even AI, Settings, Agent configuration, Custom agent. The token is copied, never shown, and the clipboard clears in 60 seconds.</li>
+    <li>Two switches: <strong>Hey Even</strong> and <strong>Let Hey Even start and steer agents</strong>. Turning on agents shows the warning first: a spoken yes near your glasses can start a new agent session, nudge a running one or run a routine on this Mac, and those agents run without asking permission.</li>
+    <li>A new install starts with both on. An updated install keeps its settings until you turn Hey Even on here.</li>
+    <li><strong>Check again</strong> asks the server for a fresh answer. If the server is older, the card says to update COS on this Mac and still shows the steps.</li>
+  </ul>
+  <p>The full setup, the blue lantern test and what Hey Even reads are in the <a href="/docs/#hey-even">glasses guide</a>.</p>
+  </div>
+
   <div class="sub" id="dock">
     <h3>The Dock and the app menus</h3>
     <ul>
@@ -756,7 +769,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h4>Characters and pet settings</h4>
     <p>Windu&rsquo;s one-session running bursts now have matching cadence, with a shorter raised-saber pause. A failed cast load becomes eligible to retry on a later refresh after a five-second wait, rather than keeping the failed request latched. Healthy artwork is retained. This recovery fix does not establish why the reported running app repeated a lineup; that behavior was not reproduced. Exact stock packs update; custom artwork, timing and scale stay yours.</p>
     <p>Since 0.5.341, Nia, Elara and Rowan each have distinct Session 2 and 3 choreography and a 360 attack with four or more working sessions. Three opponent casts shuffle without immediate repeats. Sharper Retina artwork, saber contact, blaster deflections and recovery transitions carry through each encounter. Unmodified stock Jedi packs update automatically; custom artwork, timing, scale and Miles Windu are preserved.</p>
-    <p><strong>Cloud Puff</strong> is the default. Under Settings, Pet you can choose one of four animated Jedi (<strong>Jedi Miles Windu</strong>, <strong>Jedi Nia Solari</strong>, <strong>Jedi Elara Vale</strong>, <strong>Jedi Rowan Vale</strong>), a community pet from openpets.dev, or your own art using <strong>Choose</strong> beside an animation state. <strong>Use Cloud Puff</strong> goes back. Use the <a href="/control/#custom-pet-pack">custom pet builder</a> to copy a sprite prompt into your preferred image tool or bring your own video or image frames. Preview the motion, then enter your email to download the pack. Unzip the download. In Control 0.5.461, turn on <strong>Session pet</strong>, open <strong>More</strong> on the Session pet card, choose <strong>Install sprite pack</strong> and select the folder containing <code>manifest.json</code>. From 0.5.406 to 0.5.459, the same button is under <strong>Advanced</strong> on that card. On earlier versions, including 0.5.397 and 0.5.405, use <strong>Choose</strong> beside each state and set its frame count. The older folder installer can remove other local Control data.</p>
+    <p><strong>Cloud Puff</strong> is the default. Under Settings, Pet you can choose one of four animated Jedi (<strong>Jedi Miles Windu</strong>, <strong>Jedi Nia Solari</strong>, <strong>Jedi Elara Vale</strong>, <strong>Jedi Rowan Vale</strong>), a community pet from openpets.dev, or your own art using <strong>Choose</strong> beside an animation state. <strong>Use Cloud Puff</strong> goes back. Use the <a href="/control/#custom-pet-pack">custom pet builder</a> to copy a sprite prompt into your preferred image tool or bring your own video or image frames. Preview the motion, then enter your email to download the pack. Unzip the download. In Control 0.5.461 or newer, turn on <strong>Session pet</strong>, open <strong>More</strong> on the Session pet card, choose <strong>Install sprite pack</strong> and select the folder containing <code>manifest.json</code>. From 0.5.406 to 0.5.459, the same button is under <strong>Advanced</strong> on that card. On earlier versions, including 0.5.397 and 0.5.405, use <strong>Choose</strong> beside each state and set its frame count. The older folder installer can remove other local Control data.</p>
     <ul>
       <li><strong>Session pet</strong> switches the pet on or off. It is on by default.</li>
       <li>Pet size (Small, Medium, Large or Custom), <strong>Character size</strong> (default 300%), <strong>Character speed</strong> (default 100%, which matches the pack) and <strong>Motion</strong> (Full, Calm or None). macOS Reduce Motion freezes animated strips.</li>
@@ -769,9 +782,9 @@ p a.btn,.lead a.btn{text-decoration:none}
 <!-- ── 04 ACTIVITY ── -->
 <section class="wrap chapter" id="activity">
   <div class="sec-head">
-    <h2><span class="num">4.</span> Activity: the eight views</h2>
+    <h2><span class="num">4.</span> Activity: the nine views</h2>
     <p class="ch-sub">Everything COS holds, in one resizable window.</p>
-    <p class="lead">Open Activity from the Dock, from <strong>Open</strong> in the panel, or with your Open Activity shortcut. The tabs across the top are the eight views, in this order.</p>
+    <p class="lead">Open Activity from the Dock, from <strong>Open</strong> in the panel, or with your Open Activity shortcut. The tabs across the top are the nine views, in this order.</p>
   </div>
   <ul class="views-list">
     <li><a href="#view-messages">Messages<small>Every glasses turn and its answer</small></a></li>
@@ -782,12 +795,13 @@ p a.btn,.lead a.btn{text-decoration:none}
     <li><a href="#sessions">Sessions<small>Claude, Codex and Cursor chats</small></a></li>
     <li><a href="#work">Work<small>Tasks, board and Work chat</small></a></li>
     <li><a href="#dictation-tab">Dictation<small>History, corrections, dictionary</small></a></li>
+    <li><a href="#routines">Routines<small>What runs on a schedule</small></a></li>
   </ul>
 
   <div class="sub" id="activity-nav">
     <h3>Finding your way</h3>
     <ul>
-      <li><kbd>⌘1</kbd> to <kbd>⌘8</kbd> open the eight views in order.</li>
+      <li><kbd>⌘1</kbd> to <kbd>⌘9</kbd> open the nine views in order.</li>
       <li><kbd>⌘K</kbd> exists only while Today home is on (Settings, General, Activity home). Since 0.5.389 Today home is on for new installs; a Mac that had COS Control before keeps its choice. It opens a panel over any view. Type a pane or tab (usage, cos cost, messages, archive, voices, work) and press Return. Type sessions, recent or running to list sessions; that needs Show AI sessions on (Settings, Work and agents). It also goes to the Memories views, Work&rsquo;s layouts and the groups in Settings.</li>
       <li><strong>Home</strong> (<kbd>⇧⌘H</kbd>) goes to the Activity home. <strong>Back</strong> (Command and the Left Arrow key, or Escape) goes back one step.</li>
       <li>The breadcrumb shows where you are, for example COS Control, Meetings, then the meeting.</li>
@@ -837,7 +851,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Prepare before the call</h3>
     <p><strong>Prep me</strong> opens a draft on Mac and COS Control Web. Add notes and up to 10 files, then press <strong>Prep</strong>. With no notes, Prep uses the default brief. Keep replying to steer the preparation; your ordinary Ask draft stays separate.</p>
     <p>When the call starts, choose <strong>Add prep to this meeting</strong> and check the title, date and context preview. This adds a frozen copy of your prep notes and ready files to that specific live recording, where Live Ask and saved review can use them. COS does not attach prep automatically by matching titles or times. Later draft edits need another explicit add. Files without readable text remain in the draft but add no text to the prompt.</p>
-    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.132</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
+    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>{{SERVER_VER}}</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
   </div>
 
   <div class="sub" id="view-memories">
@@ -852,7 +866,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 
   <div class="sub" id="dictation-tab">
     <h3>Dictation</h3>
-    <p>The last tab holds your dictations and what COS learned from them:</p>
+    <p>The eighth tab holds your dictations and what COS learned from them:</p>
     <ul>
       <li><strong>Suggested from your edits</strong>, with Add all and Dismiss. Suggestions are kept for seven days.</li>
       <li><strong>Learned from your edits</strong> and <strong>Recent corrections</strong>, each with Undo.</li>
@@ -1015,6 +1029,18 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="sub" id="dictation-history">
     <h3>History</h3>
     <p>The <strong>DICTATIONS</strong> pill on the pet shows your latest 10, each with Copy, and links to <strong>All dictations</strong>. The full history is in the <a href="#dictation-tab">Dictation tab</a>. <strong>Keep dictations for</strong> sets how long it lasts: 7 days, 30 days (the default), 90 days, Forever or Don't keep. COS keeps at most 5,000, and <strong>Clear dictation history</strong> asks before deleting.</p>
+  </div>
+  <div class="sub" id="routines">
+    <h3>Routines</h3>
+    <p>Routines is the ninth view, new in {{CONTROL_VER}} with server {{SERVER_VER}}. It shows three days back, today and three days ahead. Click a run to see what it found or why it failed. Click a name to change the routine.</p>
+    <ul>
+    <li><strong>New routine</strong>: pick the skill it runs and when. <strong>Does</strong> holds its name, the skill and any added words. <strong>When</strong> holds the days, the time and Catch up, which still runs it within that long if the Mac was asleep.</li>
+    <li><strong>Brain</strong> sets its model and effort. <strong>How it stops</strong> sets runs a day, how many failed runs in a row pause it, and how long it pauses before it tries again.</li>
+    <li><strong>Run it now</strong> starts one run. The answer lands in Messages, with each step in the run&rsquo;s history.</li>
+    <li><strong>Describe a change</strong>: say what to change, like run it at 6:30 on weekdays. Nothing changes until you choose Accept. History keeps every change, and going back can be undone.</li>
+    <li>The morning brief cannot be removed. Turn it off instead.</li>
+  </ul>
+  <p>In Control Web, the same Routines page adds steps after the skill, a canvas builder on a wide screen, and Ask COS on a routine&rsquo;s page. Turn Ask COS on or off in Settings, Work and agents, Routines.</p>
   </div>
 </section>
 
@@ -1469,6 +1495,9 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p class="ch-sub">Recent COS Control releases, newest first.</p>
     <p class="lead">Each release also opens in What's New inside the app. The full history is in the COS Control changelog.</p>
   </div>
+    <section class="note" id="release-{{CONTROL_PATCH}}"><h3>Control {{CONTROL_VER}} / server {{SERVER_VER}}</h3>
+    <p><strong>Hey Even.</strong> Settings, Glasses, phone and web, Hey Even makes COS your Even AI agent: copy the agent name, this Mac&rsquo;s address and the token into the Even App&rsquo;s Custom agent, then run the blue lantern test. Two switches, Hey Even and Let Hey Even start and steer agents; turning on agents shows its warning first. A new install starts with both on; an update keeps your settings. Control Web has the same card, and a Sonnet or Haiku picker for Hey Even. <a href="#hey-even">Hey Even</a>.</p><p><strong>Routines.</strong> A ninth view: the week of runs, one run&rsquo;s result, and each routine&rsquo;s settings with Describe a change. <a href="#routines">Routines</a>.</p><p><strong>Meeting chat.</strong> Ask a follow-up as the transcript grows, then pick up in the saved meeting. Select a citation to read its source. Confidence stays under each answer. Quick prompts are in the sparkles menu.</p><p><strong>No length limit.</strong> Messages, Sessions and Work chat take a message of any length. Long ones show their start with Show all.</p><p><strong>Today and Work.</strong> Today&rsquo;s Needs you card lists questions and approvals, Work items that need input, sessions waiting on a reply and routine runs that failed. Today and Work know you by the name in your COS profile. Send is a round button with the keyboard up or down.</p><p><strong>Live transcript.</strong> The live transcript no longer freezes when a Mac recording and a glasses recording of the same meeting are both live.</p><p><strong>Server {{SERVER_VER}}.</strong> Session questions keep answering when a running session cannot be verified, such as a Claude Desktop scheduled task: COS says so first and will not nudge that session. Hey Even answers within 30 seconds, and a slower answer finishes in the background. The nightly Hey Even review follows Hey Even.</p><p><strong>Includes 0.5.462 to 0.5.473.</strong> These were not released on their own. Their changes are part of this release.</p>
+    </section>
     <section class="note" id="release-461"><h3>Control 0.5.461 / server 7.0.132</h3>
     <p><strong>Local models.</strong> Settings, Local model, lists the recommended Ollama models that fit this Mac, with Download, live progress, Cancel and Use. Nothing downloads until you click. A download keeps going when you close Settings, and reopening Settings shows its progress again. Update pulls only what changed.</p><p><strong>Server 7.0.132.</strong> With no model chosen, COS uses the best recommended model you have downloaded. The list of recommended models is read from gotcos.com, so a new model can be recommended without an app update.</p><p><strong>Setup.</strong> Setup ends on one ready screen. It shows one line of proof, then only what this Mac has not set up yet, each with one button: your phone and glasses, your AI sessions, your calendars and a key. When nothing is left, try a dictation right there. Pairing your phone and glasses is part of Set up everything when you choose My Mac and glasses, or when your phone is on Tailscale. It is optional and never holds setup up.</p><p><strong>Sessions.</strong> Show your AI sessions has a Turn on button in setup and in Sessions. Continue is already on.</p><p><strong>Calendars.</strong> Connecting your calendars picks the ones you own and leaves out shared, holiday and birthday calendars. Change the picks in Settings, Meetings, where Calendars now lives.</p><p><strong>Settings.</strong> Each card has one More in place of Show all settings and Advanced. Search still finds every setting, and Use classic Settings is still there. Times follow your Mac&rsquo;s 12 or 24-hour setting unless you chose one. On a new install, glasses settings wait until you pair glasses or choose My Mac and glasses.</p><p><strong>Includes 0.5.460.</strong> 0.5.460 was not released on its own. Its changes are part of this release.</p>
     </section>

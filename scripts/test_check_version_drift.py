@@ -474,13 +474,15 @@ class ActivityViewTests(unittest.TestCase):
         fail, _ = run(control=CONTROL + control_views(), home=home)
         self.assertEqual(fail, [], fail)
 
-    def test_live_pages_pin_eight_activity_views(self):
-        # Eight since Control 0.5.317: Dictation joined the app's ActivitySection.visibleSections.
+    def test_live_pages_pin_nine_activity_views(self):
+        # Eight since Control 0.5.317, when Dictation joined the app's ActivitySection.visibleSections.
+        # Nine since the Control 0.5.474 site release: Routines (ActivitySection.routines, visible from 0.5.465,
+        # first public in 0.5.474) is the last tab, after Dictation.
         control = (ROOT.parent / "control" / "index.html").read_text(encoding="utf-8")
         home = (ROOT.parent / "index.html").read_text(encoding="utf-8")
         self.assertEqual(cvd.evaluate_views(control=control, home=home), [])
         self.assertEqual(
-            len(cvd.CONTROL_VIEW_TAB_RE.findall(control)), 8,
+            len(cvd.CONTROL_VIEW_TAB_RE.findall(control)), 9,
             "a new Activity pane: confirm it against the app's ActivitySection enum, then add its tab, "
             "panel, tile and rail entry, move every number word, and update this pin",
         )

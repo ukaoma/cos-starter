@@ -481,7 +481,7 @@ p a.btn,.lead a.btn{text-decoration:none}
       <div class="res-label">1 &middot; Open COS Control on your Mac</div>
       <p style="font-size:0.88rem;margin:0 0 0.5rem;"><strong>The easy way: COS Control.</strong> A menu bar app that installs the server, keeps it running, launches at login, and updates and rolls back safely. Most people should start here.</p>
       <ul class="enable">
-        <li><a href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.461/COS-Control-macOS-arm64-0.5.461.zip" style="color:var(--accent-green)">Download COS Control</a> (macOS 14 or later, Apple Silicon), unzip it, and move it into your <b>Applications</b> folder. The <a href="/control/">Control page</a> has the checksum and the details.</li>
+        <li><a href="https://github.com/ukaoma/cos-starter/releases/download/control-v{{CONTROL_VER}}/COS-Control-macOS-arm64-{{CONTROL_VER}}.zip" style="color:var(--accent-green)">Download COS Control</a> (macOS 14 or later, Apple Silicon), unzip it, and move it into your <b>Applications</b> folder. The <a href="/control/">Control page</a> has the checksum and the details.</li>
         <li>Open COS Control from Applications. The current download is Developer ID signed and notarized by Apple, so it opens without an unidentified-developer warning. When updating manually, quit the old Control first and choose Replace in Applications. Keep rollback copies outside Applications and open only the installed COS Control.app.</li>
         <li>Choose <b>Set up everything</b> or <b>Set up step by step</b>, then sign in to your AI provider when prompted. COS prepares and starts the server. When it is ready, choose <b>Open Activity</b>. Add local voice separately before testing voice prompts or meetings.</li>
 
@@ -767,7 +767,7 @@ p a.btn,.lead a.btn{text-decoration:none}
         <div class="note"><strong>Same WiFi?</strong> You can use your Mac's local IP instead &mdash; Tailscale is just more reliable across networks.</div>
       </div>
 
-      <div class="step" data-step="3 · Install"><h2>Install COS Glasses on the Even Hub</h2><p><strong>Even Hub lists COS Glasses 6.11.681.</strong> The same build, 6.11.681, is the current companion pack in the <a href="https://github.com/ukaoma/evenhub-g2-cos">Glasses Hub</a>, and the <a href="../docs/#release-681">guide</a> describes it. Before field use, read the <a href="../docs/#offline-field">offline storage limits</a>. In the companion, Views then Review meetings on phone opens <a href="../docs/#phone-review">meeting and speaker review</a>.</p>
+      <div class="step" data-step="3 · Install"><h2>Install COS Glasses on the Even Hub</h2><p><strong>Even Hub lists COS Glasses 6.12.696.</strong> The current companion pack in the <a href="https://github.com/ukaoma/evenhub-g2-cos">Glasses Hub</a> is 6.11.681, and the <a href="../docs/#release-696">guide</a> describes both. Before field use, read the <a href="../docs/#offline-field">offline storage limits</a>. In the companion, Views then Review meetings on phone opens <a href="../docs/#phone-review">meeting and speaker review</a>.</p>
         <ul class="enable">
           <li>Open the <strong>Even Realities</strong> app on your iPhone (2.2.10 or newer, with your G2 already paired in it).</li>
           <li>Go to <strong>Even Hub</strong>, search <strong>"COS Glasses"</strong>, install, and open it.</li>
@@ -782,7 +782,7 @@ p a.btn,.lead a.btn{text-decoration:none}
         </ul>
         <div class="note"><strong>Have a COS username?</strong> Tap "I have a COS username" and your Mac&rsquo;s address fills in. You still paste the API token.</div>
         <div class="note"><strong>Switch models anytime:</strong> open Settings, choose Default chat model, tap the toolbar model button, or say "switch to GPT Frontier."</div>
-        <div class="note"><strong>Optional: Hey Even.</strong> Make COS your Even AI agent, so "Hey Even" answers from your Mac. Copy the URL and token from COS Control Settings, Hey Even, or COS Glasses Settings, System, Set up Hey Even, then add a Custom agent named COS in the Even App. Needs server {{SERVER_VERSION}} or newer and Claude Code signed in on the Mac. <a href="../docs/#hey-even">Hey Even setup</a></div>
+        <div class="note"><strong>Optional: Hey Even.</strong> Make COS your Even AI agent, so "Hey Even" answers from your Mac. Copy the URL and token from COS Control Settings, Glasses, phone and web, Hey Even, or in COS Glasses {{GLASSES_HEY_VER}} or newer from Settings, System, Set up Hey Even, then add a Custom agent named COS in the Even App. Needs server {{SERVER_VER}} or newer and Claude Code signed in on the Mac. <a href="../docs/#hey-even">Hey Even setup</a></div>
       </div>
 
       <div class="step"><h2>Troubleshooting</h2>

@@ -40,8 +40,8 @@
   "name": "COS Control",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "macOS 14 or later, Apple Silicon",
-  "softwareVersion": "0.5.461",
-  "downloadUrl": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.461/COS-Control-macOS-arm64-0.5.461.zip",
+  "softwareVersion": "{{CONTROL_VER}}",
+  "downloadUrl": "https://github.com/ukaoma/cos-starter/releases/download/control-v{{CONTROL_VER}}/COS-Control-macOS-arm64-{{CONTROL_VER}}.zip",
   "url": "https://www.gotcos.com/control/",
   "description": "A native macOS menu-bar controller for the open-source COS Glasses server. Monitor local transcription, background replies, meeting recovery, safe updates, rollback, and diagnostics.",
   "author": {"@type": "Person", "name": "Miles Ukaoma", "url": "https://milesukaoma.com"},
@@ -685,7 +685,7 @@ html:not(.js) .mw{position:relative;width:auto;height:auto}html:not(.js) .mw-bod
 .stops-in .st-dot{top:28px}
 .stops-in .stop{padding-top:68px}
 
-/* ── 3 · Eight views: a recreation of the real COS Activity window; its sidebar is the switcher ── */
+/* ── 3 · Nine views: a recreation of the real COS Activity window; its sidebar is the switcher ── */
 .ch-rule{height:1px;background:var(--paper-line);max-width:1320px}
 .ch-views{padding-top:clamp(56px,7vw,96px)}
 .vw-head{text-align:center}
@@ -697,12 +697,14 @@ html:not(.js) .mw{position:relative;width:auto;height:auto}html:not(.js) .mw-bod
 .aw-title{position:relative;display:flex;align-items:center;justify-content:center;height:34px;background:#f7f3ec;border-bottom:1px solid var(--aw-line);font-weight:600;font-size:13px;color:#3a2a1c}
 .aw-lights{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;gap:7px}
 .aw-lights i{width:12px;height:12px;border-radius:50%;background:#ec6a5e}.aw-lights i:nth-child(2){background:#f4bf4f}.aw-lights i:nth-child(3){background:#61c554}
-.aw-cols{display:grid;grid-template-columns:236px minmax(0,1fr);height:clamp(600px,52vw,720px)}
+.aw-cols{display:grid;grid-template-columns:236px minmax(0,1fr);height:clamp(640px,58vw,760px)}
 .aw-side{display:flex;flex-direction:column;min-height:0;background:var(--aw-side);border-right:1px solid var(--aw-line);padding:18px 12px 14px}
 .paper .aw p{color:inherit}
 .aw-logo{display:flex;align-items:center;gap:8px;margin:2px 8px 16px;font-family:var(--display);font-size:22px;color:var(--aw-ink)!important}
 .aw-logo img{width:18px;height:auto}.aw-logo b{font-weight:600}
 .aw .vtabs{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;border:0;width:auto}
+/* Nine views plus Today: one line of detail per row, and the rail scrolls rather than pushing Settings out of the window */
+@media (min-width:761px){.aw .vtabs{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}.aw-side .vs-t small{-webkit-line-clamp:1}}
 .aw .vtab,.aw .vtoday{appearance:none;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;width:100%;min-height:44px;padding:9px 10px;border:1px solid transparent;border-radius:10px;
   background:none;color:var(--aw-ink);font:inherit;text-align:left;cursor:pointer;box-shadow:none}
 .aw .vtab svg,.aw .vtoday svg{width:18px;height:18px;margin-top:1px;color:#5b4a3a}
@@ -1261,7 +1263,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
       <h1>Your AI sessions. One calm place.</h1>
       <p class="ah-sub">Meet COS Control, your Mac companion for Claude, Codex and Cursor. See what is running, catch the next reply, and return to the right session. <strong>Start with one useful task.</strong> Add meetings, memory and glasses when you are ready.</p>
       <div class="ah-cta">
-        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.461/COS-Control-macOS-arm64-0.5.461.zip" download>Download for Mac</a>
+        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v{{CONTROL_VER}}/COS-Control-macOS-arm64-{{CONTROL_VER}}.zip" download>Download for Mac</a>
         <a class="ah-ln" href="#install">Get running in a few steps</a>
       </div>
     </div>
@@ -1347,7 +1349,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
     </div>
 
     <div class="cx-notes">
-      <p class="byline">v0.5.461 &middot; macOS 14+ &middot; Apple Silicon<br>Developer ID signed. Notarized by Apple. No Homebrew or npm needed for core setup.</p>
+      <p class="byline">v{{CONTROL_VER}} &middot; macOS 14+ &middot; Apple Silicon<br>Developer ID signed. Notarized by Apple. No Homebrew or npm needed for core setup.</p>
     </div>
   </div>
 </header>
@@ -1374,12 +1376,12 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
 <main>
   <div class="burn down" aria-hidden="true"></div>
   <!-- ══ 2 · INSTALL (a strip; the troubleshooting moved to Help at the end of the page) ══ -->
-  <!-- ══ 3 · EIGHT VIEWS (a recreation of the real COS Activity window; the sidebar is the switcher. Labels from the
+  <!-- ══ 3 · NINE VIEWS (a recreation of the real COS Activity window; the sidebar is the switcher. Labels from the
      native app and Control Web sources, see below_hero_pass/control_build/NOTES.md. Every name in it is invented.) ══ -->
   <section class="paper ch-views" id="views">
     <div class="wrap ch-wide">
       <div class="vw-head">
-        <h2>Eight views into the work it already holds.</h2>
+        <h2>Nine views into the work it already holds.</h2>
         <p class="ch-lead">The companion is the part you actually open, with Settings one click away inside it.</p>
       </div>
       <div class="aw" data-v="today">
@@ -1397,6 +1399,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
               <button class="vtab" role="tab" id="vt-sessions" aria-controls="vp-sessions" aria-selected="false" data-v="sessions"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4" width="14.4" height="12" rx="2"/><path d="M6 8.6l2.4 2.2L6 13M10.6 13h3.6"/></svg><span class="vs-t"><b>Sessions</b><small>2 working</small></span></button>
               <button class="vtab" role="tab" id="vt-tasks" aria-controls="vp-tasks" aria-selected="false" data-v="tasks"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="13.6" height="13.6" rx="2.4"/><path d="M6.6 10.2l2.5 2.5 5-5.4"/></svg><span class="vs-t"><b>Work</b><small class="hot">1 needs you</small></span></button>
               <button class="vtab" role="tab" id="vt-dictation" aria-controls="vp-dictation" aria-selected="false" data-v="dictation"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="2.8" width="5" height="9" rx="2.5"/><path d="M4.8 9.6a5.2 5.2 0 0 0 10.4 0M10 14.8v2.6M7.2 17.4h5.6"/></svg><span class="vs-t"><b>Dictation</b><small>Last at 2:06 PM</small></span></button>
+              <button class="vtab" role="tab" id="vt-routines" aria-controls="vp-routines" aria-selected="false" data-v="routines"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 16.5H4.6A1.6 1.6 0 0 1 3 14.9V6.1a1.6 1.6 0 0 1 1.6-1.6h10.8A1.6 1.6 0 0 1 17 6.1v3.4M3 8.5h14M7 3v3M13 3v3"/><circle cx="14.6" cy="14.6" r="3"/><path d="M14.6 13.2v1.5l1 .7"/></svg><span class="vs-t"><b>Routines</b><small>Morning brief ran at 7:00 AM</small></span></button>
             </div>
             <div class="aw-foot" aria-hidden="true"><span>Settings</span><span class="aw-ok"><i></i>Server connected</span></div>
           </div>
@@ -1543,6 +1546,15 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
               <div class="l-row aw-row"><span class="kind">Claude</span><span><b>Draft the cutover checklist from the parity list.</b><small>Parakeet &middot; 1:48 PM</small></span><span class="tag">pasted</span></div>
               <div class="l-row aw-row"><span class="kind">Learned</span><span><b>lake side to Lakeside</b><small>From your edit &middot; Undo</small></span><span class="tag">added</span></div>
             </div>
+
+            <!-- Routines -->
+            <div class="vpanel aw-pane" role="tabpanel" id="vp-routines" aria-labelledby="vt-routines" data-open="false">
+              <div class="p-head aw-row"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 16.5H4.6A1.6 1.6 0 0 1 3 14.9V6.1a1.6 1.6 0 0 1 1.6-1.6h10.8A1.6 1.6 0 0 1 17 6.1v3.4M3 8.5h14M7 3v3M13 3v3"/><circle cx="14.6" cy="14.6" r="3"/><path d="M14.6 13.2v1.5l1 .7"/></svg><span><b>Routines</b><small>The things COS does on a schedule: what ran, what is next, and how each one stops.</small></span><span class="b">New routine</span></div>
+              <p class="seg aw-row"><span class="on">Three days back, today, three days ahead</span></p>
+              <div class="l-row aw-row"><span><b>Morning brief</b><small>Weekdays &middot; 7:00 AM &middot; ran today</small></span><span class="tag on">done</span></div>
+              <div class="l-row aw-row"><span><b>Pipeline digest</b><small>Monday &middot; 8:30 AM &middot; 2 steps</small></span><span class="tag">next Monday</span></div>
+              <div class="l-row aw-row"><span><b>Weekly recap</b><small>Friday &middot; 4:00 PM &middot; 3 steps</small></span><span class="tag warn">failed, see why</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1557,6 +1569,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
         <p class="vline" data-v="sessions" hidden>Claude, Codex, and Cursor, in one list. <a href="/control/docs/#sessions">In the guide</a></p>
         <p class="vline" data-v="tasks" hidden>The task, its meeting, and the session doing it. <a href="/control/docs/#work">In the guide</a></p>
         <p class="vline" data-v="dictation" hidden>Hold a key, talk, and it lands where you were typing. <a href="/control/docs/#dictation">In the guide</a></p>
+        <p class="vline" data-v="routines" hidden>What runs on a schedule, what ran, and how each one stops. <a href="/control/docs/#routines">In the guide</a></p>
       </div>
       <dl class="vw-facts">
         <div><dt>Runs the server</dt><dd>It starts COS at login and keeps one verified server running, with no terminal after setup.</dd></div>
@@ -1729,7 +1742,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
               <p role="status" data-export-status></p>
             </div>
           </div>
-          <p><strong>Install your pack in Control 0.5.461.</strong> Unzip the download. On your Mac, open <strong>Settings</strong>, then <strong>Pet</strong>, and turn on <strong>Session pet</strong> if it is off. On the Session pet card, open <strong>More</strong>, choose <strong>Install sprite pack</strong> and select the folder containing <code>manifest.json</code>. Installing a pack replaces the pet’s full set of custom states.</p>
+          <p><strong>Install your pack in Control 0.5.461 or newer.</strong> Unzip the download. On your Mac, open <strong>Settings</strong>, then <strong>Pet</strong>, and turn on <strong>Session pet</strong> if it is off. On the Session pet card, open <strong>More</strong>, choose <strong>Install sprite pack</strong> and select the folder containing <code>manifest.json</code>. Installing a pack replaces the pet’s full set of custom states.</p>
           <p>From 0.5.406 to 0.5.459, the same button is under <strong>Advanced</strong> on the Session pet card, and you may need to switch on <strong>Show all settings</strong> first. On earlier versions, including 0.5.397 and 0.5.405, use <strong>Choose</strong> beside each state and set its frame count. The older folder installer can remove other local Control data. The frame counts are in the download’s <code>INSTALL.txt</code>.</p>
           <h4>How we made Miles Windu</h4>
           <ol>
@@ -1974,10 +1987,10 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           <p>An update stages a new generation, runs a real query on every installed provider, and switches only once one proves; if proof fails, the prior version is restored.</p>
         </article>
         <article class="tile t-panel">
-          <div class="frag frag-panel"><div class="rig cc" role="img" aria-label="COS Control menu-bar panel: managed server healthy on 7.0.132 with verified ownership, Memory and threads ready through the authenticated notes folder bridge, scheduled recovery, local transcription, meeting sync, and AI apps.">
+          <div class="frag frag-panel"><div class="rig cc" role="img" aria-label="COS Control menu-bar panel: managed server healthy on {{SERVER_VER}} with verified ownership, Memory and threads ready through the authenticated notes folder bridge, scheduled recovery, local transcription, meeting sync, and AI apps.">
       <div class="rig-top"><b>COS Control</b><span><i class="lamp"></i>running</span></div>
       <div class="cc-panel">
-        <div class="cc-row"><span class="cc-k">Server</span><b class="cc-v ok">Managed &middot; 7.0.132</b></div>
+        <div class="cc-row"><span class="cc-k">Server</span><b class="cc-v ok">Managed &middot; {{SERVER_VER}}</b></div>
         <div class="cc-row"><span class="cc-k">Ownership</span><b class="cc-v ok">Verified direct PID</b></div>
         <div class="cc-row"><span class="cc-k">Recovery</span><b class="cc-v ok">Scheduled</b></div>
         <div class="cc-row"><span class="cc-k">Local Whisper</span><b class="cc-v ok">Ready</b></div>
@@ -2025,12 +2038,12 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           <span class="ptag">Recommended</span>
           <h3>COS Control</h3>
           <p>Best for daily use. Guided setup once, automatic launch at login, menu-bar status, checks, safe restart, update, and rollback. Already run your own server? It can adopt and manage that in place, with no reinstall and no re-pairing.</p>
-          <div class="actions"><a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.461/COS-Control-macOS-arm64-0.5.461.zip" download>Download v0.5.461</a></div>
+          <div class="actions"><a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v{{CONTROL_VER}}/COS-Control-macOS-arm64-{{CONTROL_VER}}.zip" download>Download v{{CONTROL_VER}}</a></div>
           <details class="verify">
             <summary>Verify this download</summary>
             <p>Confirm the file matches before you run it:</p>
-            <div class="cmd"><span class="p">$</span><code>shasum -a 256 COS-Control-macOS-arm64-0.5.461.zip</code></div>
-            <p class="sha">SHA-256<br>79bcbf853a1b6d48db899b47510c3af231daadf19f3ed4655af5a6c03970923c</p>
+            <div class="cmd"><span class="p">$</span><code>shasum -a 256 COS-Control-macOS-arm64-{{CONTROL_VER}}.zip</code></div>
+            <p class="sha">SHA-256<br>{{CONTROL_SHA}}</p>
           </details>
         </div>
             <div class="path">
@@ -2042,7 +2055,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           </div>
         </article>
         <article class="tile t-match">
-          <div class="part" id="matched-release"><h3>Control 0.5.461 and server 7.0.132</h3><p>Download recommended local models such as Qwen4 from Settings with live progress, setup ends on one ready screen, and Settings has one More per card. <a href="/control/docs/#release-461">Read the release notes</a>.</p></div>
+          <div class="part" id="matched-release"><h3>Control {{CONTROL_VER}} and server {{SERVER_VER}}</h3><p>Make your own COS the Even AI agent with Hey Even, set it up from Settings on the Mac or in Control Web, and build Routines step by step. Meeting chat works while you record. <a href="/control/docs/#release-{{CONTROL_PATCH}}">Read the release notes</a>.</p></div>
         </article>
       </div>
     </div>
@@ -2053,11 +2066,11 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
       <h2>Take the terminal out of the loop.</h2>
       <p>Install once and the server just runs. Update, diagnose and recover from the menu bar, with the same open-source runtime underneath.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.461/COS-Control-macOS-arm64-0.5.461.zip" download>Download for Mac</a>
+        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v{{CONTROL_VER}}/COS-Control-macOS-arm64-{{CONTROL_VER}}.zip" download>Download for Mac</a>
         <a class="btn ghost" href="https://github.com/ukaoma/cos-starter" rel="noopener">View on GitHub</a>
         <a class="btn ghost" href="/harness/">See the harness</a>
       </div>
-      <p class="byline">v0.5.461 &middot; macOS 14+ &middot; Apple silicon &middot; one AI app signed in &middot; open source</p>
+      <p class="byline">v{{CONTROL_VER}} &middot; macOS 14+ &middot; Apple silicon &middot; one AI app signed in &middot; open source</p>
       <ol class="cl-steps" aria-label="Get running"><li>Download</li><li>Unzip</li><li>Move to Applications</li><li>Open COS and choose Set up everything or Set up step by step</li><li>When COS says it is ready, choose Open Activity</li><li>Send your first task</li></ol>
       <p class="cl-guide"><a href="/control/docs/">Read the Mac guide</a></p>
     </div>
@@ -2711,7 +2724,7 @@ document.addEventListener('DOMContentLoaded',function(){
     whenSeen(box,function(){var tl=AN.createTimeline({defaults:{ease:'inOutQuad'}});play(tl,0);},.6);
   })();
 
-  // ── 3 · Eight views: the window's own sidebar switches the pane. The window's outline draws once when first seen;
+  // ── 3 · Nine views: the window's own sidebar switches the pane. The window's outline draws once when first seen;
   //       after that each new pane's rows draw their rules, then ink in (under a second) ──
   (function(){
     var sec=document.getElementById('views');if(!sec)return;
