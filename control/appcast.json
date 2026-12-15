@@ -2,17 +2,25 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.474",
-      "build": 529,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.474/COS-Control-macOS-arm64-0.5.474.zip",
-      "sha256": "2203af87eba357804b74804983dc0be70aec49f56b03a89cb99868415e63bb5a",
+      "version": "0.5.476",
+      "build": 531,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.476/COS-Control-macOS-arm64-0.5.476.zip",
+      "sha256": "303da7c25fb25533dcee554bedf4fea5bc3a6b3d7b862a895c186b6d94e8c646",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.181",
-      "publishedAt": "2026-12-14T22:17:02Z",
-      "notes": "Make your own COS the Even AI agent with Hey Even, set it up from Settings on the Mac or in Control Web, and build Routines step by step. Meeting chat works while you record.",
+      "serverTarget": "7.0.182",
+      "publishedAt": "2026-12-15T17:42:14Z",
+      "notes": "The Even Dashboard Sessions widget can read from your own Mac with server 7.0.182, and Jedi Miles Windu has new Vaapad combat poses.",
       "whatsNew": {
-        "summary": "No more freeze when a Mac recording and a glasses recording of the same meeting are live together. Pairs with server 7.0.181. Plus everything in 0.5.473: chat with COS while recording, then pick up where you left off in the saved meeting.",
+        "summary": "The Even Dashboard Sessions widget can read from your own Mac, with server 7.0.182. Plus everything in 0.5.474: no more freeze when a Mac recording and a glasses recording of the same meeting are live together.",
         "sections": [
+          {
+            "title": "0.5.476",
+            "items": [
+              "Pairs with server 7.0.182: the Even Dashboard Sessions widget can read from your own Mac. Turn on Let the Even widget reach this Mac in Control Web Settings.",
+              "Session titles stay out of the widget unless you turn them on.",
+              "Jedi Miles Windu has new Vaapad combat poses: working, fighting one, three or many droids, idle, waiting, done, attention and error. A Windu pack you changed yourself stays as it is."
+            ]
+          },
           {
             "title": "0.5.474",
             "items": [

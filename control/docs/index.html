@@ -37,8 +37,8 @@
 <script>document.documentElement.className+=' js';</script>
 <!--
   gotcos.com/control/docs · COS Control user guide for Mac.
-  Covers COS Control 0.5.474 (build 529) · server @gotcos/glasses-server 7.0.181.
-  Every claim is grounded in the 0.5.317 to 0.5.474 app source, its CHANGELOG and What's New,
+  Covers COS Control 0.5.476 (build 531) · server @gotcos/glasses-server 7.0.182.
+  Every claim is grounded in the 0.5.317 to 0.5.476 app source, its CHANGELOG and What's New,
   or copy already published on /control, /docs and /wizard.
   Recent release notes mirror the shipped facts documented in /docs.
 -->
@@ -61,7 +61,7 @@
     "name": "COS Control",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later, Apple Silicon",
-    "softwareVersion": "0.5.474",
+    "softwareVersion": "0.5.476",
     "url": "https://www.gotcos.com/control/"
   }
 }
@@ -492,7 +492,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 <aside class="docs-side" aria-label="Guide contents">
   <div class="sb-head">
     <span class="sb-title">Mac user guide</span>
-    <span class="sb-ver">Control 0.5.474</span>
+    <span class="sb-ver">Control 0.5.476</span>
   </div>
   <nav class="sb-nav" aria-label="Chapters">
     <a href="#top">Start</a>
@@ -521,14 +521,15 @@ p a.btn,.lead a.btn{text-decoration:none}
   <h1>COS Control, <span class="it goldt">from first run to fixes.</span></h1>
   <p class="lead">COS Control is the Mac companion for COS. It runs the COS server for you, puts your Claude, Codex and Cursor sessions in one place, dictates into any app, records Mac meetings and tracks Work. This guide covers every view and setting in the current release, and what to do when something looks stuck.</p>
   <div class="badges">
-    <span class="chip">Control <b>0.5.474</b> · build 529</span>
-    <span class="chip">Server <b>7.0.181</b></span>
+    <span class="chip">Control <b>0.5.476</b> · build 531</span>
+    <span class="chip">Server <b>7.0.182</b></span>
     <span class="chip">macOS 14+</span>
     <span class="chip">Apple silicon</span>
   </div>
   <div class="whatsnew" aria-labelledby="wn-h">
     <h2 id="wn-h">What&rsquo;s new</h2>
     <ul class="wn-list">
+      <li><a href="#release-476"><b>0.5.476 / server 7.0.182</b><span>The Even Dashboard Sessions widget can read from your own Mac with server 7.0.182, and Jedi Miles Windu has new Vaapad combat poses.</span></a></li>
       <li><a href="#release-474"><b>0.5.474 / server 7.0.181</b><span>Make your own COS the Even AI agent with Hey Even, set it up from Settings on the Mac or in Control Web, and build Routines step by step. Meeting chat works while you record.</span></a></li>
       <li><a href="#release-461"><b>0.5.461 / server 7.0.132</b><span>Download recommended local models such as Qwen4 from Settings with live progress, setup ends on one ready screen, and Settings has one More per card.</span></a></li>
       <li><a href="#release-459"><b>0.5.459 / server 7.0.131</b><span>Work tasks run on any Mac with COS Control&rsquo;s own Python, Memories stops offering a Retry that cannot help, and reviewing a meeting recorded on a Mac without the COS pipeline works again.</span></a></li>
@@ -851,7 +852,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Prepare before the call</h3>
     <p><strong>Prep me</strong> opens a draft on Mac and COS Control Web. Add notes and up to 10 files, then press <strong>Prep</strong>. With no notes, Prep uses the default brief. Keep replying to steer the preparation; your ordinary Ask draft stays separate.</p>
     <p>When the call starts, choose <strong>Add prep to this meeting</strong> and check the title, date and context preview. This adds a frozen copy of your prep notes and ready files to that specific live recording, where Live Ask and saved review can use them. COS does not attach prep automatically by matching titles or times. Later draft edits need another explicit add. Files without readable text remain in the draft but add no text to the prompt.</p>
-    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.181</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
+    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.182</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
   </div>
 
   <div class="sub" id="view-memories">
@@ -1495,6 +1496,9 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p class="ch-sub">Recent COS Control releases, newest first.</p>
     <p class="lead">Each release also opens in What's New inside the app. The full history is in the COS Control changelog.</p>
   </div>
+    <section class="note" id="release-476"><h3>Control 0.5.476 / server 7.0.182</h3>
+    <p><strong>Even Dashboard widget.</strong> With server 7.0.182 the Sessions widget on the Even Dashboard can read from your own Mac. It is off until you turn on Let the Even widget reach this Mac in Control Web Settings. Session titles stay out of the widget unless you turn them on.</p><p><strong>Session pet.</strong> Jedi Miles Windu has new Vaapad combat poses: working, fighting one, three or many droids, idle, waiting, done, attention and error. A Windu pack you changed yourself stays as it is.</p><p><strong>Includes 0.5.474.</strong> Everything in 0.5.474, including the fix for the live transcript freeze.</p>
+    </section>
     <section class="note" id="release-474"><h3>Control 0.5.474 / server 7.0.181</h3>
     <p><strong>Hey Even.</strong> Settings, Glasses, phone and web, Hey Even makes COS your Even AI agent: copy the agent name, this Mac&rsquo;s address and the token into the Even App&rsquo;s Custom agent, then run the blue lantern test. Two switches, Hey Even and Let Hey Even start and steer agents; turning on agents shows its warning first. A new install starts with both on; an update keeps your settings. Control Web has the same card, and a Sonnet or Haiku picker for Hey Even. <a href="#hey-even">Hey Even</a>.</p><p><strong>Routines.</strong> A ninth view: the week of runs, one run&rsquo;s result, and each routine&rsquo;s settings with Describe a change. <a href="#routines">Routines</a>.</p><p><strong>Meeting chat.</strong> Ask a follow-up as the transcript grows, then pick up in the saved meeting. Select a citation to read its source. Confidence stays under each answer. Quick prompts are in the sparkles menu.</p><p><strong>No length limit.</strong> Messages, Sessions and Work chat take a message of any length. Long ones show their start with Show all.</p><p><strong>Today and Work.</strong> Today&rsquo;s Needs you card lists questions and approvals, Work items that need input, sessions waiting on a reply and routine runs that failed. Today and Work know you by the name in your COS profile. Send is a round button with the keyboard up or down.</p><p><strong>Live transcript.</strong> The live transcript no longer freezes when a Mac recording and a glasses recording of the same meeting are both live.</p><p><strong>Server 7.0.181.</strong> Session questions keep answering when a running session cannot be verified, such as a Claude Desktop scheduled task: COS says so first and will not nudge that session. Hey Even answers within 30 seconds, and a slower answer finishes in the background. The nightly Hey Even review follows Hey Even.</p><p><strong>Includes 0.5.462 to 0.5.473.</strong> These were not released on their own. Their changes are part of this release.</p>
     </section>
