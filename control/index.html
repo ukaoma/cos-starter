@@ -40,8 +40,8 @@
   "name": "COS Control",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "macOS 14 or later, Apple Silicon",
-  "softwareVersion": "0.5.476",
-  "downloadUrl": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.476/COS-Control-macOS-arm64-0.5.476.zip",
+  "softwareVersion": "0.5.497",
+  "downloadUrl": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.497/COS-Control-macOS-arm64-0.5.497.zip",
   "url": "https://www.gotcos.com/control/",
   "description": "A native macOS menu-bar controller for the open-source COS Glasses server. Monitor local transcription, background replies, meeting recovery, safe updates, rollback, and diagnostics.",
   "author": {"@type": "Person", "name": "Miles Ukaoma", "url": "https://milesukaoma.com"},
@@ -1261,10 +1261,11 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
   <div class="ah-inner">
     <div class="ah-head">
       <h1>Your AI sessions. One calm place.</h1>
-      <p class="ah-sub">Meet COS Control, your Mac companion for Claude, Codex and Cursor. See what is running, catch the next reply, and return to the right session. <strong>Start with one useful task.</strong> Add meetings, memory and glasses when you are ready.</p>
+      <p class="ah-sub">Meet COS Control, your Mac companion for Claude, Codex and Cursor. See what’s running and reply in the right thread. Check Sessions, Workers for the optional Background Worker download.</p>
       <div class="ah-cta">
-        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.476/COS-Control-macOS-arm64-0.5.476.zip" download>Download for Mac</a>
+        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.497/COS-Control-macOS-arm64-0.5.497.zip" download>Download for Mac</a>
         <a class="ah-ln" href="#install">Get running in a few steps</a>
+        <a class="ah-ln" href="#background-worker">Explore Background Worker</a>
       </div>
     </div>
 
@@ -1349,7 +1350,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
     </div>
 
     <div class="cx-notes">
-      <p class="byline">v0.5.476 &middot; macOS 14+ &middot; Apple Silicon<br>Developer ID signed. Notarized by Apple. No Homebrew or npm needed for core setup.</p>
+      <p class="byline">v0.5.497 &middot; macOS 14+ &middot; Apple Silicon<br>Developer ID signed. Notarized by Apple. No Homebrew or npm needed for core setup.</p>
     </div>
   </div>
 </header>
@@ -1369,6 +1370,25 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
         <li><strong>Go back when it needs you.</strong> Open the same session in its AI app.</li>
       </ol>
       <p class="ch-next"><a class="btn primary" href="#install">Get running</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap amber-band cx-band" id="background-worker" aria-labelledby="worker-preview-h">
+  <div class="cxb-grid">
+    <div class="cxb-copy">
+      <h2 id="worker-preview-h">Find the moment in a long video.</h2>
+      <p class="cxb-lead">With the optional <strong>Background Worker</strong> installed, start with a public YouTube link and a question.</p>
+      <blockquote>When does the presenter show the new dashboard? Give me the timestamp and a short quote.</blockquote>
+      <p class="cxb-release">The Worker needs an Apple silicon Mac with macOS 15.2 or later. Open Sessions, Workers to check availability. If Install is missing, check for a Control update. Some versions do not offer the separate download.</p>
+    </div>
+    <div class="cxb-steps">
+      <ol>
+        <li><strong>Start on the Mac.</strong> Open Sessions, Workers → New task. Paste the link and your question, then choose Start.</li>
+        <li><strong>Steer from your iPhone.</strong> On your enrolled phone, open the same task and add a detail like “Look for the mobile dashboard.”</li>
+        <li><strong>Check the answer.</strong> Ask COS to jump to the timestamp. Review the original clip, then ask a follow-up in the same conversation.</li>
+      </ol>
+      <p class="ch-next"><a class="btn primary" href="/control/docs/#workers">Read the Worker guide</a><a class="ch-ln" href="/control/docs/#worker-phone">Set up your iPhone</a></p>
     </div>
   </div>
 </section>
@@ -1566,7 +1586,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
         <p class="vline" data-v="meetings" hidden>Ask live or after saving. <a href="/control/docs/#view-meetings">In the guide</a></p>
         <p class="vline" data-v="memories" hidden>The decisions, not the transcript. <a href="/control/docs/#view-memories">In the guide</a></p>
         <p class="vline" data-v="threads" hidden>Work that develops across meetings. <a href="/control/docs/#view-threads">In the guide</a></p>
-        <p class="vline" data-v="sessions" hidden>Claude, Codex, and Cursor, in one list. <a href="/control/docs/#sessions">In the guide</a></p>
+        <p class="vline" data-v="sessions" hidden>Continue an <a href="/control/docs/#sessions">AI session</a> or <a href="/control/docs/#workers">check Worker availability</a>.</p>
         <p class="vline" data-v="tasks" hidden>The task, its meeting, and the session doing it. <a href="/control/docs/#work">In the guide</a></p>
         <p class="vline" data-v="dictation" hidden>Hold a key, talk, and it lands where you were typing. <a href="/control/docs/#dictation">In the guide</a></p>
         <p class="vline" data-v="routines" hidden>What runs on a schedule, what ran, and how each one stops. <a href="/control/docs/#routines">In the guide</a></p>
@@ -1584,7 +1604,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
     <div class="wrap">
       <div class="map-head">
         <h2>The pet is the live map of your sessions.</h2>
-        <p class="lead">One ledger for Running, Done and Waiting across Claude, Codex, Cursor and local models. Click a row to open that work.</p>
+        <p class="lead">Click a row to open the session that needs you. With the Worker installed, choose <strong>Ask COS</strong> for voice and text requests. <a href="/control/docs/#worker-voice">How spoken replies work</a>.</p>
       </div>
       <div class="map-deck">
         <figure class="sc-deck">
@@ -1838,7 +1858,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
 
         <div class="pet-options reveal">
           <div class="pet-option"><b>Message a session from the pet</b><span>Hover a live row and press the paperplane. The card names the session, so you always know where the message goes; Return sends it over the same routes the glasses use. A running Claude session takes it straight into its own window. Supported busy sessions can queue the message until they are ready. A queued message is still waiting to be sent; recorded hold reasons remain visible in Sessions. The card says which happened, then closes itself. What is queued shows under the field with its place in line and its text; tap a row to read the whole message, Edit to change it while it still waits, × and it will not be sent.</span></div>
-          <div class="pet-option"><b>Four optional advanced Jedi</b><span>Start with Cloud Puff, then choose Miles Windu, Nia Solari, Elara Vale, or Rowan Vale for authored idle, walking, and workload-specific stories. All four include several opponent casts for their running states.</span></div>
+          <div class="pet-option"><b>Choose your character</b><span>Miles Windu comes with Control. Find Nia Solari, Elara Vale or Rowan Vale in Settings → Pet → Characters. You can keep your current character.</span></div>
           <div class="pet-option"><b>300 variety pets</b><span>Choose from the OpenPets gallery. They stay still, but the live ledger, routing, and session controls remain fully available.</span></div>
           <div class="pet-option"><b>Bring your own character</b><span>Generate a sprite sheet with a prompt for your AI app or build from your own video and images.</span><a href="#custom-pet-pack">Create a custom animated pet</a></div>
         </div>
@@ -1957,7 +1977,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           </div>
         </div>
         <div class="vo-ctl"><button type="button" class="vo-replay" data-vo-replay hidden>Replay</button></div>
-        <p class="vo-line">Record on your glasses, or on this Mac as a pilot that captures the audio the Mac plays, never your microphone. Meetings are transcribed on this Mac, and a model runs only when you ask.</p>
+        <p class="vo-line">Record on your glasses or try the Mac recording pilot. It captures what your Mac plays and, with permission, your microphone by default. Check Record my microphone in Settings → Meetings → Recording. Transcription runs on your Mac.</p>
       </div>
 
       <p class="ch-next vo-next"><a class="btn ghost" href="/control/docs/#dictation">Read the dictation guide</a><a class="ch-ln" href="/control/docs/#recording">Read about meetings</a></p>
@@ -1987,10 +2007,10 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           <p>An update stages a new generation, runs a real query on every installed provider, and switches only once one proves; if proof fails, the prior version is restored.</p>
         </article>
         <article class="tile t-panel">
-          <div class="frag frag-panel"><div class="rig cc" role="img" aria-label="COS Control menu-bar panel: managed server healthy on 7.0.182 with verified ownership, Memory and threads ready through the authenticated notes folder bridge, scheduled recovery, local transcription, meeting sync, and AI apps.">
+          <div class="frag frag-panel"><div class="rig cc" role="img" aria-label="COS Control menu-bar panel: managed server healthy on 7.0.198 with verified ownership, Memory and threads ready through the authenticated notes folder bridge, scheduled recovery, local transcription, meeting sync, and AI apps.">
       <div class="rig-top"><b>COS Control</b><span><i class="lamp"></i>running</span></div>
       <div class="cc-panel">
-        <div class="cc-row"><span class="cc-k">Server</span><b class="cc-v ok">Managed &middot; 7.0.182</b></div>
+        <div class="cc-row"><span class="cc-k">Server</span><b class="cc-v ok">Managed &middot; 7.0.198</b></div>
         <div class="cc-row"><span class="cc-k">Ownership</span><b class="cc-v ok">Verified direct PID</b></div>
         <div class="cc-row"><span class="cc-k">Recovery</span><b class="cc-v ok">Scheduled</b></div>
         <div class="cc-row"><span class="cc-k">Local Whisper</span><b class="cc-v ok">Ready</b></div>
@@ -2038,12 +2058,12 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           <span class="ptag">Recommended</span>
           <h3>COS Control</h3>
           <p>Best for daily use. Guided setup once, automatic launch at login, menu-bar status, checks, safe restart, update, and rollback. Already run your own server? It can adopt and manage that in place, with no reinstall and no re-pairing.</p>
-          <div class="actions"><a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.476/COS-Control-macOS-arm64-0.5.476.zip" download>Download v0.5.476</a></div>
+          <div class="actions"><a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.497/COS-Control-macOS-arm64-0.5.497.zip" download>Download v0.5.497</a></div>
           <details class="verify">
             <summary>Verify this download</summary>
             <p>Confirm the file matches before you run it:</p>
-            <div class="cmd"><span class="p">$</span><code>shasum -a 256 COS-Control-macOS-arm64-0.5.476.zip</code></div>
-            <p class="sha">SHA-256<br>303da7c25fb25533dcee554bedf4fea5bc3a6b3d7b862a895c186b6d94e8c646</p>
+            <div class="cmd"><span class="p">$</span><code>shasum -a 256 COS-Control-macOS-arm64-0.5.497.zip</code></div>
+            <p class="sha">SHA-256<br>ab217c31ed45f7a144f80e5905d17844bfa974a732f720dede5da879d99ca229</p>
           </details>
         </div>
             <div class="path">
@@ -2055,7 +2075,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           </div>
         </article>
         <article class="tile t-match">
-          <div class="part" id="matched-release"><h3>Control 0.5.476 and server 7.0.182</h3><p>The Even Dashboard Sessions widget can read from your own Mac with server 7.0.182, and Jedi Miles Windu has new Vaapad combat poses. <a href="/control/docs/#release-476">Read the release notes</a>.</p></div>
+          <div class="part" id="matched-release"><h3>Control 0.5.497 and server 7.0.198</h3><p>Check Background Worker availability in Sessions, return to the page you came from with Back and review the shared Coordination log in Work. <a href="/control/docs/#release-497">Read the release notes</a>.</p></div>
         </article>
       </div>
     </div>
@@ -2066,11 +2086,11 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
       <h2>Take the terminal out of the loop.</h2>
       <p>Install once and the server just runs. Update, diagnose and recover from the menu bar, with the same open-source runtime underneath.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.476/COS-Control-macOS-arm64-0.5.476.zip" download>Download for Mac</a>
+        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.497/COS-Control-macOS-arm64-0.5.497.zip" download>Download for Mac</a>
         <a class="btn ghost" href="https://github.com/ukaoma/cos-starter" rel="noopener">View on GitHub</a>
         <a class="btn ghost" href="/harness/">See the harness</a>
       </div>
-      <p class="byline">v0.5.476 &middot; macOS 14+ &middot; Apple silicon &middot; one AI app signed in &middot; open source</p>
+      <p class="byline">v0.5.497 &middot; macOS 14+ &middot; Apple silicon &middot; one AI app signed in &middot; open source</p>
       <ol class="cl-steps" aria-label="Get running"><li>Download</li><li>Unzip</li><li>Move to Applications</li><li>Open COS and choose Set up everything or Set up step by step</li><li>When COS says it is ready, choose Open Activity</li><li>Send your first task</li></ol>
       <p class="cl-guide"><a href="/control/docs/">Read the Mac guide</a></p>
     </div>

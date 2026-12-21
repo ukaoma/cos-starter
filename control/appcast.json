@@ -2,17 +2,192 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.476",
-      "build": 531,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.476/COS-Control-macOS-arm64-0.5.476.zip",
-      "sha256": "303da7c25fb25533dcee554bedf4fea5bc3a6b3d7b862a895c186b6d94e8c646",
+      "version": "0.5.497",
+      "build": 552,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.497/COS-Control-macOS-arm64-0.5.497.zip",
+      "sha256": "ab217c31ed45f7a144f80e5905d17844bfa974a732f720dede5da879d99ca229",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.182",
-      "publishedAt": "2026-12-15T17:42:14Z",
-      "notes": "The Even Dashboard Sessions widget can read from your own Mac with server 7.0.182, and Jedi Miles Windu has new Vaapad combat poses.",
+      "serverTarget": "7.0.198",
+      "publishedAt": "2026-12-21T20:17:36Z",
+      "notes": "Install the optional Background Worker on a compatible Mac in the Workers tab of Sessions. Follow a task from an enrolled iPhone. Back now follows the pages you visit. Plus everything in 0.5.496.",
       "whatsNew": {
-        "summary": "The Even Dashboard Sessions widget can read from your own Mac, with server 7.0.182. Plus everything in 0.5.474: no more freeze when a Mac recording and a glasses recording of the same meeting are live together.",
+        "summary": "Install the optional Background Worker on a compatible Mac in the Workers tab of Sessions. Follow a task from an enrolled iPhone. Back now follows the pages you visit. Plus everything in 0.5.496.",
         "sections": [
+          {
+            "title": "0.5.497",
+            "items": [
+              "Open Sessions, select Workers and choose Install to get Background Worker 1.0.9 on an Apple silicon Mac running macOS 15.2 or later. Control verifies the download before installing it.",
+              "On an enrolled iPhone with server 7.0.198, you can check a connected Worker and steer a running task. If it goes offline, the phone directs you to its status on the Mac.",
+              "Back follows the pages you visited. Home returns to Today and resets your navigation history.",
+              "The Worker can send pictures of the target window to your chosen AI provider. Eligible replays and task conversations stay on your Mac for up to seven days. You can delete a replay sooner."
+            ]
+          },
+          {
+            "title": "0.5.496",
+            "items": [
+              "Review reply on the pet now opens the reply in Sessions, Workers, scrolled to it, and brings that window forward on its own screen. Show window is a separate button, offered only when the task used a window.",
+              "The pet's capsule is tidier: Review reply, Show window, steps, follow-up and dismiss after a reply; a question reads in two lines and opens in Sessions; no red microphone unless live voice is on; borders stay inside every button.",
+              "Open the Workers tab in Sessions on your Mac to check whether the Background Worker download is available in your version of COS Control.",
+              "The pet and Settings both lead to the Workers tab in Sessions. If a download is available, Control verifies the signature and Apple notarization before installing it.",
+              "Jedi Nia Solari, Elara Vale and Rowan Vale download when you choose them, about 180 to 200 MB each, and are checked file by file. Jedi Miles Windu stays in the app. A character you already use keeps working.",
+              "With a compatible Worker installed, an enrolled iPhone can display tasks in Control Web without turning on Agents."
+            ]
+          },
+          {
+            "title": "0.5.495",
+            "items": [
+              "Open Workers from Today and Back returns to Today. If you came from a message, Back takes you to that message. The breadcrumb shows the path.",
+              "When you leave Workers and return through Back, the tab and the run you selected reopen if the run is still available.",
+              "With the paired server, Steer now appears on the enrolled Duo when the running Codex session can receive a new text message. Wait for its receipt. A message already in the queue stays there."
+            ]
+          },
+          {
+            "title": "0.5.494",
+            "items": [
+              "A Worker task reads as one conversation: what you asked, your steers, the Worker's questions and your answers, its steps and its answer. Follow-ups stay in the same conversation.",
+              "One box under it. While the run works it steers it or answers its question. After it ends it asks a follow-up. New task, above the list, starts a fresh one. A run that is not the live one is never steered.",
+              "The pet's Background Worker link and menu item open this view at the current run. The Worker's old chat in Messages opens it too, and its earlier messages stay readable from the foot of the list.",
+              "Settings, Background Worker shows the Worker's Accessibility and Screen Recording, with a button to ask for each while COS Control is in front. Its own window stays under More, as Open diagnostics.",
+              "The target window shows above the conversation, live or as a replay, with Skip to next picture and a plain reason when a picture was withheld. Show the window is now Show target window.",
+              "Conversations stay on this Mac and your enrolled phone for seven days. New task, follow-ups and the conversation need COS Background Worker 1.0.7."
+            ]
+          },
+          {
+            "title": "0.5.493",
+            "items": [
+              "Watch a supported task without bringing its window forward on your Mac. The step list and controls stay below the picture.",
+              "Scrub through a finished run or delete its replay. Frames stay on the Mac for up to 7 days, subject to a space limit.",
+              "A locked Mac, recording, or sensitive page interrupts capture. Protected intervals have no picture."
+            ]
+          },
+          {
+            "title": "0.5.492",
+            "items": [
+              "Sessions, Workers lists runs under Needs you, Running and Today. Pick one to read its steps.",
+              "Steer a running task from the reader, Pause or Resume it, or Stop it with a second click to confirm. Show the window brings the Worker's target forward.",
+              "With Speak replies on, the pet also says a question the Worker asks during a task you started by voice."
+            ]
+          },
+          {
+            "title": "0.5.491",
+            "items": [
+              "With Worker 1.0.4, the pet can speak after a voice request. Turn on Speak replies in Settings under Pet, More.",
+              "Typed requests stay silent. Review the written answer and sources in Spotlight."
+            ]
+          },
+          {
+            "title": "0.5.490",
+            "items": [
+              "After a task, choose Review reply to see the answer, Steps to review the work or Spotlight to monitor the session with Worker 1.0.3.",
+              "See the current step while typing a correction. When live voice detects speech, it asks the worker to pause before the transcript arrives.",
+              "If you pause after navigate, say “to” followed by the destination within eight seconds. COS asks you to confirm the combined request."
+            ]
+          },
+          {
+            "title": "0.5.489",
+            "items": [
+              "On the folded Duo, an opened Messages conversation has the same Back at the foot of the rail as a session. It takes you to the Messages list."
+            ]
+          },
+          {
+            "title": "0.5.488",
+            "items": [
+              "Live voice keeps up to three phrases waiting while it transcribes the current one.",
+              "If the Worker is busy, the pet retries briefly. If it still cannot deliver your words, it stops listening and shows a retry message."
+            ]
+          },
+          {
+            "title": "0.5.487",
+            "items": [
+              "Live voice on the pet now listens through COS Control with the same engine as dictation and meetings, Parakeet Ultra with your dictionary. Each thing you say goes to the Background Worker, which confirms before it acts.",
+              "The pet shows Listening, then Hearing while it transcribes. If the engine is not ready it shows the fix right on the pet, such as Install Parakeet or Use Whisper.",
+              "Listening stops when you end it, stop the task, lock or sleep the Mac, change microphones, hide the pet, or after 5 quiet minutes. Audio stays in memory and is never saved.",
+              "This needs Background Worker 1.0. With an older worker the mic button works as before."
+            ]
+          },
+          {
+            "title": "0.5.486",
+            "items": [
+              "An ask you send from the pet's capsule now always runs. Before, it could wait in the worker as a voice draft when the worker's own field had text or a task was paused.",
+              "Live voice no longer needs “Computer” first. Just say what you need. The pet shows what it heard, skips chatter that is not a request, and shows “About to” with Go and Cancel for 3 seconds before it acts. Say “cancel”, click Cancel or start typing to stop it.",
+              "The capsule is readable in light and dark. Its words now meet the 4.5 to 1 contrast standard on its own solid background.",
+              "While the worker acts you can see it: the step in plain words, Show work to bring its window forward, and its last steps. The outline on the control it is about to use still shows."
+            ]
+          },
+          {
+            "title": "0.5.485",
+            "items": [
+              "Ask COS lives in the pet's status capsule. Hover the capsule and click Ask COS, type, and press Return. Escape closes it and the session counts come back.",
+              "While the Background Worker runs, the capsule shows the step and its progress, with Pause and Stop. Stop asks once more before it stops.",
+              "Typing in the capsule during a task steers it. Worker questions appear in the capsule instead of floating over other apps."
+            ]
+          },
+          {
+            "title": "0.5.484",
+            "items": [
+              "Open Workers in Sessions to check progress, pause actions or stop a run.",
+              "Use Back at the bottom of the folded Duo rail to leave a session."
+            ]
+          },
+          {
+            "title": "0.5.483",
+            "items": [
+              "Work reopens in Your move if you used Focus. Use the activity counts to filter Board.",
+              "Type COORD in ⌘K to open Coordination. It loads on entry and refreshes when Control becomes active.",
+              "Use the Settings gear in the rail and open earlier steps from the breadcrumb menu.",
+              "The status bar stays centered under the pet. Hey Even follows quick session changes."
+            ]
+          },
+          {
+            "title": "0.5.482",
+            "items": [
+              "The status bar stays centered under the pet when session counts change, you hover, or you resize it.",
+              "Switch sessions and repeat a question right away. Hey Even checks the session you just selected.",
+              "Session lists use the same time for filtering and displaying dates."
+            ]
+          },
+          {
+            "title": "0.5.481",
+            "items": [
+              "When Hey Even offers a choice of sessions, you can say which one you mean.",
+              "Ask Hey Even to summarize the session you chose.",
+              "Follow up on a weather forecast without repeating the original request."
+            ]
+          },
+          {
+            "title": "0.5.480",
+            "items": [
+              "Ask for an hourly forecast, then say “keep going” for the next hours.",
+              "When the phone cannot provide a recent location, Hey Even asks for a city and keeps the forecast you requested.",
+              "Ask for a summary by session name. COS can look back up to 30 days."
+            ]
+          },
+          {
+            "title": "0.5.479",
+            "items": [
+              "Pairs with server 7.0.184. A G2 recording saved while this Mac's Claude plan limit is used up now waits and is filed after the limit resets.",
+              "Hey Even finds a session you ask about by name if it ran in the last 30 days, not only today.",
+              "Phones you set up for COS Control Web keep working with server 7.0.184."
+            ]
+          },
+          {
+            "title": "0.5.478",
+            "items": [
+              "Work has a Coordination tab, beside History: the shared record your build sessions write, from the last 48 hours, as in COS Control Web.",
+              "Each coordination shows who owns it, its steps as a line, and whether it is working now or waiting on you. Click one for its steps, lanes and latest lines.",
+              "The top shows how the lines split between Claude, Codex and Cursor, and whether the swift slot is held.",
+              "Read only on the Mac. To add a note, use COS Control Web."
+            ]
+          },
+          {
+            "title": "0.5.477",
+            "items": [
+              "New and off by default: Rewrite saved meetings, in Settings under Transcription. After a meeting is saved, Cohere Nano hears the recording again on this Mac and improves the text, your own microphone lines included. Live captions do not change.",
+              "In 5.8 hours of test meetings it got names right more often and made about one word mistake in ten fewer. Where the two disagree on a number, the first one stays and the meeting lists both for you to check.",
+              "Needs server 7.0.183, Parakeet Ultra for saved transcripts, and a 602 MB download you start yourself. It runs on this Mac only.",
+              "COS Control is about 28 MB larger: it carries a second speech tool for this."
+            ]
+          },
           {
             "title": "0.5.476",
             "items": [

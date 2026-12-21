@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>COS Control Docs · Mac User Guide</title>
-<meta name="description" content="The COS Control user guide for Mac: install and first run, permissions, the menu bar and session pet, the nine Activity views, dictation, Mac meeting recording, Work, Sessions, the managed server, updates and troubleshooting.">
+<meta name="description" content="The COS Control user guide for Mac: install and first run, permissions, the menu bar and session pet, the nine Activity views, dictation, Mac meeting recording, Work, Sessions, Background Worker, phone access, updates and troubleshooting.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.gotcos.com/control/docs/">
 <meta property="og:type" content="article">
@@ -37,9 +37,9 @@
 <script>document.documentElement.className+=' js';</script>
 <!--
   gotcos.com/control/docs · COS Control user guide for Mac.
-  Covers COS Control 0.5.476 (build 531) · server @gotcos/glasses-server 7.0.182.
-  Every claim is grounded in the 0.5.317 to 0.5.476 app source, its CHANGELOG and What's New,
-  or copy already published on /control, /docs and /wizard.
+  Covers COS Control 0.5.497 (build 552) · server @gotcos/glasses-server 7.0.198.
+  Source material includes the Control and server release notes, the app interface, What's New
+  and copy already published on /control, /docs and /wizard.
   Recent release notes mirror the shipped facts documented in /docs.
 -->
 <script type="application/ld+json">
@@ -61,7 +61,7 @@
     "name": "COS Control",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later, Apple Silicon",
-    "softwareVersion": "0.5.476",
+    "softwareVersion": "0.5.497",
     "url": "https://www.gotcos.com/control/"
   }
 }
@@ -156,6 +156,19 @@ td{padding:12px 14px;border-top:1px solid var(--line-2);color:var(--muted);verti
 td:first-child{min-width:9.5em}
 section.light th{color:rgba(46,31,16,.5)}
 section.light td{border-top-color:var(--line-on-cream)}
+
+/* Keep phone instructions beside the example on wide screens. */
+#workers .worker-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px}
+#workers .worker-phone{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,32%);gap:24px;align-items:start}
+#workers figure{margin:12px 0 0}
+#workers figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+#workers figcaption{color:var(--muted);font-size:.87rem;line-height:1.5;margin-top:8px}
+#workers .worker-phone figure{max-width:320px;justify-self:center}
+#workers .steps{margin-left:0}
+#workers .steps h4{margin-top:0}
+#workers .steps>li{margin:0}
+#workers .worker-links a{display:inline-flex;align-items:center;min-height:36px}
+@media(max-width:740px){#workers .worker-phone{grid-template-columns:1fr}}
 
 /* ── cards, steps, faq, notes ────────────────────────── */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:20px}
@@ -492,7 +505,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 <aside class="docs-side" aria-label="Guide contents">
   <div class="sb-head">
     <span class="sb-title">Mac user guide</span>
-    <span class="sb-ver">Control 0.5.476</span>
+    <span class="sb-ver">Control 0.5.497</span>
   </div>
   <nav class="sb-nav" aria-label="Chapters">
     <a href="#top">Start</a>
@@ -504,6 +517,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <a href="#recording">Mac meeting recording</a>
     <a href="#work">Work</a>
     <a href="#sessions">Sessions</a>
+    <a href="#workers">Background Worker</a>
     <a href="#transcription">Transcription settings</a>
     <a href="#server">The managed server</a>
     <a href="#updates">Updating and rollback</a>
@@ -521,14 +535,16 @@ p a.btn,.lead a.btn{text-decoration:none}
   <h1>COS Control, <span class="it goldt">from first run to fixes.</span></h1>
   <p class="lead">COS Control is the Mac companion for COS. It runs the COS server for you, puts your Claude, Codex and Cursor sessions in one place, dictates into any app, records Mac meetings and tracks Work. This guide covers every view and setting in the current release, and what to do when something looks stuck.</p>
   <div class="badges">
-    <span class="chip">Control <b>0.5.476</b> · build 531</span>
-    <span class="chip">Server <b>7.0.182</b></span>
+    <span class="chip">Control <b>0.5.497</b> · build 552</span>
+    <span class="chip">Server <b>7.0.198</b></span>
     <span class="chip">macOS 14+</span>
     <span class="chip">Apple silicon</span>
   </div>
+  <div class="note"><p><strong>Optional Background Worker.</strong> Check <a href="#worker-setup">Sessions, Workers</a> on the Mac to see whether your version offers the separate download.</p></div>
   <div class="whatsnew" aria-labelledby="wn-h">
     <h2 id="wn-h">What&rsquo;s new</h2>
     <ul class="wn-list">
+      <li><a href="#release-497"><b>0.5.497 / server 7.0.198</b><span>Check Background Worker availability in Sessions, return to the page you came from with Back and review the shared Coordination log in Work.</span></a></li>
       <li><a href="#release-476"><b>0.5.476 / server 7.0.182</b><span>The Even Dashboard Sessions widget can read from your own Mac with server 7.0.182, and Jedi Miles Windu has new Vaapad combat poses.</span></a></li>
       <li><a href="#release-474"><b>0.5.474 / server 7.0.181</b><span>Make your own COS the Even AI agent with Hey Even, set it up from Settings on the Mac or in Control Web, and build Routines step by step. Meeting chat works while you record.</span></a></li>
       <li><a href="#release-461"><b>0.5.461 / server 7.0.132</b><span>Download recommended local models such as Qwen4 from Settings with live progress, setup ends on one ready screen, and Settings has one More per card.</span></a></li>
@@ -575,6 +591,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <a class="chapcard" href="#recording"><span class="chap-t"><span class="n">06</span>Mac meeting recording</span><span class="chap-d">Record a call, follow it live, ask about it.</span></a>
     <a class="chapcard" href="#work"><span class="chap-t"><span class="n">07</span>Work</span><span class="chap-d">The board, Work chat and the sessions doing the work.</span></a>
     <a class="chapcard" href="#sessions"><span class="chap-t"><span class="n">08</span>Sessions</span><span class="chap-d">Read and continue Claude, Codex and Cursor chats.</span></a>
+    <a class="chapcard" href="#workers"><span class="chap-t"><span class="n">8A</span>Background Worker</span><span class="chap-d">Start a task, steer it from your phone and review the replay.</span></a>
     <a class="chapcard" href="#transcription"><span class="chap-t"><span class="n">09</span>Transcription settings</span><span class="chap-d">Engines, models and the meeting assistant.</span></a>
     <a class="chapcard" href="#server"><span class="chap-t"><span class="n">10</span>The managed server</span><span class="chap-d">What Control runs, health, checks and repair.</span></a>
     <a class="chapcard" href="#updates"><span class="chap-t"><span class="n">11</span>Updating and rollback</span><span class="chap-d">App updates, server updates and going back.</span></a>
@@ -645,6 +662,7 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="sec-head">
     <h2><span class="num">2.</span> Permissions</h2>
     <p class="ch-sub">Each one switches on a feature. COS works without any of them.</p>
+    <p>The optional <a href="#worker-setup">Background Worker has its own permissions</a>. If a phone shows the steps without the picture, check the entry for <strong>COS Background Worker</strong> on your Mac.</p>
     <p class="lead">macOS asks before COS gets any access. Open <strong>Permissions</strong> in the menu bar panel to see each one as <strong>Allowed</strong>, <strong>Needs you</strong> or <strong>Not needed yet</strong>.</p>
   </div>
   <div class="tw">
@@ -652,7 +670,7 @@ p a.btn,.lead a.btn{text-decoration:none}
       <thead><tr><th>Permission</th><th>What it switches on</th><th>When COS asks</th></tr></thead>
       <tbody>
         <tr><td data-label="Permission"><strong>Accessibility</strong></td><td data-label="What it switches on">Jumping straight to a Claude or Cursor session and bringing its window forward. Dictation typing into other apps. Fn and single-key dictation shortcuts. Spotting a Google Meet call in a browser by its tab title.</td><td data-label="When COS asks">From Permissions, the pet's session jump, or <strong>Allow typing in apps…</strong> under dictation.</td></tr>
-        <tr><td data-label="Permission"><strong>Microphone</strong></td><td data-label="What it switches on">Dictation. Mac meeting recording never records the microphone.</td><td data-label="When COS asks">On your first dictation.</td></tr>
+        <tr><td data-label="Permission"><strong>Microphone</strong></td><td data-label="What it switches on">Dictation, live voice and the separate microphone track for Mac meetings.</td><td data-label="When COS asks">When you first use a feature that needs the microphone.</td></tr>
         <tr><td data-label="Permission"><strong>Screen &amp; System Audio Recording</strong></td><td data-label="What it switches on">Mac meeting recording, and <strong>Mute other apps</strong> while you dictate. COS Control appears under <strong>System Audio Recording Only</strong>.</td><td data-label="When COS asks">When you start a Mac recording or turn on Mute other apps (0.5.318; 0.5.317 asked only at the first recording).</td></tr>
         <tr><td data-label="Permission"><strong>Notifications</strong></td><td data-label="What it switches on">Telling you when meeting audio stops reaching this Mac and when Work needs you.</td><td data-label="When COS asks">When a feature first needs it.</td></tr>
         <tr><td data-label="Permission"><strong>Automation</strong></td><td data-label="What it switches on">Typing the install and sign-in commands into Terminal or iTerm for you during setup.</td><td data-label="When COS asks">The first time COS opens Terminal for you. Without it, the command goes on the clipboard.</td></tr>
@@ -747,6 +765,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 
   <div class="sub" id="pet">
     <h3>The session pet</h3>
+    <p>With the Background Worker installed, hover over the pet and choose <strong>Ask COS</strong>. To return to a task, choose <strong>Background Worker</strong> in the pet’s list. <a href="#worker-voice">See voice, progress and spoken replies</a>.</p>
     <p>The pet is a small character by your windows that shows the agent sessions on this Mac. The line under it reads, for example, <code>2 WAITING · 1 RUNNING · 3 DONE</code>, or <code>IDLE</code>. Hover it to see its pills. Each pill shows only when it has something:</p>
     <div class="tw">
       <table>
@@ -768,8 +787,8 @@ p a.btn,.lead a.btn{text-decoration:none}
       <li><strong>Open in platform</strong> opens the session in Claude, Codex or Cursor. A session still on its first reply opens in COS Control until that reply is done. Jumping to a window needs Accessibility.</li>
     </ul>
     <h4>Characters and pet settings</h4>
-    <p>Windu&rsquo;s one-session running bursts now have matching cadence, with a shorter raised-saber pause. A failed cast load becomes eligible to retry on a later refresh after a five-second wait, rather than keeping the failed request latched. Healthy artwork is retained. This recovery fix does not establish why the reported running app repeated a lineup; that behavior was not reproduced. Exact stock packs update; custom artwork, timing and scale stay yours.</p>
-    <p>Since 0.5.341, Nia, Elara and Rowan each have distinct Session 2 and 3 choreography and a 360 attack with four or more working sessions. Three opponent casts shuffle without immediate repeats. Sharper Retina artwork, saber contact, blaster deflections and recovery transitions carry through each encounter. Unmodified stock Jedi packs update automatically; custom artwork, timing, scale and Miles Windu are preserved.</p>
+    <p>Miles Windu comes with Control. With the pet enabled, check Settings → Pet → Characters for extra downloads. Your own artwork, timing and scale stay in place.</p>
+    <p>Since 0.5.341, Nia, Elara and Rowan each have distinct Session 2 and 3 choreography and a 360 attack with four or more working sessions. Three opponent casts shuffle without immediate repeats. Sharper Retina artwork, saber contact, blaster deflections and recovery transitions carry through each encounter. Custom artwork, timing and scale are preserved.</p>
     <p><strong>Cloud Puff</strong> is the default. Under Settings, Pet you can choose one of four animated Jedi (<strong>Jedi Miles Windu</strong>, <strong>Jedi Nia Solari</strong>, <strong>Jedi Elara Vale</strong>, <strong>Jedi Rowan Vale</strong>), a community pet from openpets.dev, or your own art using <strong>Choose</strong> beside an animation state. <strong>Use Cloud Puff</strong> goes back. Use the <a href="/control/#custom-pet-pack">custom pet builder</a> to copy a sprite prompt into your preferred image tool or bring your own video or image frames. Preview the motion, then enter your email to download the pack. Unzip the download. In Control 0.5.461 or newer, turn on <strong>Session pet</strong>, open <strong>More</strong> on the Session pet card, choose <strong>Install sprite pack</strong> and select the folder containing <code>manifest.json</code>. From 0.5.406 to 0.5.459, the same button is under <strong>Advanced</strong> on that card. On earlier versions, including 0.5.397 and 0.5.405, use <strong>Choose</strong> beside each state and set its frame count. The older folder installer can remove other local Control data.</p>
     <ul>
       <li><strong>Session pet</strong> switches the pet on or off. It is on by default.</li>
@@ -852,7 +871,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Prepare before the call</h3>
     <p><strong>Prep me</strong> opens a draft on Mac and COS Control Web. Add notes and up to 10 files, then press <strong>Prep</strong>. With no notes, Prep uses the default brief. Keep replying to steer the preparation; your ordinary Ask draft stays separate.</p>
     <p>When the call starts, choose <strong>Add prep to this meeting</strong> and check the title, date and context preview. This adds a frozen copy of your prep notes and ready files to that specific live recording, where Live Ask and saved review can use them. COS does not attach prep automatically by matching titles or times. Later draft edits need another explicit add. Files without readable text remain in the draft but add no text to the prompt.</p>
-    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.182</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
+    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.198</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
   </div>
 
   <div class="sub" id="view-memories">
@@ -884,7 +903,7 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="sec-head">
     <h2><span class="num">5.</span> Dictation</h2>
     <p class="ch-sub">Hold a key, talk, and the text lands where you were typing.</p>
-    <p class="lead">Dictation runs on this Mac with your COS dictionary, never the cloud. Glasses are optional. It uses your microphone; Mac meeting recording is separate and captures what the Mac plays.</p>
+    <p class="lead">Dictation runs on this Mac with your COS dictionary, never the cloud. Glasses are optional. Dictation uses your microphone. <a href="#recording">Mac meeting recordings</a> have their own microphone setting.</p>
   </div>
 
   <div class="sub" id="dictation-on">
@@ -1050,14 +1069,14 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="sec-head">
     <h2><span class="num">6.</span> Mac meeting recording and live meetings</h2>
     <p class="ch-sub">Record what the Mac plays, follow it live, ask about it.</p>
-    <p class="lead">COS records the audio this Mac plays, from every app or one you pick, and transcribes it live. Your microphone is not recorded. Glasses are optional. Mac recording needs macOS 14.2 or later and the Screen &amp; System Audio Recording permission.</p>
+    <p class="lead">COS records the audio this Mac plays, from every app or one you pick, and transcribes it live. With permission, COS also records your microphone on a separate track by default. To leave it out, turn off <strong>Record my microphone</strong> in <strong>Settings → Meetings → Recording</strong> before you start. Glasses are optional. Mac recording needs macOS 14.2 or later and the Screen &amp; System Audio Recording permission.</p>
   </div>
 
   <div class="sub" id="record-start">
     <h3>Start a recording</h3>
     <ul>
       <li>In Activity, <strong>Meetings</strong>, choose <strong>Record</strong> under Record on Mac. Or use <strong>Record on Mac…</strong> in the app's Meetings menu. There is no Record button in the menu bar panel or the Dock menu.</li>
-      <li>The first time, COS shows a notice, <strong>Record this Mac's audio</strong>, with Record and Not now. Let people know you are recording. macOS then asks once to allow System Audio Recording for COS Control.</li>
+      <li>The first time, COS shows a notice, <strong>Record this Mac's audio</strong>, with Record and Not now. Let people know you are recording. Allow System Audio Recording for COS Control. If the microphone track is on, macOS may also ask for microphone access.</li>
       <li><strong>Options</strong> (collapsed) holds the title, which is automatic if you leave it empty, and <strong>Audio source</strong>: <strong>All Mac audio (recommended)</strong> or one app only. <strong>Refresh apps</strong> updates the list.</li>
       <li>If no sound reaches COS for 12 seconds, the panel says so. With one app chosen, it suggests recording All Mac audio instead.</li>
     </ul>
@@ -1131,7 +1150,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Layout</h3>
     <ul>
       <li>The header has <strong>Add task</strong>, <strong>Review a meeting</strong> and refresh.</li>
-      <li>Tabs: <strong>Your move</strong> (what needs your review, the default), <strong>Board</strong>, <strong>History</strong> and <strong>More</strong>, which holds <strong>Focus view</strong>, Intake and <strong>Waiting on</strong>. COS remembers your choice.</li>
+      <li>Open <strong>Your move</strong> to see what needs you. The tabs stay in view. If you used Focus view, your saved view now opens on Your move. Choose <strong>Coordination</strong> to read the shared log if your workspace has one.</li>
       <li>Filter with <strong>Search work</strong> (<kbd>⌘F</kbd>), <strong>Domain</strong> and <strong>Scope</strong>: All work, Needs attention, In progress or Completed.</li>
       <li><strong>Your move</strong> rows offer the next step, such as Check delivery, Answer question, Review result or Open session, and <strong>Hide notice</strong>. Hiding a notice leaves its task stage unchanged.</li>
     </ul>
@@ -1193,20 +1212,21 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="sec-head">
     <h2><span class="num">8.</span> Sessions</h2>
     <p class="ch-sub">Claude, Codex and Cursor chats on this Mac, in one list.</p>
+    <p>Use <strong>Sessions</strong> for a chat with an AI tool. Open <a href="#workers">Workers</a> to check availability or manage a task on your Mac. If you opened a session from Today, <strong>Back</strong> takes you to Today. Use the gear to open Settings. Back returns you to the view you left. <strong>Home</strong> clears your navigation history.</p>
     <p class="lead">Read any agent session on this Mac and send a message into the real thread, whichever tool started it, or start a new Claude or Codex session.</p>
     <p><strong>Files and images.</strong> Cards appear beside their conversation turn. Click a card to open Quick Look; images load thumbnails when they appear. Closing Quick Look, opening another card or leaving the session removes its private cached copy. Missing files and secret-file refusals explain why they cannot open. The server&rsquo;s <strong>Show session files, screenshots and images</strong> switch governs the cards. In Settings, Sessions, <strong>Extra folders for previews</strong> lets you add restricted folders beyond the session&rsquo;s own project; the list starts empty. Cursor prompt/tool images are not included.</p>
-    <p><strong>Usage (Control 0.5.361).</strong> The Sessions switch has three views: Sessions, Usage and COS cost. On Control Web with server 7.0.107 or newer, the three views share one dropdown that shows the current view and lets you switch or refresh. Open Sessions, then Usage. It opens on <strong>Last 30 days</strong> and leads with API value, new tokens, all tokens, API value a day and this month so far with an estimate for the month. API value and new tokens show their change from the period before when your history reaches that far. Choose Last 7, 30 or 90 days, <strong>Last weekend</strong>, <strong>Custom dates</strong>, a month or <strong>All history</strong>, then one tool or model. Dates use the ledger&rsquo;s timezone, and a reversed custom range shows no records and asks you to correct it.</p>
+    <p><strong>Usage (Control 0.5.361).</strong> On Control Web with server 7.0.107 or newer, Sessions, Usage and COS cost share a menu that shows the current view and lets you switch or refresh. The current menu also includes <a href="#workers">Workers</a>. Open Sessions, then Usage. It opens on <strong>Last 30 days</strong> and leads with API value, new tokens, all tokens, API value a day and this month so far with an estimate for the month. API value and new tokens show their change from the period before when your history reaches that far. Choose Last 7, 30 or 90 days, <strong>Last weekend</strong>, <strong>Custom dates</strong>, a month or <strong>All history</strong>, then one tool or model. Dates use the ledger&rsquo;s timezone, and a reversed custom range shows no records and asks you to correct it.</p>
     <p><strong>Plan pacing.</strong> Above the usage ledger, a closed row shows the tool closest to its reported plan limit. Open it for each tool&rsquo;s percentage, reset and labelled pace estimate. An unavailable reading never appears as zero. Opening Usage checks a reading over 10 minutes old; Refresh checks one over 2 minutes old. Cursor plan usage is separately off unless <code>COS_CURSOR_PLAN_USAGE=1</code>; it can ask for Keychain access and is never read by the background timer. This is separate from Count Cursor tokens and from the API-value ledger below.</p>
     <p><strong>The chart.</strong> One line sets it: <strong>All tokens</strong>, <strong>New tokens</strong> or <strong>API value</strong>, by tool, model or token type, per day, week or month, as stacked bars or lines. New tokens are input, output and cache writes. Weeks and months that are only partly over are lighter and stay out of the average line. Hover a bar to see what is in it. Click it, or use the arrows on the panel beside the chart, to see that period there, and <strong>Show the whole period</strong> to go back.</p>
     <p><strong>Day by day.</strong> For a period of about three weeks or more, a calendar shows every day, and each weekday row ends in that weekday&rsquo;s average. Click a day to look at it. An empty square means no logs, or no records when a tool or model is selected, which is not the same as zero. Past a year, the calendar shows the most recent weeks that fit, with a line saying so. <strong>Daily breakdown</strong> lists recorded days and sorts by date, tokens, records or API value.</p>
     <p><strong>The table.</strong> One table covers every tool and model, with share bars. <strong>Columns</strong> adds or removes Records, Cache reads, Per 1M new and Last used, and remembers your choice. Click a tool or model to filter to it. <strong>Copy data</strong> copies the selection as CSV or JSON.</p>
     <p><strong>What the numbers mean.</strong> A + on a figure means some records have no verified price, and the footer names those models. A day or period with no price is left out of averages and never counts as $0. Neither cache counts nor API value measure subscription savings. Plan balances, reset times and distinct session counts are not in this ledger.</p>
     <p><strong>Settings.</strong> The gear pauses tracking with <strong>Track session usage on this Mac</strong>. While it is paused, a bar at the top says so and offers <strong>Resume tracking</strong>, which reads new logs at once; the page shows Paused in place of the update time and drops the month estimate, and Refresh shows what is recorded and reads no new logs. <strong>Count Cursor tokens</strong> shows when Cursor is on this Mac, and is off until you turn it on. It reads the Cursor command line sign-in from this Mac&rsquo;s Keychain and asks Cursor for your usage. If the sign-in is missing or expired, Usage offers a command to copy into Terminal, and if the Cursor command line itself is missing, the copy button gives the install command. If the Keychain gives no answer, COS asks again after 15 minutes, then less often, up to every 6 hours; a denial, or four timeouts in a row, stops it for 30 days.</p>
-    <p><strong>COS cost.</strong> The third view in the Sessions switch shows what COS itself used over 30 days, by job, apart from the sessions you run. Dollars are API value, not a bill. Most of what it shows today is an estimate: a row built only from character counts says Estimated and stays out of the measured total, and a + on a figure means some calls have no verified price. The optional monthly price field, which lets COS cost show COS&rsquo;s share, stays in this Mac&rsquo;s preferences and is never sent. COS cost reads only while its page is open, from the server&rsquo;s named ledgers, Work receipts and the session logs of Work and G2 runs, and a paused Usage reads no session logs for it either.</p>
+    <p><strong>COS cost.</strong> This view shows what COS itself used over 30 days, by job, apart from the sessions you run. Dollars are API value, not a bill. Most of what it shows today is an estimate: a row built only from character counts says Estimated and stays out of the measured total, and a + on a figure means some calls have no verified price. The optional monthly price field, which lets COS cost show COS&rsquo;s share, stays in this Mac&rsquo;s preferences and is never sent. COS cost reads only while its page is open, from the server&rsquo;s named ledgers, Work receipts and the session logs of Work and G2 runs, and a paused Usage reads no session logs for it either.</p>
     <p><strong>Codex logs.</strong> Most Codex logs are compressed. While tracking is on, Control reads them in the background from the moment it opens, a few seconds at a time, so Codex numbers climb over several passes and settle higher than before. You did not use more: older logs are now counted. Pausing tracking stops it.</p>
     <p>Usage keeps counts and file checkpoints in a private local ledger, not prompts or replies, and uploads nothing. COS cost adds three tables to the same ledger (<code>cos_slice_marks</code>, <code>cos_slice_files</code> and <code>cos_slice_events</code>) and leaves the Usage records untouched. With Cursor on, it asks Cursor for your usage and stores counts, dates, model names, each request&rsquo;s reported cost and a hash of each event id. History remains after source files are removed, but records deleted before collection cannot be recovered. Browser-only chats, other Macs (except Cursor, which reports for your whole account) and calls without token records are not included. Prices use the October 25, 2026 standard API snapshot across all dates, not your subscription invoice; Cursor&rsquo;s value is the cost Cursor reports per request. A file called <code>cursor-feed.log</code>, beside the ledger, holds times and causes only, in fixed words: never the sign-in, a path or a reply.</p>
   </div>
-  <div class="note"><p><strong>Sessions is off until you turn it on.</strong> In Settings, Work and agents, switch on <strong>Show AI sessions</strong> and choose <strong>Apply</strong>, or use <strong>Show AI sessions</strong> in the setup guide. It is off by default because it reads another product's private state folder and serves session names, workspaces and times (not conversation content) over your local network. Leave it off on an untrusted network.</p></div>
+  <div class="note"><p><strong>Reading your AI sessions is optional.</strong> Workers has its own setup. In Settings, Work and agents, switch on <strong>Show AI sessions</strong> and choose <strong>Apply</strong>, or use <strong>Show AI sessions</strong> in the setup guide. It is off by default because it reads another product's private state folder and serves session names, workspaces and times (not conversation content) over your local network. Leave it off on an untrusted network.</p></div>
 
   <div class="sub" id="sessions-list">
     <h3>The list</h3>
@@ -1230,9 +1250,113 @@ p a.btn,.lead a.btn{text-decoration:none}
       <li>Where a message cannot be queued, <strong>Retry</strong> tries again and <strong>Fork with this message</strong> runs it in a copy of the thread; the original is untouched.</li>
       <li><strong>Cursor</strong>: a message goes into a Cursor chat only while it is mid-turn, when its turn ends. Otherwise send it from Cursor. Open in platform raises Cursor's Agents window; pick the chat there if COS cannot find it.</li>
       <li>You can also message a session from the pet. See <a href="#pet">The session pet</a>.</li>
+      <li>On an enrolled phone, <strong>Steer now</strong> sends new text to the current Codex turn when its listener is active. This leaves the queue in order. A receipt confirms that Codex received the message. Check the thread for the result.</li>
+      <li>If Control Web pauses a thread because a delivery is uncertain, check the transcript before sending again. COS can release the thread once it confirms the message arrived and the work ended. If you see <strong>Check and release</strong>, review what it found before you confirm. <strong>Release and send</strong> also sends a message.</li>
     </ul>
   </div>
 </section>
+
+<!-- 8A is a tab within Sessions. Keep existing chapter links and numbers. -->
+<section class="wrap chapter" id="workers" aria-labelledby="worker-heading">
+  <div class="sec-head">
+    <h2 id="worker-heading"><span class="num">8A.</span> Background Worker</h2>
+    <p class="ch-sub">Start on your Mac. Check the result from your phone.</p>
+    <p class="lead">Manage a Mac task in <strong>Sessions, Workers</strong>. Your request, steps, questions and answer stay together. You can leave the view and return while the task runs.</p>
+    <p class="note"><strong>Install on the Mac first.</strong> Control 0.5.497 offers Background Worker 1.0.9 as a separate, optional download on compatible Macs. <a href="#worker-help">What to do if Install is missing</a>.</p>
+    <p class="worker-links"><a href="#worker-setup">First task</a><a href="#worker-steer">Steer or stop</a><a href="#worker-voice">Voice</a><a href="#worker-phone">iPhone setup</a><a href="#worker-replay">Replay</a><a href="#worker-examples">Examples</a><a href="#worker-help">Fix a problem</a></p>
+  </div>
+
+  <div class="sub" id="worker-setup">
+    <h3>Try a read-only task</h3>
+    <p>Use an Apple silicon Mac running macOS 15.2 or later for the Worker. You can use Control on macOS 14 without it. No glasses or phone are needed for this test.</p>
+    <ol class="steps">
+      <li><h4>Check for the Worker</h4><p>Finish <a href="#install">Mac setup</a>. Open <strong>Sessions, Workers</strong> on the Mac. If you see <strong>New task</strong>, the Worker is installed. If you see <strong>Install</strong> and a download size, choose it to let Control verify the app and put it in your Applications folder.</p><p>If Install is missing, <a href="#app-updates">check for a COS Control update</a> and reopen Workers. If Control still shows no offer, you can keep using the rest of Control. Wait for a version that offers the download before continuing.</p></li>
+      <li><h4>Check your AI provider</h4><p>Open <strong>Settings → Work and agents → Background Worker</strong>. Under <strong>More</strong>, choose <strong>Open diagnostics</strong>. Under <strong>Planner for new tasks</strong>, choose Claude or ChatGPT. Sign in on the Mac with Claude Code for Claude or Codex for ChatGPT. Changing the planner applies to new tasks.</p><p>Close sensitive material first. The Worker can send your request, relevant text and target window images to your AI provider. Web search uses ChatGPT even when Claude handles the task. When you use Ask COS to ask about meetings, it uses the Meeting assistant model. <a href="/privacy/#background-worker">What the Worker shares</a>.</p></li>
+      <li><h4>Check both permissions</h4><p>Return to <strong>Settings → Work and agents → Background Worker</strong> and keep Control in front. Choose <strong>Ask for it</strong> beside each missing permission. In macOS, select <strong>COS Background Worker</strong>. Accessibility lets it click and type. Screen Recording lets it see the target window and save eligible pictures for replay.</p></li>
+      <li><h4>Read this example</h4><p>Leave this paragraph visible in Safari. In <strong>Sessions, Workers</strong>, choose <strong>New task</strong>, enter the request below and choose <strong>Start</strong>. If you use another browser, put its name in the request.</p>
+        <p class="note"><strong>Workshop agenda</strong> · Welcome, product demo, audience questions.</p>
+        <p>“In Safari, read the Workshop agenda on this page. What comes after the welcome? Don’t click or type.”</p>
+        <p>If COS asks which window to use, answer in the same task.</p>
+        <div class="faq"><details><summary>Check the answer</summary><p>The product demo follows the welcome. Ask “What comes last?” in the same task. The answer should be audience questions.</p></details></div></li>
+    </ol>
+  </div>
+
+  <div class="sub" id="worker-steer">
+    <h3>Change course without starting over</h3>
+    <p>Find earlier tasks in Workers. If you see <strong>Earlier Worker chat</strong>, that archive is read-only. Open the current task and check the label in the reply box before you press <strong>Send</strong>.</p>
+    <ul>
+      <li><strong>Steer this run</strong> changes the current task. Try “Check only the agenda. Leave the page open.” Wait for the correction to appear in the conversation.</li>
+      <li><strong>Answer the question</strong> supplies a missing detail when COS needs you. If a step is blocked for your review, stop and finish that step yourself.</li>
+      <li><strong>Ask a follow-up</strong> adds a new request to the same conversation. Try “What comes last?” Choose <strong>New task</strong> for unrelated work.</li>
+    </ul>
+    <p>Choose <strong>Pause</strong> before you take over the same window, then <strong>Resume</strong> when you’re ready. To end the run, choose <strong>Stop…</strong> and then <strong>Stop now</strong>. Stopping leaves completed actions in place.</p>
+    <p>To keep working in another app, follow the steps in Workers. <strong>Show target window</strong> brings the app forward on the Mac, even when you choose it from your phone.</p>
+  </div>
+
+  <div class="sub" id="worker-voice">
+    <h3>Ask from the pet</h3>
+    <p>Hover over the pet and choose <strong>Ask COS</strong>. Send a typed request, or start live voice with the microphone. Live voice uses Parakeet on the Mac. Allow microphone access for Control when asked.</p>
+    <p>Speak naturally, then pause. Check <strong>Heard</strong> and <strong>About to</strong>. The request starts automatically after about three seconds. Choose <strong>Go</strong> to start now, or choose <strong>Cancel</strong> or say “cancel” before it starts. End voice when you’re done.</p>
+    <p>With the pet enabled, open <strong>Settings → Pet → Session pet</strong> and turn on <strong>Speak replies</strong> if you want voice requests answered aloud. It’s off by default. Typed requests stay quiet. During calls and recordings, read the answer in Workers.</p>
+    <p>Choose <strong>Background Worker</strong> from the pet’s list to open the conversation. <strong>Review reply</strong> opens the answer in Sessions. <strong>Show window</strong> brings the target app forward when there is a window to show.</p>
+  </div>
+
+  <div class="sub" id="worker-phone">
+    <h3>Follow a task on your iPhone</h3>
+    <div class="worker-phone">
+      <div>
+        <p>Keep your Mac awake and connected. Open Control Web on your enrolled iPhone with Tailscale connected to see private replies and pictures. A regular web sign-in can show steps and control a running task. Review who has access before you start.</p>
+        <ol>
+          <li>On your Mac open <strong>Settings → Glasses, phone and web → Phone and web → Phone approvals</strong>. If the phone is already listed under <strong>Enrolled phones</strong>, skip to the last step.</li>
+          <li>In full Settings, review <strong>Turn on phone approvals</strong>. The phone will be able to approve agent actions. The first HTTPS certificate puts the Mac’s Tailscale name in public certificate logs permanently. Review the notice before choosing <strong>Turn on and restart</strong>. You can keep using Workers on your Mac without this.</li>
+          <li>Follow the Mac prompts to register a key with Touch ID. A new key has a 24-hour wait for approvals. When <strong>Enroll a phone</strong> appears, scan its QR code and open it in Safari. Choose <strong>Set up phone approval</strong> and then <strong>Confirm with passkey</strong>. Enter the six-digit code on the Mac, compare the key on both devices and choose <strong>Approve with Touch ID</strong> only if they match.</li>
+          <li>On that iPhone, open the Mac’s <a href="#control-web-access">Control Web sign-in link</a> over HTTPS. Open the <strong>Sessions</strong> menu, choose <strong>Workers</strong> and select your task. Use the reply box to steer it. Tap the previous page in the breadcrumb to return. On a folded Duo, look for <strong>Back</strong> at the foot of the side rail.</li>
+        </ol>
+      </div>
+      <figure>
+        <a href="/control/assets/worker-live-phone.png"><img loading="lazy" src="/control/assets/worker-live-phone.png" width="449" height="797" alt="Control Web showing a live draft, the active step, a correction ready to send, Pause, Stop and Show target window."></a>
+        <figcaption>Example on an enrolled phone. The draft is visible above the correction. <a href="/control/assets/worker-live-phone.png">View full size</a></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sub" id="worker-replay">
+    <h3>Watch live or replay a task</h3>
+    <p>Open a running task on the Mac or enrolled phone to see <strong>Live</strong>. On the phone, choose <strong>Zoom in</strong> to inspect the window. For a finished task, choose <strong>Play</strong> or drag the replay slider to a step you want to check.</p>
+    <p><strong>To move the actual video, use the conversation.</strong> Leave the video as the selected tab in a separate browser window on the Mac. Switch to the app you want to work in. From the same task on your phone, try “Pause it”, “Jump to 2:10” or “Back 30 seconds”. Look for the time the Worker reads back from the player. Dragging the replay slider only changes which saved picture you see.</p>
+    <p>While you’re working, avoid <strong>Show target window</strong>. It brings the browser to the front. If the Worker needs a new tab or the browser is already in front, it can ask you to try again after a minute without keyboard or mouse activity.</p>
+    <p>The Worker captures eligible pictures of its target window. During a private interval, while the Mac is locked or recording, or when there is no window to show, follow the written steps. Choose <strong>Skip to next picture</strong> to continue past a gap.</p>
+    <p>Worker conversations and replays are kept on your Mac for up to seven days. Storage limits can shorten a replay. To remove a replay early, open it on your enrolled phone, choose <strong>Delete replay</strong> and then <strong>Confirm delete</strong>. The written conversation remains.</p>
+  </div>
+
+  <div class="sub" id="worker-examples">
+    <h3>Give COS a source to check</h3>
+    <p><strong>Set up YouTube once.</strong> On the Mac, open <strong>Settings → Work and agents → Background Worker → More → Open diagnostics</strong>. Under <strong>Video tools</strong>, choose <strong>Check</strong>. If prompted, choose <strong>Download tools…</strong> and confirm to download yt-dlp and Deno from GitHub (about 78 MB). The Worker verifies both downloads. You can skip this step for local videos.</p>
+    <p>Examples depend on the readers available in your Worker. Name the source and the detail you want. Review the original before relying on a quote or date.</p>
+    <ul>
+      <li><strong>Video.</strong> Paste a public YouTube link and ask “Where does the speaker introduce the demo?” If the answer points to 2:10, ask “Jump to 2:10” to check it. Automatic captions can mishear names. Choose a public video that plays without signing in.</li>
+      <li><strong>Document.</strong> Give the path to a PDF and ask “Where does it define the renewal date? Quote that sentence.”</li>
+      <li><strong>Research.</strong> Include two public links and ask “According to these pages, what changed? Cite each source.” Use “Open source 2” to check the second result. For web search, sign in to ChatGPT through Codex on your Mac.</li>
+      <li><strong>Your COS.</strong> Ask “What did we agree in the last launch meeting?” COS can only use context your setup makes available. Check the sources it found before assuming it saw an email or Slack thread.</li>
+    </ul>
+  </div>
+
+  <div class="sub" id="worker-update">
+    <h3>Update or remove the Worker</h3>
+    <p>Open <strong>Settings → Work and agents → Background Worker</strong>. When Control offers a newer Worker, choose <strong>Update to</strong> followed by the version. If there’s no offer, <a href="#updates">check for a Control update</a> first.</p>
+    <p>Choose <strong>Remove Background Worker…</strong> and then <strong>Click again to remove</strong> to move the app to the Trash. This leaves local history in place. To remove a replay now, <a href="#worker-replay">delete it</a> before removing the app.</p>
+  </div>
+
+  <div class="sub faq" id="worker-help">
+    <h3>Missing Worker, picture or reply</h3>
+    <details><summary>I don’t see Workers or Install</summary><p>On the Mac, open the menu bar panel and refresh to <a href="#app-updates">check for a Control update</a>. Check <a href="#server-updates">Update Server</a> separately. Reopen Sessions, Workers. If the Mac needs a newer macOS version, Control tells you. If there’s no download offer, wait for a version that includes one. The Background Worker card in Settings appears after installation.</p></details>
+    <details><summary>Control Web says the Worker is offline</summary><p>Check the Mac first. Open Sessions, Workers, then <strong>Settings → Work and agents → Background Worker → More → Open diagnostics</strong> if installed. Reopen Workers on the phone to check again.</p></details>
+    <details><summary>I see steps but no picture</summary><p>Check <strong>Screen Recording</strong> for COS Background Worker on the Mac. After granting it, start a fresh task in a visible, nonprivate window. If the picture stays hidden, check whether another app is using the microphone or sharing your screen. A dictation app can keep the microphone active after a meeting ends. Once you’re finished, pause its microphone and try again. The Worker cannot recover pictures from a protected interval. If the phone says to use the enrolled phone, check the HTTPS address, Tailscale and <a href="#worker-phone">phone enrollment</a>. Reload Control Web after access is restored.</p></details>
+    <details><summary>My correction says Queued</summary><p>Open <strong>Sessions, Workers</strong>, select the active task and look for <strong>Steer this run</strong>. A message in a busy Claude or Codex thread can wait until that turn ends. Check the <a href="#sessions-composer">session queue</a> before repeating it.</p></details>
+    <details><summary>The pet heard me but nothing happened</summary><p>Check the request in Workers for a question or a paused step. If you only saw Listening, try typing the same request. If typing works, check the microphone and <a href="#transcription">Parakeet</a>. For a silent answer, check Speak replies and whether a call or recording is in progress.</p></details>
+  </div>
+</section>
+
 
 <!-- ── 09 TRANSCRIPTION ── -->
 <section class="wrap chapter light" id="transcription">
@@ -1245,6 +1369,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <table>
       <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
       <tbody>
+        <tr><td data-label="Setting"><strong>Rewrite saved meetings</strong></td><td data-label="What it does">In Settings → Transcription and voice → Models, use Parakeet Ultra for saved meetings. Install Cohere Nano (602 MB), then turn on this optional second pass. This runs locally and is off by default. Check the time and both readings under Numbers to check when the engines disagree on a number.</td></tr>
         <tr><td data-label="Setting"><strong>Dictation engine</strong></td><td data-label="What it does">Automatic (recommended), Parakeet Ultra or Whisper, for Mac dictation. Server 6.74.0.</td></tr>
         <tr><td data-label="Setting"><strong>Preview model</strong></td><td data-label="What it does">The engine for live meeting preview text, such as Whisper Turbo or Parakeet Ultra. Applies to the next live chunk.</td></tr>
         <tr><td data-label="Setting"><strong>HQ model</strong></td><td data-label="What it does">The engine for saved meetings. Applies to the next saved meeting.</td></tr>
@@ -1330,6 +1455,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 
   <div class="sub" id="control-web-access">
     <h3>What a signed-in browser can do on your Mac</h3>
+    <p>For a Worker’s private conversation, live pictures and replay, use an <a href="#worker-phone">enrolled iPhone</a>. A browser sign-in alone gives you limited access.</p>
     <p>When you sign in to COS Control Web on a phone or another computer, that browser can do most of what COS Control does on your Mac. It can:</p>
     <ul>
       <li>Answer a question an agent session asks you, and allow or deny a tool an agent wants to run on your Mac, when COS is holding that question for you.</li>
@@ -1356,6 +1482,7 @@ p a.btn,.lead a.btn{text-decoration:none}
   </div>
   <div class="sub" id="app-updates">
     <h3>Updating COS Control</h3>
+    <p>The optional <a href="#worker-update">Background Worker updates separately</a> in Settings.</p>
     <ol>
       <li>COS Control checks for updates at launch and every six hours. The refresh button in the panel checks now.</li>
       <li>When one is ready the menu bar glasses turn gold and the panel shows <strong>Update available</strong>. Choose <strong>Update</strong>.</li>
@@ -1426,7 +1553,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     </div>
     <div class="card">
       <h3>A Mac recording hears nothing</h3>
-      <p>Make sure the call plays through this Mac and is not muted. If you picked one app, stop and record <strong>All Mac audio</strong> instead. Check that COS Control is allowed under System Audio Recording Only. Remember that Mac recording never records your microphone.</p>
+      <p>Make sure the call plays through this Mac and is not muted. If you picked one app, stop and record <strong>All Mac audio</strong> instead. Check that COS Control is allowed under System Audio Recording Only. If only your own voice is missing, check <strong>Record my microphone</strong> in <strong>Settings → Meetings → Recording</strong> and allow microphone access for COS Control in macOS.</p>
     </div>
     <div class="card">
       <h3>A saved Mac recording is not in Meetings</h3>
@@ -1434,7 +1561,8 @@ p a.btn,.lead a.btn{text-decoration:none}
     </div>
     <div class="card">
       <h3>Sessions is empty</h3>
-      <p>Sessions is off by default. In Settings, Work and agents, switch on <strong>Show AI sessions</strong> and choose <strong>Apply</strong>. To write into a session, <strong>Continue sessions</strong> must also be on.</p>
+      <p>Looking for a desktop task? See <a href="#worker-help">Missing Worker, picture or reply</a>.</p>
+      <p>To list AI sessions from other apps, open <strong>Settings → Work and agents</strong>. Switch on <strong>Show AI sessions</strong> and choose <strong>Apply</strong>. To write into a session, <strong>Continue sessions</strong> must also be on.</p>
     </div>
     <div class="card">
       <h3>Jump to session does not bring the window forward</h3>
@@ -1481,7 +1609,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <details><summary>Which AI do I need?</summary><p>One is enough: Claude Code, Codex or Cursor Agent, signed in on this Mac. Ollama is optional for local models. Your AI's subscription and usage limits still apply. With server 6.80.0 you can also <a href="#own-key">answer with your own key</a>, off by default.</p></details>
     <details><summary>What does it cost?</summary><p>COS Control and the server are free and open source. Prompts bill to the AI subscription you already use, or to your own key if you turn on <a href="#own-key">Answer with your own key</a>. Local Whisper and Parakeet transcription are free.</p></details>
     <details><summary>Does dictation or recording send audio to the cloud?</summary><p>No. Dictation never uses the cloud, and meetings are transcribed on this Mac. Cloud transcription stays off unless a server administrator deliberately enables it with their own key.</p></details>
-    <details><summary>Does Mac recording record my microphone?</summary><p>No. It records what the Mac plays: every app, or one you choose. Let people know you are recording.</p></details>
+    <details><summary>Does Mac recording record my microphone?</summary><p>Yes, with your permission. To record only what the Mac plays, turn off <strong>Record my microphone</strong> in <strong>Settings → Meetings → Recording</strong> before you start. Let people know you are recording.</p></details>
     <details><summary>Does it run on an Intel Mac?</summary><p>No. COS Control needs Apple silicon and macOS 14 or later.</p></details>
     <details><summary>Can I go back to running the server in Terminal?</summary><p>Yes. The runtime is the same <code>@gotcos/glasses-server</code>. Quit COS Control any time and go back to the plain <code>npx</code> command; your data does not change.</p></details>
     <details><summary>Where is my data?</summary><p>On this Mac. The server keeps its configuration, recordings, meetings and messages in <code>~/.cos-glasses</code>; COS Control keeps its runtime and app data in <code>~/Library/Application&nbsp;Support/COS&nbsp;Control/</code>. There is no COS-hosted copy.</p></details>
@@ -1496,6 +1624,14 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p class="ch-sub">Recent COS Control releases, newest first.</p>
     <p class="lead">Each release also opens in What's New inside the app. The full history is in the COS Control changelog.</p>
   </div>
+    <section class="note" id="release-497"><h3>Control 0.5.497 / server 7.0.198</h3>
+    <p><strong>Sessions, Workers.</strong> Check whether the separate Background Worker download is available on this Mac. If Install is missing, check for a Control update. Some versions do not offer the download. With the Worker installed, you can steer a task, open its reply from the pet and review eligible window images on your Mac or enrolled phone.</p>
+    <p><strong>Navigation and Work.</strong> Back remembers where you came from, including a session opened directly from Today. Work keeps its tabs visible. A saved Focus view opens on Your move. Open Coordination to read the shared log when your workspace has one.</p>
+    <p><strong>Saved meetings.</strong> Turn on Rewrite saved meetings for a second pass on this Mac after Parakeet Ultra. This setting is off by default and requires a separate Cohere Nano download. Review differences under Numbers to check.</p>
+    <p><strong>Control Web.</strong> An enrolled phone can send new text to a running Codex turn when Steer now appears. Queued messages keep their place. If a delivery is uncertain, use Check and release to inspect it before resending.</p>
+    <p><strong>Hey Even.</strong> Ask about a session by name from the last 30 days. If two match, say “both” or “the newer one.” For a forecast, ask about a time of day and say “keep going” for later hours.</p>
+    <p><strong>Pet.</strong> Cloud Puff and Miles Windu come with Control. Find the other characters in Settings → Pet → Characters. With the Worker installed, Review reply opens the answer in Sessions and Show window brings the target app forward. <a href="#workers">Check availability and try your first task</a>.</p>
+    </section>
     <section class="note" id="release-476"><h3>Control 0.5.476 / server 7.0.182</h3>
     <p><strong>Even Dashboard widget.</strong> With server 7.0.182 the Sessions widget on the Even Dashboard can read from your own Mac. It is off until you turn on Let the Even widget reach this Mac in Control Web Settings. Session titles stay out of the widget unless you turn them on.</p><p><strong>Session pet.</strong> Jedi Miles Windu has new Vaapad combat poses: working, fighting one, three or many droids, idle, waiting, done, attention and error. A Windu pack you changed yourself stays as it is.</p><p><strong>Includes 0.5.474.</strong> Everything in 0.5.474, including the fix for the live transcript freeze.</p>
     </section>

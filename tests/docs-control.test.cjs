@@ -53,3 +53,45 @@ test('the resting panel never duplicates the drift-checked version claim',()=>{
   assert.equal((source.match(/Managed ·/g)||[]).length,0,'scenes never restate the server version');
   assert.ok(html.includes('data-control-exhibit') && html.includes('data-cc-panel') && html.includes('data-cc-caption'));
 });
+
+const readPage = relative => fs.readFileSync(path.join(__dirname, '..', relative), 'utf8');
+const guide = readPage('control/docs/index.html');
+const workerGuide = guide.match(/<section\b[^>]*\bid="workers"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+
+test('Worker entry points open a real guide section, including the phone and privacy paths', () => {
+  assert.ok(workerGuide, 'Workers needs a directly linkable section');
+  for (const file of ['index.html', 'control/index.html', 'docs/index.html', 'wizard/index.html', 'privacy/index.html', 'llms.txt']) {
+    const links = [...readPage(file).matchAll(/\/control\/docs\/#(worker[s\w-]*)/g)];
+    assert.ok(links.length, file + ' has a route to the guide');
+    for (const [, id] of links) {
+      assert.equal(guide.split('id="' + id + '"').length, 2, file + ' targets exactly one #' + id);
+    }
+  }
+  for (const [, id] of workerGuide.matchAll(/href="#([^"]+)"/g)) {
+    assert.equal(guide.split('id="' + id + '"').length, 2, 'unique guide link #' + id);
+  }
+  assert.ok(workerGuide.includes('href="/privacy/#background-worker"'));
+  assert.ok(readPage('privacy/index.html').includes('id="background-worker"'));
+  assert.ok(readPage('control/index.html').includes('id="background-worker"'));
+});
+
+test('the walkthrough distinguishes the two Mac permissions, phone access and the active task', () => {
+  for (const label of ['Accessibility', 'Screen Recording', 'Phone approvals', 'Steer this run',
+    'Answer the question', 'Ask a follow-up', 'Stop now', 'Speak replies', 'Delete replay', 'Confirm delete']) {
+    assert.ok(workerGuide.includes(label), 'explain ' + label);
+  }
+  for (const section of [workerGuide, readPage('privacy/index.html').split('id="background-worker"')[1].split('<h2')[0]]) {
+    assert.match(section, /up to (seven|7) days/i);
+    assert.match(section, /AI provider/i);
+    assert.match(section, /enrolled iPhone/i);
+  }
+  const screenshot = workerGuide.match(/<img\b[^>]*src="(\/control\/assets\/[^"]+)"[^>]*alt="[^"]+"/);
+  assert.ok(screenshot && fs.statSync(path.join(__dirname, '..', screenshot[1])).size > 0, 'local phone example with alt text');
+});
+
+test('the replay guide distinguishes player control, replay seeking and active microphone use', () => {
+  for (const phrase of ['replay slider only changes', 'another app is using the microphone',
+      'protected interval', 'Video tools', 'Download tools', 'Back 30 seconds']) {
+    assert.ok(workerGuide.includes(phrase), 'missing Worker guidance for ' + phrase);
+  }
+});

@@ -125,10 +125,18 @@ footer .foot-nav{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap
   <ul>
     <li><strong>Queries and answers</strong> route from your devices to a server on your own computer, then to the AI provider through your own signed-in account (Claude Code or Codex) or your own API keys. We never see them.</li>
     <li><strong>Voice audio</strong> is transcribed locally on your machine when local transcription is installed, or through your own OpenAI key if you configure it. Audio is not stored by default.</li>
+    <li><strong>Mac meeting recordings</strong> include the audio your Mac plays. With permission, COS Control also records your microphone on a separate track by default. To leave it out, turn off Record my microphone in Settings → Meetings → Recording before you start.</li>
     <li><strong>Conversation history, context files, photos, and media</strong> are stored in files on your own machine. They are not transmitted to us.</li>
     <li><strong>No telemetry.</strong> The software contains no analytics, crash reporting, or usage tracking that reports to us.</li>
   </ul>
   <p>Third-party services you connect through your own accounts (Anthropic, OpenAI, Even Realities' Even Hub platform) are governed by their own policies: <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">Anthropic</a>, <a href="https://openai.com/privacy" target="_blank" rel="noopener">OpenAI</a>. Your API keys live in local configuration files on your machine; we have no access to them.</p>
+
+  <h2 id="background-worker">COS Control and the optional Background Worker</h2>
+  <p>When you give the Worker a task, it can send your instructions, relevant COS context, text from documents and images of the window it works in to the AI provider you use. This can include personal information visible in that window. Close sensitive material first. Your provider’s own data controls and retention terms apply. Changing the planner affects new tasks. Web search uses ChatGPT, even if you chose Claude for the task. Questions about COS records can use the Meeting assistant model. Requests routed through Messages use the provider configured in Control.</p>
+  <p><strong>Links and video.</strong> Checking a link contacts the site that hosts it. A web search can send your query to a search provider. The video reader can keep a separate local index of transcript text and timestamps for reuse. Deleting a window replay does not clear that index.</p>
+  <p><strong>Access on the Mac.</strong> Accessibility lets the Worker click and type. Screen Recording lets it capture window images. The pet uses microphone access for live voice. Review these permissions in macOS System Settings under Privacy &amp; Security.</p>
+  <p><strong>Viewing from a phone.</strong> An enrolled iPhone can request the private conversation, live pictures and replay from your Mac over HTTPS. A regular Control Web sign-in can show status and steps and may allow someone to steer, pause or stop an active task. Keep sign-in links private. Review enrolled phones in COS Control under Settings → Glasses, phone and web → Phone and web → Phone approvals.</p>
+  <p><strong>Local history.</strong> Worker conversations and available replay pictures stay on the Mac for up to seven days. Space limits may shorten a replay. Some steps have no picture. Removing the Worker app leaves its local history in place. Deleting a replay removes its saved pictures and leaves the written conversation. It does not remove content already sent to your AI provider. <a href="/control/docs/#worker-replay">Review or delete a replay</a>.</p>
 
   <h2>Google user data</h2>
   <p>Some COS services offer <strong>Sign in with Google</strong>. If you choose it, we receive your basic Google profile: your name, email address, and profile picture. We use that information only to create and secure your session and to identify you inside the service. We do not sell it, share it for advertising, or use it to train AI models.</p>
@@ -154,7 +162,7 @@ footer .foot-nav{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap
 
   <h2>Retention and deletion</h2>
   <ul>
-    <li><strong>Software data:</strong> stored on your machine, deleted whenever you delete it. Uninstalling removes the software; your context files are yours to keep or remove.</li>
+    <li><strong>Local software data</strong> stays on your machine until you remove it or a feature’s retention period ends. See <a href="#background-worker">Worker history</a> for its limits. Uninstalling removes the software; your context files are yours to keep or remove.</li>
     <li><strong>Subscription emails:</strong> kept until you unsubscribe or ask us to delete them.</li>
     <li><strong>Google sign-in data:</strong> deleted with the account/deployment or on request.</li>
     <li><strong>Connected Google content (hosted service):</strong> OAuth tokens and any indexed knowledge graph built from content you connect are deleted when you disconnect that source or delete your account, and on request at the contact below. Revoking access at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a> immediately stops further access.</li>
