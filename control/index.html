@@ -361,7 +361,7 @@ footer .foot-nav{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap
 <script src="assets/session-command/pet-cast.js?v=illustrated-1" defer></script>
 <script src="assets/session-command/session-deck.js?v=illustrated-1" defer></script>
 <script src="assets/pet-builder.js?v=provider-picker-2" defer></script>
-<script src="assets/windows-access.js?v=2" defer></script>
+<script src="assets/windows-access.js?v=3" defer></script>
 <!-- Start of HubSpot Embed Code -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/2474026.js"></script>
 <!-- End of HubSpot Embed Code -->
@@ -3049,11 +3049,11 @@ document.addEventListener('DOMContentLoaded',function(){
     var tiles=arr(grid.querySelectorAll('.tile')),life=stops(grid.querySelector('.t-life .stops'),220);
     var inks=tiles.map(function(t){return arr(t.children);});
     grid.classList.add('bt-pre');inks.forEach(function(c){AN.utils.set(c,{opacity:0});});
-    var inked=false;
+    var inked=false,svgs=[],tl=null;
     function ink(){
       if(inked)return;inked=true;
-      var svgs=tiles.map(function(t){return outline(t,grid,'bt-out',20);}),p=drawable(svgs.map(function(x){return x.firstChild;}));
-      var tl=AN.createTimeline({defaults:{ease:'inOutQuad'}});
+      svgs=tiles.map(function(t){return outline(t,grid,'bt-out',20);});var p=drawable(svgs.map(function(x){return x.firstChild;}));
+      tl=AN.createTimeline({defaults:{ease:'inOutQuad'}});
       tiles.forEach(function(t,i){
         var at=i*110;
         tl.add(p[i],{draw:'0 1',duration:560},at);
@@ -3065,6 +3065,16 @@ document.addEventListener('DOMContentLoaded',function(){
       tl.add(svgs,{opacity:[1,0],duration:260},end);
       tl.call(function(){svgs.forEach(function(x){x.remove();});inks.forEach(function(c){c.forEach(function(e){e.style.opacity='';});});},end+300);
     }
+    // Someone sent straight to the Windows sign-up, by a link or by its button, sees the cards at once.
+    // On a phone the drawing took seconds to finish, and the form sat on a blank card until it did.
+    function showNow(){
+      inked=true;
+      finish(tl);if(tl&&tl.pause)try{tl.pause();}catch(e){}
+      grid.classList.remove('bt-pre');
+      svgs.forEach(function(x){x.remove();});svgs=[];
+      inks.forEach(function(c){c.forEach(function(e){e.style.opacity='';});});
+    }
+    document.addEventListener('cos:windows-access-shown',showNow);
     whenSeen(grid,ink,.2);
     // A grid taller than five screens can never show a fifth of itself, and then its tiles stayed blank:
     // a phone with the Windows fold-out open, or a short phone screen. The grid reaching the middle of the screen counts too.

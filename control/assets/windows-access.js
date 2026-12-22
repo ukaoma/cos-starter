@@ -92,11 +92,34 @@
   // Open the fold-out and bring the email field to the middle of the screen, lit up.
   // The fold-out is taller than a screen, so scrolling to its own middle would miss the field.
   // After the email, the three steps take the field's place.
+  // Pictures and scripts above the form keep arriving after the jump and push it down the page.
+  // Hold it in the middle until the visitor moves the page themselves, or for 8 seconds.
+  const MOVES = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  let letGo = null;
+  function hold(target) {
+    letGo?.();
+    if (typeof ResizeObserver !== 'function') return;
+    const watch = new ResizeObserver(() => target.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const timer = setTimeout(() => letGo?.(), 8000);
+    letGo = () => {
+      watch.disconnect();
+      clearTimeout(timer);
+      for (const kind of MOVES) window.removeEventListener(kind, letGo);
+      letGo = null;
+    };
+    for (const kind of MOVES) window.addEventListener(kind, letGo, { passive: true });
+    watch.observe(document.body);
+  }
+
   function reveal(byClick) {
     access.open = true;
+    // The card grid draws itself in when first seen. Tell it to stand still: the visitor came for the form.
+    document.dispatchEvent(new Event('cos:windows-access-shown'));
     // The page sets scroll-behavior: smooth, so 'auto' would glide. The form is some 14,000 px down on a phone:
     // a glide that long lands late and beside the field when pictures above it are still arriving. So it jumps.
-    (gate.hidden ? links : gate).scrollIntoView({ block: 'center', behavior: 'instant' });
+    const target = gate.hidden ? links : gate;
+    target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    hold(target);
     if (gate.hidden) return;
     email.classList.remove('win-flash');
     void email.offsetWidth; // start the pulse again on a second click

@@ -34,17 +34,21 @@ function load(code,url,reply){
   const map={'[data-windows-gate]':parts.form,'[data-windows-links]':parts.links,'[data-windows-download]':parts.download,'[data-windows-guide]':parts.guide,'[data-windows-node]':parts.node,'[data-windows-status]':parts.status};
   const access={hidden:true,open:false,querySelector:s=>map[s],scrollIntoView(){seen.push(['access']);}};
   const moved=[];
-  const calls=[],events=[],win={};
+  const calls=[],events=[],win={},told=[],watchers=[],timers=[];
   const u=new URL(url);
-  const window={addEventListener(k,f){win[k]=f;},gtag:(...a)=>events.push(a[1])};
-  const context={window,document:{querySelector:s=>s==='#windows-access'?access:null,querySelectorAll:s=>s==='[data-windows-jump]'?[parts.heroJump,parts.cardJump]:[]},
+  const window={addEventListener(k,f){win[k]=f;},removeEventListener(k,f){if(win[k]===f)delete win[k];},gtag:(...a)=>events.push(a[1])};
+  class ResizeObserver{constructor(f){this.f=f;this.on=null;watchers.push(this);}observe(e){this.on=e;}disconnect(){this.on=null;}}
+  class Event{constructor(type){this.type=type;}}
+  const body={name:'body'};
+  const context={window,document:{querySelector:s=>s==='#windows-access'?access:null,querySelectorAll:s=>s==='[data-windows-jump]'?[parts.heroJump,parts.cardJump]:[],body,dispatchEvent(e){told.push(e.type);}},
     location:{hostname:u.hostname,search:u.search,hash:u.hash},history:{replaceState(a,b,to){moved.push(to);context.location.hash=to;}},
-    URL,URLSearchParams,AbortController,setTimeout,clearTimeout,JSON,Error,
+    URL,URLSearchParams,AbortController,JSON,Error,Event,ResizeObserver,
+    setTimeout(f,ms){timers.push({f,ms,on:true});return timers.length;},clearTimeout(id){if(timers[id-1])timers[id-1].on=false;},
     fetch:async(to,init)=>{calls.push({to,init});return reply();}};
   vm.runInNewContext(code,context);
   const submit=async address=>{parts.email.value=address;await parts.form.on.submit({preventDefault(){}});};
   const click=jump=>{let stopped=false;jump.on.click({preventDefault(){stopped=true;}});return stopped;};
-  return {access,parts,calls,events,win,context,submit,seen,moved,click};
+  return {access,parts,calls,events,win,context,submit,seen,moved,click,told,watchers,timers,body};
 }
 const LIVE='https://www.gotcos.com/control/';
 
@@ -220,8 +224,8 @@ test('arriving by link lights the field without the cursor, so a phone keeps its
 test('the page jumps to the field and never glides, and the pulse rests for a visitor who asked for less motion',()=>{
   // html has scroll-behavior:smooth, so anything but 'instant' glides some 14,000 px on a phone and lands beside the field.
   assert.ok(/html\{[^}]*scroll-behavior:smooth/.test(page),'the page still glides by default, which is why the jump says instant');
-  assert.equal(source.split('scrollIntoView(').length-1,1);
-  assert.ok(source.includes("scrollIntoView({ block: 'center', behavior: 'instant' })"));
+  assert.equal(source.split('scrollIntoView(').length-1,2,'the jump, and the hold that repeats it');
+  assert.equal(source.split("scrollIntoView({ block: 'center', behavior: 'instant' })").length-1,2);
   assert.ok(page.includes('@media(prefers-reduced-motion:reduce){.win-access input.win-flash{animation:none}}'));
 });
 
@@ -269,7 +273,61 @@ test('the card grid also fades in when it reaches the middle of the screen, howe
 
 // The script changed on 2026-12-22 and the page loads it by a numbered address. A browser that kept ?v=1 would run
 // the old script against the new page: no button, no steps.
-test('the page asks for the second version of the sign-up script',()=>{
-  assert.ok(page.includes('assets/windows-access.js?v=2"'));
-  assert.ok(!page.includes('windows-access.js?v=1'));
+test('the page asks for the newest version of the sign-up script',()=>{
+  assert.ok(page.includes('assets/windows-access.js?v=3"'),'the script changed again after the first publish, so the number went up again');
+  assert.ok(!/windows-access\.js\?v=[12]"/.test(page));
+});
+
+// Seen on the live site at 375 x 812 on 2026-12-22: the jump landed on the field, then pictures and scripts above it
+// kept arriving and pushed the form below the fold; and the cards took seconds to draw in around it.
+test('the form is held in the middle while the page finishes loading, and let go when the visitor moves the page',()=>{
+  for(const kind of ['wheel','touchstart','keydown','pointerdown']){
+    const p=load(withConstants(SET),LIVE+'#windows-access',()=>({ok:true}));
+    assert.equal(p.watchers.length,1);
+    assert.equal(p.watchers[0].on,p.body,'it watches the page growing');
+    p.seen.length=0;p.watchers[0].f();p.watchers[0].f();
+    assert.deepEqual(p.seen,[['form','center','instant'],['form','center','instant']],'each time the page grows, the form goes back to the middle');
+    assert.equal(typeof p.win[kind],'function',kind);
+    p.win[kind]();
+    assert.equal(p.watchers[0].on,null,kind+' lets go');
+    for(const k of ['wheel','touchstart','keydown','pointerdown'])assert.equal(p.win[k],undefined,k+' listener removed');
+  }
+});
+
+test('the hold ends by itself after 8 seconds, and a second jump does not leave two holds',()=>{
+  const p=load(withConstants(SET),LIVE,()=>({ok:true}));
+  p.click(p.parts.heroJump);
+  const first=p.watchers[0],timer=p.timers.find(x=>x.ms===8000&&x.on);
+  assert.ok(first.on&&timer);
+  p.click(p.parts.cardJump);
+  assert.equal(first.on,null,'the first hold was let go');
+  assert.equal(timer.on,false,'and its timer cleared');
+  assert.equal(p.watchers.length,2);
+  const second=p.timers.filter(x=>x.ms===8000&&x.on);
+  assert.equal(second.length,1);
+  second[0].f();
+  assert.equal(p.watchers[1].on,null,'8 seconds on, it lets go');
+  assert.equal(p.win.keydown,undefined);
+});
+
+test('a browser without ResizeObserver still jumps, it only does not hold',()=>{
+  const p=load(withConstants(SET).replace("typeof ResizeObserver !== 'function'","true"),LIVE,()=>({ok:true}));
+  p.click(p.parts.heroJump);
+  assert.deepEqual([p.seen.length,p.watchers.length,p.parts.email.focused],[1,0,true]);
+  assert.ok(source.includes("if (typeof ResizeObserver !== 'function') return;"));
+});
+
+test('a jump tells the card grid to stand still, and the grid shows its cards at once',()=>{
+  const p=load(withConstants(SET),LIVE,()=>({ok:true}));
+  assert.deepEqual(p.told,[]);
+  p.click(p.parts.heroJump);
+  assert.deepEqual(p.told,['cos:windows-access-shown']);
+  const q=load(withConstants(SET),LIVE+'#windows-access',()=>({ok:true}));
+  assert.deepEqual(q.told,['cos:windows-access-shown'],'arriving by link tells it too');
+  const grid=page.slice(page.indexOf("var grid=document.querySelector('#appliance .bento')"));
+  const show=grid.slice(grid.indexOf('function showNow(){'),grid.indexOf("document.addEventListener('cos:windows-access-shown',showNow);"));
+  assert.ok(show.length>0,'the grid listens for exactly that name');
+  for(const part of ["inked=true;","finish(tl);","grid.classList.remove('bt-pre');","svgs.forEach(function(x){x.remove();});","e.style.opacity='';"])assert.ok(show.includes(part),part);
+  // The sign-up script is deferred and the grid's script is inline, so the grid is listening before the first jump.
+  assert.ok(/<script src="assets\/windows-access\.js\?v=\d+" defer><\/script>/.test(page));
 });
