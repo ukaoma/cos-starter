@@ -696,7 +696,7 @@ footer .links{font-size:.82rem;color:var(--faint);display:flex;gap:4px 12px;just
   function buildPlan(){
     var r=R(),ai=prof(9),tech=prof(10),team=prof(11),sens=prof(8),s='',a='',n=0,m=0;
     var A=AI[ai]||AI.solo;
-    s+=li(1,"Download COS Control for Mac","macOS 14 or later on Apple silicon. Move it to Applications, open it and choose Get started. COS sets up its own server inside the app: no Terminal, Homebrew or npm. Not on a Mac? The open-source server also runs from npm."+go('/control/#install','Get the Mac app'),n++,'1');
+    s+=li(1,"Download COS Control for Mac","macOS 14 or later on Apple silicon. Move it to Applications, open it and choose Get started. COS sets up its own server inside the app: no Terminal, Homebrew or npm. Not on a Mac? The open-source server also runs from npm, but it does not start on Windows yet. A Windows version is in early testing."+go('/control/#install','Get the Mac app'),n++,'1');
     s+=li(2,A.t,A.d+go('/control/docs/#install','How setup works'),n++,'2');
     s+=li(3,"Send your first task, as "+r.who,'<pre class="prompt" id="taskText">'+esc(r.task)+'</pre><button type="button" class="copy" id="copyTask" onclick="copyTask()">Copy the task</button>Then find it in Sessions, follow the reply while you work on something else, and go back when it needs you.',n++,'3');
     var cand=[
