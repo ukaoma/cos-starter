@@ -10,6 +10,8 @@
   const WINDOWS_ACCESS_FORM_ID = 'c5439911-36e3-4063-ae21-0e0ab792f7a3';
   const WINDOWS_TEST_BUILD_URL = 'https://github.com/ukaoma/cos-starter/releases/download/windows-test-2026-12-22/glasses-server-7.0.198-dev-52ca16557e60.tgz';
   const WINDOWS_GUIDE_URL = '/control/windows/';
+  // The same Node.js installer the guide names in its first step.
+  const WINDOWS_NODE_URL = 'https://nodejs.org/dist/v22.24.0/node-v22.24.0-x64.msi';
 
   const ready = [WINDOWS_ACCESS_FORM_ID, WINDOWS_TEST_BUILD_URL, WINDOWS_GUIDE_URL]
     .every(value => !value.startsWith('SET_'));
@@ -26,6 +28,7 @@
   const links = access.querySelector('[data-windows-links]');
   const download = access.querySelector('[data-windows-download]');
   const guide = access.querySelector('[data-windows-guide]');
+  const node = access.querySelector('[data-windows-node]');
   const status = access.querySelector('[data-windows-status]');
 
   // Same request as the custom pet pack gate in pet-builder.js.
@@ -75,21 +78,45 @@
     // The page links to the files only now. Anyone who reads this script can see the addresses.
     download.href = preview ? '#windows-access' : WINDOWS_TEST_BUILD_URL;
     guide.href = WINDOWS_GUIDE_URL;
+    node.href = WINDOWS_NODE_URL;
     gate.hidden = true;
     links.hidden = false;
     status.textContent = preview
       ? 'Local preview. Nothing was sent, and the download goes nowhere.'
-      : 'Your download is ready. Read the guide before you install.';
+      : 'Your download is ready. Do the three steps in order.';
     if (!preview) window.gtag?.('event', 'windows_access_lead');
-    download.focus({ preventScroll: true });
+    node.focus({ preventScroll: true });
   });
   if (!preview) download.addEventListener('click', () => { window.gtag?.('event', 'windows_test_build_download'); });
 
+  // Open the fold-out and bring the email field to the middle of the screen, lit up.
+  // The fold-out is taller than a screen, so scrolling to its own middle would miss the field.
+  // After the email, the three steps take the field's place.
+  function reveal(byClick) {
+    access.open = true;
+    // The page sets scroll-behavior: smooth, so 'auto' would glide. The form is some 14,000 px down on a phone:
+    // a glide that long lands late and beside the field when pictures above it are still arriving. So it jumps.
+    (gate.hidden ? links : gate).scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (gate.hidden) return;
+    email.classList.remove('win-flash');
+    void email.offsetWidth; // start the pulse again on a second click
+    email.classList.add('win-flash');
+    // Only a click puts the cursor in the field. A phone that arrives by link keeps its keyboard down.
+    if (byClick) email.focus({ preventScroll: true });
+  }
   // A link to #windows-access opens the disclosure, the way #unstuck does.
   function open() {
-    if (location.hash !== '#windows-access') return;
-    access.open = true;
-    access.scrollIntoView({ block: 'center' });
+    if (location.hash === '#windows-access') reveal(false);
+  }
+  // The buttons at the top of the page and in the card. They stay hidden until the sign-up can be used.
+  for (const jump of document.querySelectorAll('[data-windows-jump]')) {
+    jump.hidden = false;
+    jump.addEventListener('click', event => {
+      event.preventDefault();
+      if (location.hash !== '#windows-access') history.replaceState(null, '', '#windows-access');
+      reveal(true);
+      if (!preview) window.gtag?.('event', 'windows_access_jump');
+    });
   }
   access.hidden = false;
   open();

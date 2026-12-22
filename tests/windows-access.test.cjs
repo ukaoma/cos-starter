@@ -21,22 +21,30 @@ function withConstants(values){
 const unset=()=>withConstants({WINDOWS_ACCESS_FORM_ID:'SET_A',WINDOWS_TEST_BUILD_URL:'SET_B',WINDOWS_GUIDE_URL:'SET_C'});
 
 function load(code,url,reply){
-  const node=()=>({hidden:false,disabled:false,value:'',textContent:'',href:'',on:{},addEventListener(k,f){this.on[k]=f;},focus(){this.focused=true;}});
-  const parts={form:node(),email:node(),unlock:node(),links:node(),download:node(),guide:node(),status:node()};
+  const seen=[];
+  const node=name=>({hidden:false,disabled:false,value:'',textContent:'',href:'',on:{},offsetWidth:0,flash:[],
+    classList:{add(c){this.owner.flash.push('+'+c);},remove(c){this.owner.flash.push('-'+c);}},
+    addEventListener(k,f){this.on[k]=f;},focus(){this.focused=true;},scrollIntoView(how){seen.push([name,how.block,how.behavior]);}});
+  const parts={};
+  for(const name of ['form','email','unlock','links','download','guide','node','status','heroJump','cardJump']){parts[name]=node(name);parts[name].classList.owner=parts[name];}
+  parts.heroJump.hidden=parts.cardJump.hidden=true;
   parts.links.hidden=true;
   parts.form.elements={email:parts.email};
   parts.form.querySelector=()=>parts.unlock;
-  const map={'[data-windows-gate]':parts.form,'[data-windows-links]':parts.links,'[data-windows-download]':parts.download,'[data-windows-guide]':parts.guide,'[data-windows-status]':parts.status};
-  const access={hidden:true,open:false,querySelector:s=>map[s],scrollIntoView(){}};
+  const map={'[data-windows-gate]':parts.form,'[data-windows-links]':parts.links,'[data-windows-download]':parts.download,'[data-windows-guide]':parts.guide,'[data-windows-node]':parts.node,'[data-windows-status]':parts.status};
+  const access={hidden:true,open:false,querySelector:s=>map[s],scrollIntoView(){seen.push(['access']);}};
+  const moved=[];
   const calls=[],events=[],win={};
   const u=new URL(url);
   const window={addEventListener(k,f){win[k]=f;},gtag:(...a)=>events.push(a[1])};
-  const context={window,document:{querySelector:s=>s==='#windows-access'?access:null},location:{hostname:u.hostname,search:u.search,hash:u.hash},
+  const context={window,document:{querySelector:s=>s==='#windows-access'?access:null,querySelectorAll:s=>s==='[data-windows-jump]'?[parts.heroJump,parts.cardJump]:[]},
+    location:{hostname:u.hostname,search:u.search,hash:u.hash},history:{replaceState(a,b,to){moved.push(to);context.location.hash=to;}},
     URL,URLSearchParams,AbortController,setTimeout,clearTimeout,JSON,Error,
     fetch:async(to,init)=>{calls.push({to,init});return reply();}};
   vm.runInNewContext(code,context);
   const submit=async address=>{parts.email.value=address;await parts.form.on.submit({preventDefault(){}});};
-  return {access,parts,calls,events,win,context,submit};
+  const click=jump=>{let stopped=false;jump.on.click({preventDefault(){stopped=true;}});return stopped;};
+  return {access,parts,calls,events,win,context,submit,seen,moved,click};
 }
 const LIVE='https://www.gotcos.com/control/';
 
@@ -63,6 +71,8 @@ test('a local address never posts, even with every address set',async()=>{
   await p.submit('a@example.test');
   assert.deepEqual([p.calls.length,p.events.length,p.parts.links.hidden,p.parts.form.hidden],[0,0,false,true]);
   assert.deepEqual([p.parts.download.href,p.parts.guide.href],['#windows-access',SET.WINDOWS_GUIDE_URL]);
+  p.click(p.parts.cardJump);
+  assert.equal(p.events.length,0,'a local preview counts no click');
   assert.match(p.parts.status.textContent,/^Local preview\./);
 });
 
@@ -141,6 +151,7 @@ test('the sign-up says what Claude may do, and what the download is',()=>{
   assert.ok(block.includes('Something Claude reads on the web can carry hidden instructions that try to make it read a file and send it somewhere. Do not use this build on a PC with files you could not afford to leak.'));
   assert.ok(guide.includes('Do not use this build on a PC with files you could not afford to leak.'));
   assert.ok(block.includes('>Download the package file</a>'));
+  assert.ok(block.includes('You get a package file and a step-by-step guide, not an installer.'));
   assert.ok(!/\bzip\b/i.test(block+source));
 });
 
@@ -165,4 +176,93 @@ test('ready to go live: the download address and the guide name the same package
   assert.ok(m,'WINDOWS_TEST_BUILD_URL is not filled in: '+url);
   assert.equal(guide.split('PACKAGE_FILE_NAME').length-1,0,'PACKAGE_FILE_NAME is still in the guide page');
   assert.ok(guide.includes('Downloads\\'+m[1]+'"'),'the guide installs another file than the sign-up offers');
+});
+
+// Miles 2026-12-22: the sign-up was hard to see. A button at the top takes the visitor to the email field and lights it up.
+const pageJumps=[...page.matchAll(/<a class="[^"]*" href="#windows-access" data-windows-jump hidden>([^<]*)<\/a>/g)];
+
+test('the page has a Windows button at the top and in the card, both hidden until the sign-up can be used',()=>{
+  assert.deepEqual(pageJumps.map(m=>m[1]),['Get the Windows test build','Get the Windows test build']);
+  assert.equal(page.split('data-windows-jump').length-1,3,'two buttons and one style rule');
+  const hero=page.slice(page.indexOf('<div class="ah-cta">'),page.indexOf('<div class="cx-stage">'));
+  assert.ok(hero.includes('data-windows-jump'),'one is in the top section, beside Download for Mac');
+  assert.ok(hero.indexOf('>Download for Mac</a>')<hero.indexOf('data-windows-jump'),'the Mac button stays first');
+  const card=page.slice(page.indexOf('<h3>Public npm server</h3>'),page.indexOf('id="windows-access"'));
+  assert.ok(card.includes('data-windows-jump'),'one is in the card, above the fold-out');
+  assert.ok(page.includes('[data-windows-jump][hidden]{display:none}'),'.btn sets display, so hidden needs its own rule');
+  for(const url of [LIVE,'http://localhost:8000/control/']){
+    const off=load(url===LIVE?unset():withConstants(SET),url,()=>({ok:true}));
+    assert.deepEqual([off.parts.heroJump.hidden,off.parts.cardJump.hidden,off.parts.heroJump.on.click],[true,true,undefined],url);
+  }
+  const on=load(withConstants(SET),LIVE,()=>({ok:true}));
+  assert.deepEqual([on.parts.heroJump.hidden,on.parts.cardJump.hidden],[false,false]);
+});
+
+test('a click on the button opens the fold-out, brings the email field to the middle, lights it and puts the cursor in it',()=>{
+  const p=load(withConstants(SET),LIVE,()=>({ok:true}));
+  assert.equal(p.click(p.parts.heroJump),true,'the click does not jump to the top of the fold-out');
+  assert.equal(p.access.open,true);
+  assert.deepEqual(p.seen,[['form','center','instant']],'the form, not the fold-out, which is taller than a screen');
+  assert.deepEqual(p.parts.email.flash,['-win-flash','+win-flash']);
+  assert.equal(p.parts.email.focused,true);
+  assert.deepEqual([p.moved,p.events],[['#windows-access'],['windows_access_jump']]);
+  p.click(p.parts.cardJump);
+  assert.deepEqual(p.parts.email.flash,['-win-flash','+win-flash','-win-flash','+win-flash'],'a second click pulses again');
+  assert.equal(p.moved.length,1,'the address is set once');
+});
+
+test('arriving by link lights the field without the cursor, so a phone keeps its keyboard down',()=>{
+  const p=load(withConstants(SET),LIVE+'#windows-access',()=>({ok:true}));
+  assert.deepEqual(p.seen,[['form','center','instant']]);
+  assert.deepEqual([p.parts.email.flash,p.parts.email.focused],[['-win-flash','+win-flash'],undefined]);
+});
+
+test('the page jumps to the field and never glides, and the pulse rests for a visitor who asked for less motion',()=>{
+  // html has scroll-behavior:smooth, so anything but 'instant' glides some 14,000 px on a phone and lands beside the field.
+  assert.ok(/html\{[^}]*scroll-behavior:smooth/.test(page),'the page still glides by default, which is why the jump says instant');
+  assert.equal(source.split('scrollIntoView(').length-1,1);
+  assert.ok(source.includes("scrollIntoView({ block: 'center', behavior: 'instant' })"));
+  assert.ok(page.includes('@media(prefers-reduced-motion:reduce){.win-access input.win-flash{animation:none}}'));
+});
+
+test('after the email the button leads to the three steps, and the first is the installer the guide names',async()=>{
+  const p=load(withConstants(SET),LIVE,()=>({ok:true}));
+  assert.equal(p.parts.node.href,'','no installer address before the email');
+  await p.submit('a@example.test');
+  assert.equal(p.parts.node.href,constant('WINDOWS_NODE_URL'));
+  assert.equal(p.parts.node.focused,true);
+  assert.equal(p.parts.status.textContent,'Your download is ready. Do the three steps in order.');
+  p.seen.length=0;p.click(p.parts.cardJump);
+  assert.deepEqual(p.seen,[['links','center','instant']]);
+  assert.deepEqual([p.parts.email.flash,p.parts.email.focused],[[],undefined],'the hidden field is left alone');
+  assert.match(constant('WINDOWS_NODE_URL'),/^https:\/\/nodejs\.org\/dist\/v22\.[\d.]+\/node-v22\.[\d.]+-x64\.msi$/);
+  assert.ok(guide.includes('href="'+constant('WINDOWS_NODE_URL')+'"'),'the guide and the sign-up name the same installer');
+  const steps=block.match(/<ol class="win-steps" data-windows-links hidden>([\s\S]*?)<\/ol>/)[1];
+  assert.deepEqual([...steps.matchAll(/<strong>([^<]*)<\/strong>/g)].map(m=>m[1]),['Install Node.js.','Download COS.','Follow the guide.']);
+  assert.deepEqual([...steps.matchAll(/data-windows-(\w+)/g)].map(m=>m[1]),['node','download','guide'],'each step has its own button, in order');
+});
+
+test('the guide explains npm and PowerShell to someone who has used neither',()=>{
+  assert.ok(guide.includes('If you have never used npm or PowerShell'));
+  assert.ok(guide.indexOf('If you have never used npm or PowerShell')<guide.indexOf('Install (once)'));
+  assert.ok(guide.includes('Click Copy, click inside the PowerShell window, press Ctrl+V, then press Enter.'));
+});
+
+// Found in the browser 2026-12-22: the section is light (.paper) and its outline buttons took dark ink,
+// so "View on npm" and the guide button could not be read on the dark card.
+test('outline buttons on the dark cards take the card’s light ink',()=>{
+  assert.ok(page.includes('.paper .path .btn.ghost{color:var(--fg);border-color:rgba(251,238,221,.42)}'));
+  assert.ok(page.includes('.paper .btn.ghost{border-color:rgba(40,27,17,.28);color:var(--paper-ink)}'),'the rule it has to beat is still the one it was written against');
+  assert.ok(page.indexOf('.paper .path .btn.ghost{')>0);
+  assert.ok(page.includes('.win-steps li a.btn{display:flex;width:fit-content;margin-top:8px;text-decoration:none}'),'a button in a list item is not underlined like a text link');
+});
+
+// Found in the browser 2026-12-22 at 375 x 812: with the fold-out open the grid is 4260 px tall, so a fifth of it
+// (852 px) never fits on the screen, the grid's fade-in never ran, and the visitor landed on blank cards.
+test('the card grid also fades in when it reaches the middle of the screen, however tall it is',()=>{
+  const grid=page.slice(page.indexOf("var grid=document.querySelector('#appliance .bento')"));
+  assert.ok(grid.includes("whenSeen(grid,ink,.2);"));
+  assert.ok(grid.includes("{rootMargin:'-49% 0px -49% 0px'}).observe(grid);"));
+  assert.ok(grid.includes("if(inked)return;inked=true;"),'the two triggers run the fade-in once');
+  assert.equal(page.split("AN.utils.set(c,{opacity:0})").length-1,1,'one place hides the tiles, and it is the one with both triggers');
 });
