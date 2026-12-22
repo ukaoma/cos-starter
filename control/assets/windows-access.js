@@ -4,11 +4,12 @@
   const access = document.querySelector('#windows-access');
   if (!access) return;
 
-  // Set all three before this page goes live. While one still starts with SET_,
-  // the form stays hidden for visitors and nothing can be submitted.
-  const WINDOWS_ACCESS_FORM_ID = 'SET_HUBSPOT_FORM_ID';
+  // The form is the one the custom pet pack posts to; the page name tells the two apart.
+  // The download address is set when the package file exists. While a value still starts
+  // with SET_, the form stays hidden for visitors and nothing can be submitted.
+  const WINDOWS_ACCESS_FORM_ID = 'c5439911-36e3-4063-ae21-0e0ab792f7a3';
   const WINDOWS_TEST_BUILD_URL = 'SET_WINDOWS_DOWNLOAD_ADDRESS';
-  const WINDOWS_GUIDE_URL = 'SET_WINDOWS_GUIDE_ADDRESS';
+  const WINDOWS_GUIDE_URL = '/control/windows/';
 
   const ready = [WINDOWS_ACCESS_FORM_ID, WINDOWS_TEST_BUILD_URL, WINDOWS_GUIDE_URL]
     .every(value => !value.startsWith('SET_'));
@@ -73,11 +74,11 @@
     email.value = '';
     // The page links to the files only now. Anyone who reads this script can see the addresses.
     download.href = preview ? '#windows-access' : WINDOWS_TEST_BUILD_URL;
-    guide.href = preview ? '#windows-access' : WINDOWS_GUIDE_URL;
+    guide.href = WINDOWS_GUIDE_URL;
     gate.hidden = true;
     links.hidden = false;
     status.textContent = preview
-      ? 'Local preview. Nothing was sent, and the two links go nowhere.'
+      ? 'Local preview. Nothing was sent, and the download goes nowhere.'
       : 'Your download is ready. Read the guide before you install.';
     if (!preview) window.gtag?.('event', 'windows_access_lead');
     download.focus({ preventScroll: true });

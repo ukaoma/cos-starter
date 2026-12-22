@@ -2091,14 +2091,14 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
             <summary>Get the Windows test build</summary>
             <p>This is an early test build of COS for Windows 11. You chat with COS in your browser, through Claude on your own PC. You need a paid Claude plan.</p>
             <p>Expect faults. These do not work yet: your AI sessions, tasks, routines, meetings, voice, pictures and PDFs, phone access, glasses and automatic updates.</p>
-            <p>Start COS exactly as the guide says. If you leave out the first start line, Claude can run commands and change files on your PC without asking you.</p>
+            <p>In this build Claude may read files and search the web, and COS does not let it run commands or change files, unless you set <code>COS_CLAUDE_TRUST_MODE</code>.</p>
             <form aria-label="Get the Windows test build" data-windows-gate>
               <label for="windows-access-email">Email address</label>
               <input id="windows-access-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="windows-access-email-help">
               <small id="windows-access-email-help">We record your email to unlock the download. <a href="/privacy/">Privacy policy</a></small>
               <div class="win-access-row"><button class="btn primary" type="submit">Unlock the download</button></div>
             </form>
-            <div class="win-access-row" data-windows-links hidden><a class="btn primary" data-windows-download>Download the Windows test build</a><a class="btn ghost" data-windows-guide>Read the tester guide</a></div>
+            <div class="win-access-row" data-windows-links hidden><a class="btn primary" data-windows-download>Download the package file</a><a class="btn ghost" data-windows-guide target="_blank" rel="noopener">Read the tester guide</a></div>
             <p role="status" data-windows-status></p>
           </details>
         </div>
