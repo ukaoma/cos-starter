@@ -322,6 +322,21 @@ footer .foot-nav{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap
 .pet-builder form[data-download-gate]{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 @media(max-width:720px){.pet-builder{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:390px){.pet-builder-settings{grid-template-columns:1fr}}
+/* Windows test build: the pet pack gate's label, field and button, inside a .verify disclosure */
+.win-access[hidden],.win-access [hidden]{display:none}
+.win-access form{display:grid;gap:8px;min-width:0;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.win-access label{font-weight:600;font-size:.89rem}
+.win-access input{width:100%;min-width:0;font:inherit;color:inherit;background:#29150e;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.win-access small{color:var(--muted);font-size:.82rem;line-height:1.55}
+.win-access small a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.win-access button{font:inherit;cursor:pointer}
+.win-access .btn{min-height:40px;padding:8px 14px;font-size:.88rem;line-height:1.35}
+.win-access button:disabled{opacity:.55;cursor:default}
+.win-access [role=status]:empty{display:none}
+.win-access-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.win-access>.win-access-row{margin-top:14px}
+/* Open, this fold-out is far taller than the card beside it, so each card keeps its own height */
+.paths:has(#windows-access[open]){align-items:start}
 
 .hero h1{font-size:clamp(2.7rem,5vw,4.6rem);max-width:14ch;line-height:1.04}
 #install{scroll-margin-top:115px}
@@ -330,6 +345,7 @@ footer .foot-nav{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap
 <script src="assets/session-command/pet-cast.js?v=illustrated-1" defer></script>
 <script src="assets/session-command/session-deck.js?v=illustrated-1" defer></script>
 <script src="assets/pet-builder.js?v=provider-picker-2" defer></script>
+<script src="assets/windows-access.js?v=1" defer></script>
 <!-- Start of HubSpot Embed Code -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/2474026.js"></script>
 <!-- End of HubSpot Embed Code -->
@@ -2071,6 +2087,20 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           <p>Best for developers and existing setups. The foreground workflow stays fully supported and unchanged. The npm server does not start on Windows yet. A Windows version is in early testing.</p>
           <div class="cmd"><span class="p">$</span><code>npx --yes @gotcos/glasses-server@latest --setup-transcription --transcription-tier balanced</code></div>
           <div class="actions"><a class="btn ghost" href="https://www.npmjs.com/package/@gotcos/glasses-server" rel="noopener">View on npm</a></div>
+          <details class="verify win-access" id="windows-access" hidden>
+            <summary>Get the Windows test build</summary>
+            <p>This is an early test build of COS for Windows 11. You chat with COS in your browser, through Claude on your own PC. You need a paid Claude plan.</p>
+            <p>Expect faults. These do not work yet: your AI sessions, tasks, routines, meetings, voice, pictures and PDFs, phone access, glasses and automatic updates.</p>
+            <p>Start COS exactly as the guide says. If you leave out the first start line, Claude can run commands and change files on your PC without asking you.</p>
+            <form aria-label="Get the Windows test build" data-windows-gate>
+              <label for="windows-access-email">Email address</label>
+              <input id="windows-access-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="windows-access-email-help">
+              <small id="windows-access-email-help">We record your email to unlock the download. <a href="/privacy/">Privacy policy</a></small>
+              <div class="win-access-row"><button class="btn primary" type="submit">Unlock the download</button></div>
+            </form>
+            <div class="win-access-row" data-windows-links hidden><a class="btn primary" data-windows-download>Download the Windows test build</a><a class="btn ghost" data-windows-guide>Read the tester guide</a></div>
+            <p role="status" data-windows-status></p>
+          </details>
         </div>
           </div>
         </article>
@@ -2166,7 +2196,7 @@ If the new app does not open, quit it, move it to my Desktop, put the backup bac
         <details class="help-d"><summary>Updating an older copy?</summary><div class="help-body"><p>The move from the old local signature to Developer ID may require granting feature permissions again in System Settings. If macOS blocks this current download as unverified, download it again and check the checksum; do not remove its quarantine flag.</p></div></details>
         <details class="help-d"><summary>Already running COS in Terminal?</summary><div class="help-body"><p>Stop the foreground server with Control-C before installing the managed service. COS Control refuses to take over a process it does not own, so your jobs and recordings stay safe.</p></div></details>
         <details class="help-d"><summary>Stuck during setup?</summary><div class="help-body"><p>If your AI is not detected, open it and sign in, then choose <strong>Check again</strong> in COS. If server setup fails, choose <strong>Try again</strong>. Use <strong>Run checks</strong> in the menu bar for the failing check. If dictation only copies its text while Accessibility shows COS Control on, remove COS Control from the Accessibility list with the minus button and add it again with plus; <strong>Settings, Privacy and permissions, Accessibility, Reset and add again</strong> does the same. <a href="/wizard/">Follow the full setup guide</a> for provider and optional glasses steps.</p></div></details>
-        <details class="help-d"><summary>What you need, and what comes later</summary><div class="help-body"><p>Apple silicon, macOS 14 or later, internet access, and one supported AI provider signed in. Core setup includes its own Node/npm runtime. Add local voice through the in-app setup guide: COS downloads its verified Whisper runtime and models. Allow several GB for models. Optional spoken replies and image features have separate dependencies.</p><p>Choose your work folder and meetings folder, or <a href="/wizard/">connect your glasses</a>. Set up local voice separately when you need it. macOS asks for microphone, files, notifications or Accessibility access when the feature needs it; Accessibility is used for the pet&rsquo;s session jump.</p><p>Open COS Control from the Dock, then choose Settings in Activity for the same controls as the menu-bar panel. The resumable setup guide helps you install and sign in to your AI provider, review permissions and add local voice. Voice setup downloads verified, signed Whisper tools without Homebrew and keeps your existing transcription tier.</p><p>COS Control is a Mac app and does not run on a PC. A Windows version of the COS server is in early testing. On a PC you will use COS in your browser.</p></div></details>
+        <details class="help-d"><summary>What you need, and what comes later</summary><div class="help-body"><p>Apple silicon, macOS 14 or later, internet access, and one supported AI provider signed in. Core setup includes its own Node/npm runtime. Add local voice through the in-app setup guide: COS downloads its verified Whisper runtime and models. Allow several GB for models. Optional spoken replies and image features have separate dependencies.</p><p>Choose your work folder and meetings folder, or <a href="/wizard/">connect your glasses</a>. Set up local voice separately when you need it. macOS asks for microphone, files, notifications or Accessibility access when the feature needs it; Accessibility is used for the pet&rsquo;s session jump.</p><p>Open COS Control from the Dock, then choose Settings in Activity for the same controls as the menu-bar panel. The resumable setup guide helps you install and sign in to your AI provider, review permissions and add local voice. Voice setup downloads verified, signed Whisper tools without Homebrew and keeps your existing transcription tier.</p><p>COS Control is a Mac app and does not run on a PC. A Windows version of the COS server is in early testing. On a PC you will use COS in your browser. To try it, <a href="#windows-access">get the Windows test build</a>.</p></div></details>
         <a class="help-ln" href="/control/docs/#fixes">More fixes in the Mac guide</a>
       </div>
     </div>
