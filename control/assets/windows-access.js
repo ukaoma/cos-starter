@@ -8,7 +8,7 @@
   // The download address is set when the package file exists. While a value still starts
   // with SET_, the form stays hidden for visitors and nothing can be submitted.
   const WINDOWS_ACCESS_FORM_ID = 'c5439911-36e3-4063-ae21-0e0ab792f7a3';
-  const WINDOWS_TEST_BUILD_URL = 'SET_WINDOWS_DOWNLOAD_ADDRESS';
+  const WINDOWS_TEST_BUILD_URL = 'https://github.com/ukaoma/cos-starter/releases/download/windows-test-2026-12-22/glasses-server-7.0.198-dev-52ca16557e60.tgz';
   const WINDOWS_GUIDE_URL = '/control/windows/';
 
   const ready = [WINDOWS_ACCESS_FORM_ID, WINDOWS_TEST_BUILD_URL, WINDOWS_GUIDE_URL]

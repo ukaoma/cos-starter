@@ -322,7 +322,7 @@ footer{overflow:hidden}
   <div class="sub"><ul>
     <li>Windows 11 on a normal Intel or AMD PC, and about 20 minutes.</li>
     <li>A paid Claude plan (Pro, Max, Team or Enterprise). The free plan does not work.</li>
-    <li>The file you downloaded, <code>PACKAGE_FILE_NAME</code>. It must be in your Downloads folder, under exactly this name. Do not open or unpack it.</li>
+    <li>The file you downloaded, <code>glasses-server-7.0.198-dev-52ca16557e60.tgz</code>. It must be in your Downloads folder, under exactly this name. Do not open or unpack it.</li>
   </ul></div>
 </section>
 
@@ -343,7 +343,7 @@ footer{overflow:hidden}
     <li>
       <p><strong>Install COS.</strong> The first line makes a folder for COS, called <code>cos-app</code>, in your user folder. The second line installs COS into it and takes about a minute. (works on our test machine, not yet on a person's PC)</p>
       <div class="cmd"><code>mkdir "$env:USERPROFILE\cos-app"; cd "$env:USERPROFILE\cos-app"; Set-Content package.json '{"private":true}'</code><button type="button">Copy</button></div>
-      <div class="cmd"><code>npm.cmd install "$env:USERPROFILE\Downloads\PACKAGE_FILE_NAME"</code><button type="button">Copy</button></div>
+      <div class="cmd"><code>npm.cmd install "$env:USERPROFILE\Downloads\glasses-server-7.0.198-dev-52ca16557e60.tgz"</code><button type="button">Copy</button></div>
     </li>
   </ol>
   <p>It worked when you see "added" and a number of packages. Type <code>npm.cmd</code>, not <code>npm</code>. Windows often blocks the short form.</p>
@@ -418,7 +418,7 @@ footer{overflow:hidden}
   <h2>If something goes wrong</h2>
   <div class="sub"><ul>
     <li><strong>"npm.cmd is not recognized":</strong> close PowerShell, open it again and repeat the line.</li>
-    <li><strong>The install says "no such file" or "ENOENT":</strong> look in your Downloads folder. The file must be there, and its name must be exactly <code>PACKAGE_FILE_NAME</code>. A second download often gets "(1)" in its name.</li>
+    <li><strong>The install says "no such file" or "ENOENT":</strong> look in your Downloads folder. The file must be there, and its name must be exactly <code>glasses-server-7.0.198-dev-52ca16557e60.tgz</code>. A second download often gets "(1)" in its name.</li>
     <li><strong>"glasses-server.cmd is not recognized":</strong> the install did not finish. Run both install lines again, then the start line. If the first one says that the folder already exists, that is fine.</li>
     <li><strong>The window says that Claude may run commands and change files:</strong> someone set <code>COS_CLAUDE_TRUST_MODE</code> on this PC. Stop COS, close PowerShell, open it again and start COS. If it still says so, do not use COS, and write to us.</li>
     <li><strong>The link is too old, or you are signed out:</strong> stop COS, start it again, open the new link.</li>
