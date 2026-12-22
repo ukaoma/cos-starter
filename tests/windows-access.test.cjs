@@ -137,6 +137,9 @@ test('the sign-up posts to the pet gate’s form and says it is the Windows one'
 test('the sign-up says what Claude may do, and what the download is',()=>{
   assert.ok(block.includes('In this build Claude may read files and search the web, and COS does not let it run commands or change files, unless you set <code>COS_CLAUDE_TRUST_MODE</code>.'));
   assert.ok(guide.includes('Claude may read files and search the web. COS does not let it run commands or change files.'));
+  // The release gate asked for this warning in both places (2026-12-22).
+  assert.ok(block.includes('Something Claude reads on the web can carry hidden instructions that try to make it read a file and send it somewhere. Do not use this build on a PC with files you could not afford to leak.'));
+  assert.ok(guide.includes('Do not use this build on a PC with files you could not afford to leak.'));
   assert.ok(block.includes('>Download the package file</a>'));
   assert.ok(!/\bzip\b/i.test(block+source));
 });
