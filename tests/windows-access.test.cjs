@@ -266,3 +266,10 @@ test('the card grid also fades in when it reaches the middle of the screen, howe
   assert.ok(grid.includes("if(inked)return;inked=true;"),'the two triggers run the fade-in once');
   assert.equal(page.split("AN.utils.set(c,{opacity:0})").length-1,1,'one place hides the tiles, and it is the one with both triggers');
 });
+
+// The script changed on 2026-12-22 and the page loads it by a numbered address. A browser that kept ?v=1 would run
+// the old script against the new page: no button, no steps.
+test('the page asks for the second version of the sign-up script',()=>{
+  assert.ok(page.includes('assets/windows-access.js?v=2"'));
+  assert.ok(!page.includes('windows-access.js?v=1'));
+});
