@@ -62,7 +62,7 @@ test('a local address never posts, even with every address set',async()=>{
   assert.equal(p.access.hidden,false);
   await p.submit('a@example.test');
   assert.deepEqual([p.calls.length,p.events.length,p.parts.links.hidden,p.parts.form.hidden],[0,0,false,true]);
-  assert.equal(p.parts.download.href,'#windows-access');
+  assert.deepEqual([p.parts.download.href,p.parts.guide.href],['#windows-access',SET.WINDOWS_GUIDE_URL]);
   assert.match(p.parts.status.textContent,/^Local preview\./);
 });
 
@@ -118,8 +118,48 @@ test('the page carries one hidden form, the pet gate’s own words about the ema
 
 test('only the open Windows fold-out lets the two cards differ in height',()=>{
   assert.equal(page.split('class="paths"').length-1,1);
-  const rules=[...page.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m=>/\.paths?\b/.test(m[1])&&/align-(items|self|content)|(^|;)\s*(min-|max-)?height/.test(m[2]));
+  const css=[...page.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n');
+  const rules=[...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m=>/\.paths?\b/.test(m[1])&&/align-(items|self|content)|(^|;)\s*(min-|max-)?height/.test(m[2]));
   assert.deepEqual(rules.map(m=>m[1].replace(/\/\*[\s\S]*?\*\//g,'').trim()+'{'+m[2]+'}'),['.paths:has(#windows-access[open]){align-items:start}']);
   const pair=page.slice(page.indexOf('class="paths"'),page.indexOf('class="tile t-match"'));
   assert.ok(pair.includes('class="path recommended"')&&pair.includes('id="windows-access"')&&pair.includes('<summary>Verify this download</summary>'));
+});
+
+const constant=name=>source.match(new RegExp(`const ${name} = '([^']*)';`))[1];
+const guide=read('control/windows/index.html');
+
+test('the sign-up posts to the pet gate’s form and says it is the Windows one',()=>{
+  const pet=read('control/assets/pet-builder.js').match(/leadFormURL = '([^']*)'/)[1];
+  assert.equal('https://api.hsforms.com/submissions/v3/integration/submit/2474026/'+constant('WINDOWS_ACCESS_FORM_ID'),pet);
+  assert.ok(source.includes("pageName: 'gotcos.com · COS Control · Windows test build'"));
+});
+
+test('the sign-up says what Claude may do, and what the download is',()=>{
+  assert.ok(block.includes('In this build Claude may read files and search the web, and COS does not let it run commands or change files, unless you set <code>COS_CLAUDE_TRUST_MODE</code>.'));
+  assert.ok(guide.includes('Claude may read files and search the web. COS does not let it run commands or change files.'));
+  assert.ok(block.includes('>Download the package file</a>'));
+  assert.ok(!/\bzip\b/i.test(block+source));
+});
+
+test('the guide page stays out of search and only the sign-up links to it',()=>{
+  assert.equal(constant('WINDOWS_GUIDE_URL'),'/control/windows/');
+  assert.ok(guide.includes('<meta name="robots" content="noindex,follow">'));
+  assert.ok(guide.includes('<link rel="canonical" href="https://www.gotcos.com/control/windows/">'));
+  const root=path.join(__dirname,'..'),found=[];
+  (function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
+    if(['.git','node_modules','tests'].includes(e.name))continue;
+    const p=path.join(dir,e.name);
+    if(e.isDirectory())walk(p);
+    else if(/\.(html|js|txt|xml|json|md)$/.test(e.name)&&fs.readFileSync(p,'utf8').includes('/control/windows'))found.push(path.relative(root,p));
+  }})(root);
+  assert.deepEqual(found.sort(),['control/assets/windows-access.js','control/windows/index.html']);
+});
+
+// Red on purpose until the package file has a name: this branch goes live, so it may not go live half filled.
+test('ready to go live: the download address and the guide name the same package file',()=>{
+  const url=constant('WINDOWS_TEST_BUILD_URL');
+  const m=url.match(/^https:\/\/github\.com\/ukaoma\/cos-starter\/releases\/download\/windows-test-2026-12-22\/([A-Za-z0-9][A-Za-z0-9._-]*\.tgz)$/);
+  assert.ok(m,'WINDOWS_TEST_BUILD_URL is not filled in: '+url);
+  assert.equal(guide.split('PACKAGE_FILE_NAME').length-1,0,'PACKAGE_FILE_NAME is still in the guide page');
+  assert.ok(guide.includes('Downloads\\'+m[1]+'"'),'the guide installs another file than the sign-up offers');
 });
