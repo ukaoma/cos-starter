@@ -148,7 +148,7 @@ html.wx-on body{overflow:hidden}
     <div data-wx-q="3" hidden>
       <h3 tabindex="-1">Where should we send new builds?</h3>
       <p class="wx-lede">It is early. We will write when a better Windows build is out.</p>
-      <form class="wx-form" novalidate data-wx-form>
+      <form class="wx-form" novalidate data-wx-form data-hs-do-not-collect>
         <label class="wx-field" data-wx-named hidden><span>First name</span><input type="text" name="firstname" autocomplete="given-name" maxlength="80" data-wx-first></label>
         <label class="wx-field"><span>Email address</span><input type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" aria-describedby="wx-say wx-small" data-wx-email></label>
         <button class="wx-btn wx-go" type="submit" data-wx-submit>Unlock the download</button>

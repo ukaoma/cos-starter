@@ -389,7 +389,7 @@ function files(){
 }
 
 test('both pages load the one script once, by the same number, and the old copy is gone',()=>{
-  const tag='<script src="/assets/windows-access.js?v=6" defer></script>';
+  const tag='<script src="/assets/windows-access.js?v=7" defer></script>';
   for(const [name,text] of Object.entries(PAGES))assert.deepEqual([text.split(tag).length-1,text.split('windows-access.js?').length-1],[1,1],name);
   assert.equal(fs.existsSync(path.join(root,'control/assets/windows-access.js')),false);
   // A browser that kept an older number would run the old script against the new page: no sheet at all.
@@ -460,6 +460,9 @@ test('what the sheet says: the approved words, the one promise to write that was
   assert.ok(guide.includes('can carry hidden instructions that try to make it read one of your files and send it somewhere.'));
 });
 
+test('HubSpot’s tracking script is told to leave the form alone: a copy would record every sign-up twice, as a marketing contact',()=>{
+  assert.match(source,/<form class="wx-form"[^>]* data-hs-do-not-collect[ >]/);
+});
 test('the sign-up posts to its own form, not to the pet gate’s, and says it is the Windows one',()=>{
   const pet=read('control/assets/pet-builder.js').match(/leadFormURL = '([^']*)'/)[1];
   assert.match(constant('WINDOWS_ACCESS_FORM_ID'),/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
