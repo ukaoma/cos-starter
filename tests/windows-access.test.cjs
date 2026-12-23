@@ -217,7 +217,7 @@ test('a bad address posts nothing, says so and puts the cursor back',async()=>{
   }
 });
 
-test('a good address posts once, only the address and not the answers, and then unlocks and is remembered',async()=>{
+test('a good address posts once, with the two answers and no empty name, and then unlocks and is remembered',async()=>{
   const p=live(LIVE+'?utm_source=x&secret=y');
   p.click(p.jumps[1]);p.answer();
   assert.deepEqual([p.locked(),p.part('download').href],[LOCKED,''],'no address before the email');
@@ -225,7 +225,7 @@ test('a good address posts once, only the address and not the answers, and then 
   assert.equal(p.calls.length,1);
   assert.equal(p.calls[0].to,'https://api.hsforms.com/submissions/v3/integration/submit/2474026/form-1');
   assert.equal(p.calls[0].init.method,'POST');
-  assert.deepEqual(JSON.parse(p.calls[0].init.body),{fields:[{name:'email',value:'a@example.test'}],
+  assert.deepEqual(JSON.parse(p.calls[0].init.body),{fields:[{name:'email',value:'a@example.test'},{name:'windows_pc_owner',value:'mine'},{name:'windows_claude_plan',value:'yes'}],
     context:{pageUri:'https://www.gotcos.com/control/?utm_source=x#windows-access',pageName:'gotcos.com · COS Control · Windows test build'}});
   assert.deepEqual([p.locked(),p.part('email').value,p.store],[UNLOCKED,'',{cos_windows_access:'1'}]);
   assert.deepEqual(p.events,['windows_access_jump','windows_access_lead']);
@@ -326,22 +326,24 @@ test('one question at a time: a work PC has to say IT agreed, Back goes back, an
   p.click(p.part('ok'));
   assert.deepEqual([...seen(),p.active()===p.heading(2)],['2','Question 2 of 3','50%',true]);
   p.pick('plan','no');
-  assert.deepEqual([...seen(),p.active()===p.part('email'),p.part('noplan').hidden],['3','Question 3 of 3','75%',true,false]);
+  assert.deepEqual([...seen(),p.active()===p.part('first'),p.part('noplan').hidden],['3','Question 3 of 3','75%',true,false]);
   p.click(p.heading(3).up.querySelector('[data-wx-back]'));p.click(p.heading(2).up.querySelector('[data-wx-back]'));
   assert.deepEqual([p.page(),p.active()===p.heading(1)],['1',true]);
   assert.deepEqual(['mine','work'].map(v=>p.doc.querySelector('[data-wx-owner="'+v+'"]').getAttribute('aria-pressed')),['false','true']);
   p.answer();
   assert.deepEqual([p.part('work').hidden,p.part('noplan').hidden,p.page()],[true,true,'3'],'a changed answer takes its note away');
   p.click(p.part('x'));p.click(p.jumps[0]);
-  assert.deepEqual([p.page(),p.active()===p.part('email')],['3',true],'closed and opened again, it goes on where it was');
+  assert.deepEqual([p.page(),p.active()===p.part('first')],['3',true],'closed and opened again, it goes on where it was');
 });
 
 test('the form takes the email only, or all four; with all four the panel asks the name, sends the answers and says so',async()=>{
-  assert.ok(['email',FULL].includes(constant('WINDOWS_FORM_FIELDS')));
-  const q=load(withConstants({...SET,WINDOWS_FORM_FIELDS:'email '}).replace("'email '","'email'"),LIVE);
+  assert.equal(constant('WINDOWS_FORM_FIELDS'),FULL,'as the form in HubSpot was read back on 2026-12-23');
+  const q=load(withConstants({...SET,WINDOWS_FORM_FIELDS:'email'}),LIVE);
   assert.equal(q.part('named').hidden,true);
   assert.match(q.part('record').textContent,/^We record your email .* Your answers stay in your browser\.$/);
-  const p=load(withConstants({...SET,WINDOWS_FORM_FIELDS:FULL}),LIVE);
+  q.click(q.jumps[0]);q.answer();await q.submit('a@example.test');
+  assert.deepEqual(JSON.parse(q.calls[0].init.body).fields,[{name:'email',value:'a@example.test'}],'a form with the email alone gets the email alone');
+  const p=live();
   p.click(p.jumps[0]);p.pick('owner','work');p.click(p.part('ok'));p.pick('plan','no');
   assert.deepEqual([p.part('named').hidden,p.active()===p.part('first')],[false,true]);
   assert.match(p.part('record').textContent,/^We record your answers and your email /);
@@ -349,7 +351,7 @@ test('the form takes the email only, or all four; with all four the panel asks t
   await p.submit('a@example.test');
   assert.deepEqual(JSON.parse(p.calls[0].init.body).fields,[{name:'email',value:'a@example.test'},{name:'firstname',value:'Sam'},
     {name:'windows_pc_owner',value:'work'},{name:'windows_claude_plan',value:'no'}]);
-  const none=load(withConstants({...SET,WINDOWS_FORM_FIELDS:FULL}),LIVE);
+  const none=live();
   none.click(none.jumps[0]);none.answer();await none.submit('a@example.test');
   assert.deepEqual(JSON.parse(none.calls[0].init.body).fields.map(f=>f.name),['email','windows_pc_owner','windows_claude_plan'],'an empty name is not sent');
 });
@@ -387,7 +389,7 @@ function files(){
 }
 
 test('both pages load the one script once, by the same number, and the old copy is gone',()=>{
-  const tag='<script src="/assets/windows-access.js?v=5" defer></script>';
+  const tag='<script src="/assets/windows-access.js?v=6" defer></script>';
   for(const [name,text] of Object.entries(PAGES))assert.deepEqual([text.split(tag).length-1,text.split('windows-access.js?').length-1],[1,1],name);
   assert.equal(fs.existsSync(path.join(root,'control/assets/windows-access.js')),false);
   // A browser that kept an older number would run the old script against the new page: no sheet at all.
@@ -447,7 +449,7 @@ test('what the sheet says: the approved words, the one promise to write that was
     'Something Claude reads on the web can carry hidden instructions that try to make it read a file and send it somewhere. Do not use this build on a PC with files you could not afford to leak.',
     'On a work laptop, ask IT before you install anything.'])assert.ok(said.includes(line),line);
   // It says it will write, so the line under the form says the email is kept for that too.
-  assert.ok(said.includes('We record your email to unlock the download and to write to you about new Windows builds.'));
+  assert.equal(live().part('record').textContent,'We record your answers and your email to unlock the download and to write to you about new Windows builds.');
   assert.match(HTML,/id="wx-small">[\s\S]*?<a href="\/privacy\/">Privacy policy<\/a><\/p>/);
   assert.ok(!/tester list|tell you about|reach you/i.test(source));
   assert.ok(!/https?:/.test(HTML),'no download address in the markup');
@@ -458,9 +460,10 @@ test('what the sheet says: the approved words, the one promise to write that was
   assert.ok(guide.includes('can carry hidden instructions that try to make it read one of your files and send it somewhere.'));
 });
 
-test('the sign-up posts to the pet gate’s form and says it is the Windows one',()=>{
+test('the sign-up posts to its own form, not to the pet gate’s, and says it is the Windows one',()=>{
   const pet=read('control/assets/pet-builder.js').match(/leadFormURL = '([^']*)'/)[1];
-  assert.equal('https://api.hsforms.com/submissions/v3/integration/submit/2474026/'+constant('WINDOWS_ACCESS_FORM_ID'),pet);
+  assert.match(constant('WINDOWS_ACCESS_FORM_ID'),/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
+  assert.ok(!pet.endsWith(constant('WINDOWS_ACCESS_FORM_ID')));
   assert.ok(source.includes("pageName: 'gotcos.com · COS Control · Windows test build'"));
 });
 

@@ -4,17 +4,16 @@
   // The sign-up for the Windows test build, on every page that loads this file (the homepage and /control/).
   // It makes its own dialog and its own styles, so no page carries a copy. Every class and id it adds starts with wx-.
 
-  // The form is the one the custom pet pack posts to; the page name tells the two apart.
+  // The form is "gotcos.com Windows test build" in HubSpot. It is not on any page; only this script posts to it.
   // While a value still starts with SET_, visitors see no button and nothing can be submitted.
-  const WINDOWS_ACCESS_FORM_ID = 'c5439911-36e3-4063-ae21-0e0ab792f7a3';
+  const WINDOWS_ACCESS_FORM_ID = '21db9e58-19c2-404f-a695-6d7d511cc7c0';
   const WINDOWS_TEST_BUILD_URL = 'https://github.com/ukaoma/cos-starter/releases/download/windows-test-2026-12-22/glasses-server-7.0.198-dev-52ca16557e60.tgz';
   const WINDOWS_GUIDE_URL = '/control/windows/';
   // The same Node.js installer the guide names in its first step.
   const WINDOWS_NODE_URL = 'https://nodejs.org/dist/v22.24.0/node-v22.24.0-x64.msi';
-  // What the HubSpot form can take. It takes the email only today. Once it has the other three fields, write
-  // 'email,firstname,windows_pc_owner,windows_claude_plan' here: the panel then asks the first name, sends the two answers
-  // and says so. Until then the answers stay in the browser.
-  const WINDOWS_FORM_FIELDS = 'email';
+  // What the HubSpot form takes. With 'email' alone, for a form without the other fields, the panel hides the first name,
+  // sends no answers and says so.
+  const WINDOWS_FORM_FIELDS = 'email,firstname,windows_pc_owner,windows_claude_plan';
   const HASH = '#windows-access';
   const UNLOCKED_KEY = 'cos_windows_access';
 
