@@ -29,7 +29,7 @@ class El{
   constructor(tag,doc){
     this.tag=tag;
     // Kept out of sight: a failing assert prints what it was given, and one element would print the whole page, for minutes.
-    for(const [k,value] of Object.entries({doc,at:{},kids:[],up:null,on:{},value:'',readOnly:false,scrollTop:0}))Object.defineProperty(this,k,{value,writable:true});
+    for(const [k,value] of Object.entries({doc,at:{},kids:[],up:null,on:{},value:'',readOnly:false,scrollTop:0,style:{}}))Object.defineProperty(this,k,{value,writable:true});
   }
   getAttribute(k){return k in this.at?this.at[k]:null;}
   setAttribute(k,v){this.at[k]=String(v);}
@@ -42,7 +42,7 @@ class El{
   get href(){return this.at.href||'';} set href(v){this.at.href=v;}
   get textContent(){return this.kids.map(k=>typeof k==='string'?k:k.textContent).join('');} set textContent(v){this.kids=v===''?[]:[v];}
   set innerHTML(v){this.kids=[];parse(v,this,this.doc);}
-  append(...els){for(const e of els){e.up=this;this.kids.push(e);}}
+  append(...els){for(const e of els){if(e.up)e.up.kids=e.up.kids.filter(k=>k!==e);e.up=this;this.kids.push(e);}}
   *all(){for(const k of this.kids)if(typeof k!=='string'){yield k;yield* k.all();}}
   matches(sel){return sel.split(',').some(one=>{
     const m=one.trim().match(/^([a-z0-9]*)((?:[.#][\w-]+|\[[^\]]+\])*)$/i);assert.ok(m,'a selector the fake document cannot read: '+one);
@@ -113,11 +113,17 @@ function load(code,url,reply=()=>({ok:true}),store={}){
     active:()=>doc.activeElement,
     click:(el,more)=>fire(el,'click',{detail:1,...more}),
     key:(key,more)=>fire(doc.activeElement,'keydown',{key,...more}),
+    pick(name,value){this.click(doc.querySelector('[data-wx-'+name+'="'+value+'"]'));},
+    // The two questions before the email, answered by someone at home with a plan.
+    answer(){this.pick('owner','mine');this.pick('plan','yes');},
+    page:()=>doc.querySelectorAll('[data-wx-q]').filter(q=>!q.hidden).map(q=>q.getAttribute('data-wx-q')).join(),
+    heading:n=>doc.querySelectorAll('[data-wx-q]')[n-1].querySelector('h3'),
     submit:async address=>{part('email').value=address;await fire(part('form'),'submit').last;},
-    locked:()=>[part('form').hidden,...['node','download','guide'].map(n=>part(n).closest('[data-wx-post]').hidden||!part(n).href)]};
+    locked:()=>['node','download','guide'].map(n=>!!part(n).closest('[hidden]')||!part(n).href)};
 }
 const LIVE='https://www.gotcos.com/control/',HOME='https://www.gotcos.com/';
-const LOCKED=[false,true,true,true],UNLOCKED=[true,false,false,false];
+const LOCKED=[true,true,true],UNLOCKED=[false,false,false];
+const FULL='email,firstname,windows_pc_owner,windows_claude_plan';
 const live=(url=LIVE,reply,store)=>load(withConstants(SET),url,reply,store);
 const words=s=>s.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const CSS=source.match(/const CSS = `([\s\S]*?)`;/)[1],HTML=source.match(/const HTML = `([\s\S]*?)`;/)[1];
@@ -145,7 +151,7 @@ test('preview mode posts nothing, counts nothing, and its download goes nowhere;
     await p.submit('a@example.test');
     assert.deepEqual([p.calls.length,p.events.length,p.locked()],[0,0,UNLOCKED]);
     assert.deepEqual([p.part('download').href,p.part('guide').href],['#windows-access',SET.WINDOWS_GUIDE_URL]);
-    assert.match(p.part('say').textContent,/^Local preview\./);
+    assert.match(p.part('local').textContent,/^Local preview\./);
     const went=p.click(p.part('download'));
     assert.deepEqual([went.defaultPrevented,p.open(),p.events.length],[true,true,0],'the preview download does not move the page');
   }
@@ -158,7 +164,7 @@ test('the failure preview keeps the form and shows no download, even for someone
   assert.match(p.part('say').textContent,/did not go through/);
 });
 
-test('every Windows button on both pages is shown and opens the dialog, with the cursor in the email field and the page left where it is',()=>{
+test('every Windows button on both pages is shown and opens the dialog, at the first question, and the page is left where it is',()=>{
   for(const [url,labels] of [[LIVE,['Get the Windows test build','Get the Windows test build']],[HOME,['Get it for Windows']]]){
     const p=live(url);
     assert.deepEqual(p.jumps.map(j=>j.textContent),labels);
@@ -166,7 +172,7 @@ test('every Windows button on both pages is shown and opens the dialog, with the
     assert.equal(p.open(),false,'nothing opens by itself');
     for(const jump of p.jumps){
       const before=p.events.length,went=p.click(jump);
-      assert.deepEqual([went.defaultPrevented,p.open(),p.active()===p.part('email'),p.location.hash],[true,true,true,'#windows-access']);
+      assert.deepEqual([went.defaultPrevented,p.open(),p.active()===p.heading(1),p.page(),p.location.hash],[true,true,true,'1','#windows-access']);
       assert.deepEqual(p.events.slice(before),['windows_access_jump']);
       p.click(p.part('x'));
     }
@@ -186,7 +192,7 @@ test('any other link to #windows-access opens it too, and a click for a new tab 
 test('the address #windows-access opens it on load on both pages, without moving the page, and closing takes it out of the address',()=>{
   for(const [url,plain] of [[LIVE,'/control/'],[HOME,'/']]){
     const p=live(url+'?utm_source=x#windows-access');
-    assert.deepEqual([p.open(),p.active()===p.part('email'),p.doc.scrolled,p.moved,p.events],[true,true,[],[],[]]);
+    assert.deepEqual([p.open(),p.active()===p.heading(1),p.doc.scrolled,p.moved,p.events],[true,true,[],[],[]]);
     // With scripts on no element has that name, so the browser has nothing to scroll to.
     assert.equal(p.doc.querySelector('#windows-access'),null);
     p.click(p.part('x'));
@@ -201,7 +207,7 @@ test('the address #windows-access opens it on load on both pages, without moving
 
 test('a bad address posts nothing, says so and puts the cursor back',async()=>{
   for(const bad of ['','   ','sam','sam@','sam@example','@example.test','sam smith@example.test']){
-    const p=live();p.click(p.jumps[0]);
+    const p=live();p.click(p.jumps[0]);p.answer();
     await p.submit(bad);
     assert.deepEqual([p.calls.length,p.locked(),p.events,p.store],[0,LOCKED,['windows_access_jump'],{}],JSON.stringify(bad));
     assert.match(p.part('say').textContent,/does not look like an email address/);
@@ -211,9 +217,9 @@ test('a bad address posts nothing, says so and puts the cursor back',async()=>{
   }
 });
 
-test('a good address posts once, only the address, and then unlocks and is remembered',async()=>{
+test('a good address posts once, only the address and not the answers, and then unlocks and is remembered',async()=>{
   const p=live(LIVE+'?utm_source=x&secret=y');
-  p.click(p.jumps[1]);
+  p.click(p.jumps[1]);p.answer();
   assert.deepEqual([p.locked(),p.part('download').href],[LOCKED,''],'no address before the email');
   await p.submit('  a@example.test ');
   assert.equal(p.calls.length,1);
@@ -223,25 +229,27 @@ test('a good address posts once, only the address, and then unlocks and is remem
     context:{pageUri:'https://www.gotcos.com/control/?utm_source=x#windows-access',pageName:'gotcos.com · COS Control · Windows test build'}});
   assert.deepEqual([p.locked(),p.part('email').value,p.store],[UNLOCKED,'',{cos_windows_access:'1'}]);
   assert.deepEqual(p.events,['windows_access_jump','windows_access_lead']);
-  assert.equal(p.active(),p.part('node'),'the cursor goes to the first step');
+  assert.deepEqual([p.page(),p.active()===p.heading(4)],['4',true],'the cursor goes to the page with the steps');
   assert.equal(p.timers.find(t=>t.ms===12000).on,false,'the time limit is cleared');
   p.click(p.part('download'));
   assert.equal(p.events.at(-1),'windows_test_build_download');
   // A sign-up on the homepage says so, by the page's path, so the two pages can be told apart in HubSpot.
   const h=live(HOME+'?utm_campaign=z&other=1');
-  h.click(h.jumps[0]);
+  h.click(h.jumps[0]);h.answer();
   await h.submit('b@example.test');
   assert.equal(JSON.parse(h.calls[0].init.body).context.pageUri,'https://www.gotcos.com/?utm_campaign=z#windows-access');
 });
 
 test('while it sends, the button is off and says Sending, and a second press sends nothing',async()=>{
   let answer;const p=live(LIVE,()=>new Promise(f=>{answer=f;}));
-  p.click(p.jumps[0]);
+  p.click(p.jumps[0]);p.answer();
   assert.equal(p.part('submit').textContent,'Unlock the download');
   const first=p.submit('a@example.test');
   assert.deepEqual([p.part('submit').disabled,p.part('submit').textContent,p.part('email').readOnly],[true,'Sending',true]);
   p.submit('a@example.test'); // not awaited: a second request would wait here for good
   assert.deepEqual([p.calls.length,p.locked()],[1,LOCKED]);
+  p.click(p.heading(3).up.querySelector('[data-wx-back]'));
+  assert.equal(p.page(),'3','Back waits until it is sent');
   p.key('Escape');p.doc.sliding=true;
   answer({ok:true});await first;
   assert.deepEqual([p.locked(),p.open(),p.active()===p.jumps[0]],[UNLOCKED,false,true],'closed while sending: it unlocks and leaves the cursor alone');
@@ -249,7 +257,7 @@ test('while it sends, the button is off and says Sending, and a second press sen
 
 test('a refused or unreachable HubSpot does not unlock, says so, and lets the visitor try again',async()=>{
   for(const reply of [()=>({ok:false}),()=>{throw new Error('offline');}]){
-    const p=live(LIVE,reply);p.click(p.jumps[0]);
+    const p=live(LIVE,reply);p.click(p.jumps[0]);p.answer();
     await p.submit('a@example.test');
     assert.deepEqual([p.calls.length,p.locked(),p.part('download').href,p.store],[1,LOCKED,'',{}]);
     assert.equal(p.part('say').textContent,'That did not go through. Check the address and try again.');
@@ -261,7 +269,7 @@ test('a refused or unreachable HubSpot does not unlock, says so, and lets the vi
 test('someone who unlocked before sees the steps at once, on either page',()=>{
   for(const url of [LIVE,HOME]){
     const p=live(url+'#windows-access',undefined,{cos_windows_access:'1'});
-    assert.deepEqual([p.locked(),p.active()===p.part('node'),p.calls.length,p.events],[UNLOCKED,true,0,[]]);
+    assert.deepEqual([p.locked(),p.active()===p.heading(4),p.calls.length,p.events],[UNLOCKED,true,0,[]]);
   }
   assert.deepEqual(live(LIVE,undefined,{cos_windows_access:'0'}).locked(),LOCKED);
 });
@@ -298,24 +306,72 @@ test('Tab and Shift+Tab stay inside, before and after the email',async()=>{
     }
   };
   p.click(p.jumps[0]);
+  p.part('ok').focus();
+  ends(p.part('x'),p.part('summary'));
+  p.answer();
   assert.equal(p.key('Tab').defaultPrevented,false,'in the middle the browser moves the cursor');
-  ends(p.part('x'),p.doc.querySelector('.wx-small').querySelector('a'));
+  ends(p.part('x'),p.part('summary'));
   await p.submit('a@example.test');
-  ends(p.part('x'),p.part('guide'));
+  ends(p.part('x'),p.part('summary'));
   p.key('Escape');
   assert.equal(p.key('Tab').defaultPrevented,false,'closed, Tab belongs to the page');
 });
 
-test('the three steps carry the three addresses, in order, and the second row lights up',async()=>{
+test('one question at a time: a work PC has to say IT agreed, Back goes back, and the answers stay chosen',()=>{
+  const p=live(),seen=()=>[p.page(),p.part('count').textContent,p.part('fill').style.width];
+  p.click(p.jumps[0]);
+  assert.deepEqual(seen(),['1','Question 1 of 3','25%']);
+  p.pick('owner','work');
+  assert.deepEqual([p.page(),p.part('work').hidden,p.active()===p.part('ok')],['1',false,true],'it stops at the note about IT');
+  p.click(p.part('ok'));
+  assert.deepEqual([...seen(),p.active()===p.heading(2)],['2','Question 2 of 3','50%',true]);
+  p.pick('plan','no');
+  assert.deepEqual([...seen(),p.active()===p.part('email'),p.part('noplan').hidden],['3','Question 3 of 3','75%',true,false]);
+  p.click(p.heading(3).up.querySelector('[data-wx-back]'));p.click(p.heading(2).up.querySelector('[data-wx-back]'));
+  assert.deepEqual([p.page(),p.active()===p.heading(1)],['1',true]);
+  assert.deepEqual(['mine','work'].map(v=>p.doc.querySelector('[data-wx-owner="'+v+'"]').getAttribute('aria-pressed')),['false','true']);
+  p.answer();
+  assert.deepEqual([p.part('work').hidden,p.part('noplan').hidden,p.page()],[true,true,'3'],'a changed answer takes its note away');
+  p.click(p.part('x'));p.click(p.jumps[0]);
+  assert.deepEqual([p.page(),p.active()===p.part('email')],['3',true],'closed and opened again, it goes on where it was');
+});
+
+test('the form takes the email only, or all four; with all four the panel asks the name, sends the answers and says so',async()=>{
+  assert.ok(['email',FULL].includes(constant('WINDOWS_FORM_FIELDS')));
+  const q=load(withConstants({...SET,WINDOWS_FORM_FIELDS:'email '}).replace("'email '","'email'"),LIVE);
+  assert.equal(q.part('named').hidden,true);
+  assert.match(q.part('record').textContent,/^We record your email .* Your answers stay in your browser\.$/);
+  const p=load(withConstants({...SET,WINDOWS_FORM_FIELDS:FULL}),LIVE);
+  p.click(p.jumps[0]);p.pick('owner','work');p.click(p.part('ok'));p.pick('plan','no');
+  assert.deepEqual([p.part('named').hidden,p.active()===p.part('first')],[false,true]);
+  assert.match(p.part('record').textContent,/^We record your answers and your email /);
+  p.part('first').value=' Sam ';
+  await p.submit('a@example.test');
+  assert.deepEqual(JSON.parse(p.calls[0].init.body).fields,[{name:'email',value:'a@example.test'},{name:'firstname',value:'Sam'},
+    {name:'windows_pc_owner',value:'work'},{name:'windows_claude_plan',value:'no'}]);
+  const none=load(withConstants({...SET,WINDOWS_FORM_FIELDS:FULL}),LIVE);
+  none.click(none.jumps[0]);none.answer();await none.submit('a@example.test');
+  assert.deepEqual(JSON.parse(none.calls[0].init.body).fields.map(f=>f.name),['email','windows_pc_owner','windows_claude_plan'],'an empty name is not sent');
+});
+
+test('the warnings can be read before the email, and stand above the install steps after it, in one copy',async()=>{
+  const p=live(),care=p.part('care');
+  p.click(p.jumps[0]);
+  assert.ok(care.closest('.wx-foot')&&!care.closest('[hidden]'),'in the fold-out at every question');
+  p.answer();await p.submit('a@example.test');
+  assert.deepEqual([p.doc.querySelectorAll('[data-wx-care]').length,care.closest('.wx-foot'),care.closest('[hidden]')],[1,null,null]);
+  const order=[...p.part('sheet').all()];
+  assert.ok(order.indexOf(care)<order.indexOf(p.part('node')),'before the first button');
+  assert.equal(p.part('summary').textContent,'What works and what does not');
+});
+
+test('the three steps carry the three addresses, in order',async()=>{
   const p=load(source,LIVE);
   assert.deepEqual(['node','download','guide'].map(n=>p.part(n).href),['','','']);
-  const rows=()=>p.doc.querySelectorAll('[data-wx-row]').map(r=>r.className);
-  assert.deepEqual(rows(),['wx-now','wx-later','wx-later','wx-later','wx-later']);
   await p.submit('a@example.test');
   const buttons=p.part('sheet').querySelectorAll('a').filter(a=>a.classList.contains('wx-btn'));
   assert.deepEqual(buttons.map(a=>[a.textContent,a.href]),[['Get the Node.js installer',constant('WINDOWS_NODE_URL')],
     ['Download COS for Windows',constant('WINDOWS_TEST_BUILD_URL')],['Open the tester guide',constant('WINDOWS_GUIDE_URL')]]);
-  assert.deepEqual(rows(),['wx-done','wx-now','','','wx-later']);
   assert.match(constant('WINDOWS_NODE_URL'),/^https:\/\/nodejs\.org\/dist\/v22\.[\d.]+\/node-v22\.[\d.]+-x64\.msi$/);
   assert.ok(guide.includes('href="'+constant('WINDOWS_NODE_URL')+'"'),'the guide and the sign-up name the same installer');
 });
@@ -331,7 +387,7 @@ function files(){
 }
 
 test('both pages load the one script once, by the same number, and the old copy is gone',()=>{
-  const tag='<script src="/assets/windows-access.js?v=4" defer></script>';
+  const tag='<script src="/assets/windows-access.js?v=5" defer></script>';
   for(const [name,text] of Object.entries(PAGES))assert.deepEqual([text.split(tag).length-1,text.split('windows-access.js?').length-1],[1,1],name);
   assert.equal(fs.existsSync(path.join(root,'control/assets/windows-access.js')),false);
   // A browser that kept an older number would run the old script against the new page: no sheet at all.
@@ -343,7 +399,7 @@ test('both pages load the one script once, by the same number, and the old copy 
 test('it is a real dialog: named by its heading, a status line, every button at least 44px tall',()=>{
   const p=live(),sheet=p.part('sheet');
   assert.deepEqual(['role','aria-modal','tabindex'].map(k=>sheet.getAttribute(k)),['dialog','true','-1']);
-  assert.equal(p.doc.querySelector('#'+sheet.getAttribute('aria-labelledby')).textContent,'COS for Windows, in about twenty minutes.');
+  assert.equal(p.doc.querySelector('#'+sheet.getAttribute('aria-labelledby')).textContent,'COS for Windows');
   assert.equal(p.part('say').closest('[role="status"]').tag,'div');
   assert.equal(p.part('x').getAttribute('aria-label'),'Close');
   for(const id of p.part('email').getAttribute('aria-describedby').split(' '))assert.ok(p.doc.querySelector('#'+id),id);
@@ -352,15 +408,17 @@ test('it is a real dialog: named by its heading, a status line, every button at 
   assert.match(CSS,/\.wx-open\{[^}]*height:44px;padding:0 18px;border-radius:10px/);
   assert.match(home,/\.amber-hero \.btn\.primary\{padding:0 18px;height:44px;/,'the homepage button is as tall as the Mac button beside it');
   assert.ok(home.includes('\n.btn{border-radius:10px}'));
-  for(const b of sheet.querySelectorAll('button'))assert.ok(b.matches('.wx-x,.wx-btn'));
+  assert.match(CSS,/\.wx-sheet \.wx-pick button\{[^}]*min-height:60px/);
+  for(const sel of ['wx-back','wx-foot summary'])assert.match(CSS,new RegExp('\\.wx-sheet \\.'+sel+'\\{[^}]*min-height:44px'));
+  for(const b of sheet.querySelectorAll('button'))assert.ok(b.matches('.wx-x,.wx-btn,.wx-back')||b.closest('.wx-pick'));
 });
 
 test('it sits above the menu bar, the page behind stands still, and less motion means no slide',()=>{
   const z=(css,sel)=>Number(css.match(new RegExp(sel+'\\{[^}]*z-index:(\\d+)'))[1]);
   for(const text of [home,page])assert.ok(z(CSS,'\\n\\.wx-scrim')>z(text,'\\.nav')&&z(CSS,'\\n\\.wx-sheet')>z(CSS,'\\n\\.wx-scrim'));
   assert.ok(CSS.includes('\nhtml.wx-on body{overflow:hidden}\n'));
-  assert.ok(CSS.includes('@media (prefers-reduced-motion:reduce){.wx-sheet,.wx-scrim{transition:none!important}}'));
-  assert.ok(CSS.includes('@media (max-width:760px){'),'one column on a phone');
+  assert.ok(CSS.includes('@media (prefers-reduced-motion:reduce){.wx-sheet,.wx-scrim,.wx-sheet .wx-fill{transition:none!important}}'));
+  assert.ok(CSS.includes('@media (max-width:760px){'),'the whole screen on a phone');
 });
 
 test('its names and styles stay its own: every class, id and rule starts with wx-, and no section element',()=>{
@@ -373,24 +431,25 @@ test('its names and styles stay its own: every class, id and rule starts with wx
   for(const [name] of CSS.matchAll(/(?<=\.)wx-[a-z]+/g))assert.ok(used.has(name),name+' is styled and used');
 });
 
-test('what the sheet says: the approved words, no promise to write, no em dash and no arrow',()=>{
+test('what the sheet says: the approved words, the one promise to write that was on the picked design, no em dash and no arrow',()=>{
   const said=words(HTML);
   // The sentences the owner approved for the sign-up on 2026-12-22 stay on it, word for word: what it is, that it has
   // faults, what does not work, what Claude may do, and why a PC with files that must not leak is the wrong PC.
   for(const line of ['This is an early test build of COS for Windows 11 on an Intel or AMD PC.',
     'You get a package file and a step-by-step guide, not an installer.',
-    'Leave your email','Your download is ready','Do the next three in order.','One file, 9.4 MB.',
+    'Your download is ready.','Three steps, in order.','One file, 9.4 MB.',
+    'Today: COS chat in your browser. Meetings, voice, tasks and phone are still Mac only.',
+    'Where should we send new builds?','It is early. We will write when a better Windows build is out.',
     'You chat with COS in your browser, through Claude on your own PC. You need a paid Claude plan.',
     'Expect faults. When we wrote this, it had not been tried with a real Claude account.',
     'Your AI sessions Tasks and routines Meetings Voice Pictures, PDFs and videos Phone access Glasses Notifications Automatic updates',
     'In this build Claude may read files and search the web, and COS does not let it run commands or change files, unless you set','COS_CLAUDE_TRUST_MODE',
     'Something Claude reads on the web can carry hidden instructions that try to make it read a file and send it somewhere. Do not use this build on a PC with files you could not afford to leak.',
     'On a work laptop, ask IT before you install anything.'])assert.ok(said.includes(line),line);
-  // The line under the form is the pet gate's own, with the same link to the privacy policy.
-  const pet=page.match(/id="pet-pack-email-help">([^<]*)(<a href="[^"]*">[^<]*<\/a>)/);
-  assert.equal(HTML.match(/id="wx-small" data-wx-pre>([\s\S]*?)<\/p>/)[1],'We record your email to unlock the download. <a href="/privacy/">Privacy policy</a>');
-  assert.ok(pet[1].startsWith('We record your email to unlock the download.')&&pet[2]==='<a href="/privacy/">Privacy policy</a>');
-  assert.ok(!/we will (write|email)|tester list|tell you about|reach you/i.test(source));
+  // It says it will write, so the line under the form says the email is kept for that too.
+  assert.ok(said.includes('We record your email to unlock the download and to write to you about new Windows builds.'));
+  assert.match(HTML,/id="wx-small">[\s\S]*?<a href="\/privacy\/">Privacy policy<\/a><\/p>/);
+  assert.ok(!/tester list|tell you about|reach you/i.test(source));
   assert.ok(!/https?:/.test(HTML),'no download address in the markup');
   for(const text of [source,...live().jumps.concat(live(HOME).jumps).map(j=>j.textContent)])assert.ok(!/[\u2013\u2014\u2190-\u21ff\u2794-\u27bf]|&(mdash|ndash|[lr]arr);|->/.test(text));
   assert.ok(guide.includes('Claude may read files and search the web. COS does not let it run commands or change files.'));
