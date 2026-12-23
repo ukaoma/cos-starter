@@ -322,37 +322,13 @@ footer .foot-nav{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap
 .pet-builder form[data-download-gate]{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 @media(max-width:720px){.pet-builder{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:390px){.pet-builder-settings{grid-template-columns:1fr}}
-/* Windows test build: the pet pack gate's label, field and button, inside a .verify disclosure */
-.win-access[hidden],.win-access [hidden]{display:none}
-.win-access form{display:grid;gap:8px;min-width:0;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
-.win-access label{font-weight:600;font-size:.89rem}
-.win-access input{width:100%;min-width:0;font:inherit;color:inherit;background:#29150e;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
-.win-access small{color:var(--muted);font-size:.82rem;line-height:1.55}
-.win-access small a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
-.win-access button{font:inherit;cursor:pointer}
-.win-access .btn{min-height:40px;padding:8px 14px;font-size:.88rem;line-height:1.35}
-.win-access button:disabled{opacity:.55;cursor:default}
-.win-access [role=status]:empty{display:none}
-.win-access-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.win-access>.win-access-row{margin-top:14px}
-/* The buttons that jump to the email field, and the field lit up when they land */
+/* The buttons that open the Windows sign-up (/assets/windows-access.js), hidden until it can be used */
 [data-windows-jump][hidden]{display:none}
 .ah-cta .ah-win{height:44px;padding:0 18px;font-size:15px;font-weight:600;color:#fff2e2;border-color:rgba(255,240,224,.55)}
 .ah-cta .ah-win:hover{border-color:#fff2e2}
-.win-access input.win-flash{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,154,69,.35);animation:win-flash 1.5s ease-out 2}
-@keyframes win-flash{0%{box-shadow:0 0 0 0 rgba(242,154,69,.75)}70%{box-shadow:0 0 0 12px rgba(242,154,69,0)}100%{box-shadow:0 0 0 3px rgba(242,154,69,.35)}}
-@media(prefers-reduced-motion:reduce){.win-access input.win-flash{animation:none}}
-/* After the email: three steps in order, each with its own button */
-.win-steps{list-style:none;counter-reset:win;display:grid;gap:16px;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
-.paper .path .win-steps li{counter-increment:win;position:relative;padding-left:36px;font-size:.88rem;line-height:1.55;color:var(--muted)}
-.win-steps li::before{content:counter(win);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;border:1px solid rgba(242,154,69,.5);color:var(--gold);font-size:.78rem;line-height:22px;text-align:center}
-.win-steps strong{color:var(--fg);font-weight:600}
-.win-steps li a.btn{display:flex;width:fit-content;margin-top:8px;text-decoration:none}
 /* The cards are dark inside a light section. An outline button there takes the card's light ink, not the section's dark ink. */
 .paper .path .btn.ghost{color:var(--fg);border-color:rgba(251,238,221,.42)}
 .paper .path .btn.ghost:hover{border-color:var(--gold)}
-/* Open, this fold-out is far taller than the card beside it, so each card keeps its own height */
-.paths:has(#windows-access[open]){align-items:start}
 
 .hero h1{font-size:clamp(2.7rem,5vw,4.6rem);max-width:14ch;line-height:1.04}
 #install{scroll-margin-top:115px}
@@ -361,7 +337,7 @@ footer .foot-nav{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap
 <script src="assets/session-command/pet-cast.js?v=illustrated-1" defer></script>
 <script src="assets/session-command/session-deck.js?v=illustrated-1" defer></script>
 <script src="assets/pet-builder.js?v=provider-picker-2" defer></script>
-<script src="assets/windows-access.js?v=3" defer></script>
+<script src="/assets/windows-access.js?v=4" defer></script>
 <!-- Start of HubSpot Embed Code -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/2474026.js"></script>
 <!-- End of HubSpot Embed Code -->
@@ -2104,26 +2080,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           <p>Best for developers and existing setups. The foreground workflow stays fully supported and unchanged. The npm server does not start on Windows yet. A Windows version is in early testing.</p>
           <div class="cmd"><span class="p">$</span><code>npx --yes @gotcos/glasses-server@latest --setup-transcription --transcription-tier balanced</code></div>
           <div class="actions"><a class="btn ghost" href="https://www.npmjs.com/package/@gotcos/glasses-server" rel="noopener">View on npm</a><a class="btn primary" href="#windows-access" data-windows-jump hidden>Get the Windows test build</a></div>
-          <details class="verify win-access" id="windows-access" hidden>
-            <summary>About the Windows test build</summary>
-            <p>This is an early test build of COS for Windows 11 on an Intel or AMD PC. You chat with COS in your browser, through Claude on your own PC. You need a paid Claude plan.</p>
-            <p>Expect faults. When we wrote this, it had not been tried with a real Claude account. These do not work yet: your AI sessions, tasks, routines, meetings, voice, pictures, PDFs and videos, phone access, glasses, notifications and automatic updates.</p>
-            <p>In this build Claude may read files and search the web, and COS does not let it run commands or change files, unless you set <code>COS_CLAUDE_TRUST_MODE</code>.</p>
-            <p>Something Claude reads on the web can carry hidden instructions that try to make it read a file and send it somewhere. Do not use this build on a PC with files you could not afford to leak.</p>
-            <p>You get a package file and a step-by-step guide, not an installer. Setup takes about 20 minutes. You install Node.js, then copy a few lines into PowerShell. The guide shows each one.</p>
-            <form aria-label="Get the Windows test build" data-windows-gate>
-              <label for="windows-access-email">Email address</label>
-              <input id="windows-access-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="windows-access-email-help">
-              <small id="windows-access-email-help">We record your email to unlock the download. <a href="/privacy/">Privacy policy</a></small>
-              <div class="win-access-row"><button class="btn primary" type="submit">Unlock the download</button></div>
-            </form>
-            <ol class="win-steps" data-windows-links hidden>
-              <li><strong>Install Node.js.</strong> COS runs on it. It also brings npm, the tool that installs COS. Open the installer and keep every choice as it is.<a class="btn ghost" data-windows-node rel="noopener">Get the Node.js installer</a></li>
-              <li><strong>Download COS.</strong> Leave the file in your Downloads folder. Do not open it.<a class="btn primary" data-windows-download>Download the package file</a></li>
-              <li><strong>Follow the guide.</strong> It gives you each line to copy into PowerShell and says what you should see.<a class="btn ghost" data-windows-guide target="_blank" rel="noopener">Open the guide</a></li>
-            </ol>
-            <p role="status" data-windows-status></p>
-          </details>
+          <noscript><p id="windows-access">Turn on JavaScript in your browser to get the Windows test build.</p></noscript>
         </div>
           </div>
         </article>
@@ -3049,11 +3006,11 @@ document.addEventListener('DOMContentLoaded',function(){
     var tiles=arr(grid.querySelectorAll('.tile')),life=stops(grid.querySelector('.t-life .stops'),220);
     var inks=tiles.map(function(t){return arr(t.children);});
     grid.classList.add('bt-pre');inks.forEach(function(c){AN.utils.set(c,{opacity:0});});
-    var inked=false,svgs=[],tl=null;
+    var inked=false;
     function ink(){
       if(inked)return;inked=true;
-      svgs=tiles.map(function(t){return outline(t,grid,'bt-out',20);});var p=drawable(svgs.map(function(x){return x.firstChild;}));
-      tl=AN.createTimeline({defaults:{ease:'inOutQuad'}});
+      var svgs=tiles.map(function(t){return outline(t,grid,'bt-out',20);}),p=drawable(svgs.map(function(x){return x.firstChild;}));
+      var tl=AN.createTimeline({defaults:{ease:'inOutQuad'}});
       tiles.forEach(function(t,i){
         var at=i*110;
         tl.add(p[i],{draw:'0 1',duration:560},at);
@@ -3065,19 +3022,9 @@ document.addEventListener('DOMContentLoaded',function(){
       tl.add(svgs,{opacity:[1,0],duration:260},end);
       tl.call(function(){svgs.forEach(function(x){x.remove();});inks.forEach(function(c){c.forEach(function(e){e.style.opacity='';});});},end+300);
     }
-    // Someone sent straight to the Windows sign-up, by a link or by its button, sees the cards at once.
-    // On a phone the drawing took seconds to finish, and the form sat on a blank card until it did.
-    function showNow(){
-      inked=true;
-      finish(tl);if(tl&&tl.pause)try{tl.pause();}catch(e){}
-      grid.classList.remove('bt-pre');
-      svgs.forEach(function(x){x.remove();});svgs=[];
-      inks.forEach(function(c){c.forEach(function(e){e.style.opacity='';});});
-    }
-    document.addEventListener('cos:windows-access-shown',showNow);
     whenSeen(grid,ink,.2);
     // A grid taller than five screens can never show a fifth of itself, and then its tiles stayed blank:
-    // a phone with the Windows fold-out open, or a short phone screen. The grid reaching the middle of the screen counts too.
+    // a short phone screen, for one. The grid reaching the middle of the screen counts too.
     new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();ink();}});},{rootMargin:'-49% 0px -49% 0px'}).observe(grid);
   })();
 })();
