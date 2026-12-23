@@ -227,6 +227,11 @@ test('a good address posts once, only the address, and then unlocks and is remem
   assert.equal(p.timers.find(t=>t.ms===12000).on,false,'the time limit is cleared');
   p.click(p.part('download'));
   assert.equal(p.events.at(-1),'windows_test_build_download');
+  // A sign-up on the homepage says so, by the page's path, so the two pages can be told apart in HubSpot.
+  const h=live(HOME+'?utm_campaign=z&other=1');
+  h.click(h.jumps[0]);
+  await h.submit('b@example.test');
+  assert.equal(JSON.parse(h.calls[0].init.body).context.pageUri,'https://www.gotcos.com/?utm_campaign=z#windows-access');
 });
 
 test('while it sends, the button is off and says Sending, and a second press sends nothing',async()=>{
@@ -370,20 +375,27 @@ test('its names and styles stay its own: every class, id and rule starts with wx
 
 test('what the sheet says: the approved words, no promise to write, no em dash and no arrow',()=>{
   const said=words(HTML);
-  for(const line of ['This is an early test build. You get a file and a guide that gives you each line to paste. You do not need to know npm or PowerShell.',
-    'Tell us where to reach you','Your download is ready','Do the next three in order.','One file, 9.4 MB.','You need Windows 11 and a paid Claude plan.',
-    'In this build Claude can read files and search the web. COS does not let it run commands or change files. Do not use a PC with files you could not afford to leak. On a work laptop, ask IT first.',
-    'Meetings Voice Tasks and routines Phone access Glasses Pictures, PDFs, videos Automatic updates'])assert.ok(said.includes(line),line);
+  // The sentences the owner approved for the sign-up on 2026-12-22 stay on it, word for word: what it is, that it has
+  // faults, what does not work, what Claude may do, and why a PC with files that must not leak is the wrong PC.
+  for(const line of ['This is an early test build of COS for Windows 11 on an Intel or AMD PC.',
+    'You get a package file and a step-by-step guide, not an installer.',
+    'Leave your email','Your download is ready','Do the next three in order.','One file, 9.4 MB.',
+    'You chat with COS in your browser, through Claude on your own PC. You need a paid Claude plan.',
+    'Expect faults. When we wrote this, it had not been tried with a real Claude account.',
+    'Your AI sessions Tasks and routines Meetings Voice Pictures, PDFs and videos Phone access Glasses Notifications Automatic updates',
+    'In this build Claude may read files and search the web, and COS does not let it run commands or change files, unless you set','COS_CLAUDE_TRUST_MODE',
+    'Something Claude reads on the web can carry hidden instructions that try to make it read a file and send it somewhere. Do not use this build on a PC with files you could not afford to leak.',
+    'On a work laptop, ask IT before you install anything.'])assert.ok(said.includes(line),line);
   // The line under the form is the pet gate's own, with the same link to the privacy policy.
   const pet=page.match(/id="pet-pack-email-help">([^<]*)(<a href="[^"]*">[^<]*<\/a>)/);
   assert.equal(HTML.match(/id="wx-small" data-wx-pre>([\s\S]*?)<\/p>/)[1],'We record your email to unlock the download. <a href="/privacy/">Privacy policy</a>');
   assert.ok(pet[1].startsWith('We record your email to unlock the download.')&&pet[2]==='<a href="/privacy/">Privacy policy</a>');
-  assert.ok(!/we will (write|email)|tester list|tell you about/i.test(source));
+  assert.ok(!/we will (write|email)|tester list|tell you about|reach you/i.test(source));
   assert.ok(!/https?:/.test(HTML),'no download address in the markup');
   for(const text of [source,...live().jumps.concat(live(HOME).jumps).map(j=>j.textContent)])assert.ok(!/[\u2013\u2014\u2190-\u21ff\u2794-\u27bf]|&(mdash|ndash|[lr]arr);|->/.test(text));
   assert.ok(guide.includes('Claude may read files and search the web. COS does not let it run commands or change files.'));
   assert.ok(guide.includes('Do not use this build on a PC with files you could not afford to leak.'));
-  // The sheet leaves the reason to the guide, so the guide has to keep it (release gate, 2026-12-22).
+  // The guide keeps the reason too (release gate, 2026-12-22).
   assert.ok(guide.includes('can carry hidden instructions that try to make it read one of your files and send it somewhere.'));
 });
 

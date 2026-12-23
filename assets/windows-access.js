@@ -24,13 +24,15 @@
   if (local ? !preview : !ready) return;
 
   // Rules inside the sheet carry two classes, so a page's own rules for h2, p, a or li do not reach in.
+  // The close button stays in reach while the sheet scrolls: .wx-bar is the sheet's top space, it sticks, and the button
+  // hangs in it. The sheet has no top padding of its own, so every browser sticks the bar at the same place.
   const CSS = `
 html.wx-on{scrollbar-gutter:stable}
 html.wx-on body{overflow:hidden}
 .wx-scrim{position:fixed;inset:0;z-index:9000;background:rgba(18,8,4,.62);opacity:0;pointer-events:none;touch-action:none;transition:opacity .22s ease}
 .wx-on .wx-scrim{opacity:1;pointer-events:auto}
 .wx-sheet,.wx-sheet *{box-sizing:border-box}
-.wx-sheet{position:fixed;left:50%;bottom:0;z-index:9001;width:min(1060px,100%);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;margin:0;padding:44px clamp(22px,5vw,60px) 40px;color-scheme:light;background:#f3ede1;color:#281b11;border-radius:22px 22px 0 0;box-shadow:0 -24px 80px rgba(10,4,2,.5);font-family:'DM Sans',-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;visibility:hidden;transform:translate(-50%,104%);transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s .34s}
+.wx-sheet{position:fixed;left:50%;bottom:0;z-index:9001;width:min(1060px,100%);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;margin:0;--wx-pad:clamp(22px,5vw,60px);--wx-top:44px;padding:0 var(--wx-pad) 40px;color-scheme:light;background:#f3ede1;color:#281b11;border-radius:22px 22px 0 0;box-shadow:0 -24px 80px rgba(10,4,2,.5);font-family:'DM Sans',-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;visibility:hidden;transform:translate(-50%,104%);transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s .34s}
 .wx-on .wx-sheet{transform:translate(-50%,0);visibility:visible;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
 .wx-sheet [hidden]{display:none!important}
 .wx-sheet h2,.wx-sheet h3,.wx-sheet p,.wx-sheet ol,.wx-sheet ul{margin:0;padding:0}
@@ -39,8 +41,9 @@ html.wx-on body{overflow:hidden}
 .wx-sheet a{color:inherit}
 .wx-sheet button{font:inherit;cursor:pointer}
 .wx-sheet :focus-visible{outline:2px solid #f29a45;outline-offset:2px}
-.wx-sheet .wx-x{position:absolute;top:14px;right:14px;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(40,27,17,.3);background:transparent;color:inherit;opacity:.72;display:grid;place-items:center}
-.wx-sheet .wx-x:hover,.wx-sheet .wx-x:focus-visible{opacity:1}
+.wx-sheet .wx-bar{position:sticky;top:0;height:var(--wx-top);z-index:2;pointer-events:none}
+.wx-sheet .wx-x{position:absolute;top:14px;right:calc(14px - var(--wx-pad));pointer-events:auto;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(40,27,17,.3);background:#f3ede1;color:rgba(40,27,17,.78);display:grid;place-items:center}
+.wx-sheet .wx-x:hover,.wx-sheet .wx-x:focus-visible{color:#281b11;border-color:rgba(40,27,17,.6)}
 .wx-sheet .wx-x svg{width:16px;height:16px}
 .wx-sheet .wx-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:1rem;text-decoration:none;white-space:nowrap}
 .wx-sheet .wx-go{background:#f29a45;color:#2a1206}
@@ -75,7 +78,9 @@ html.wx-on body{overflow:hidden}
 .wx-sheet .wx-side{border-left:1px solid rgba(40,27,17,.16);padding-left:clamp(20px,3vw,36px);padding-top:6px}
 .wx-sheet .wx-side h3{font-size:1.2rem;margin-bottom:8px}
 .wx-sheet .wx-side p,.wx-sheet .wx-side ul{font-size:.95rem;color:rgba(40,27,17,.78)}
-.wx-sheet .wx-side p+h3{margin-top:24px}
+.wx-sheet .wx-side p+p{margin-top:8px}
+.wx-sheet .wx-side p+h3,.wx-sheet .wx-side ul+h3{margin-top:24px}
+.wx-sheet .wx-side code{font-family:'JetBrains Mono','SF Mono',monospace;font-size:.84em;overflow-wrap:anywhere}
 .wx-sheet .wx-side ul{list-style:none;columns:2;column-gap:18px}
 .wx-sheet .wx-side li{padding:3px 0;break-inside:avoid}
 .wx-sheet .wx-care{margin-top:24px;padding-top:18px;border-top:1px solid rgba(40,27,17,.16)}
@@ -83,7 +88,7 @@ html.wx-on body{overflow:hidden}
 .wx-open:hover{border-color:#fff2e2}
 .wx-win{width:15px;height:15px;flex:none}
 @media (max-width:760px){
-.wx-sheet{max-height:94vh;max-height:94dvh;padding:54px 20px 28px;border-radius:18px 18px 0 0}
+.wx-sheet{max-height:94vh;max-height:94dvh;--wx-pad:20px;--wx-top:54px;padding-bottom:28px;border-radius:18px 18px 0 0}
 .wx-sheet .wx-grid{grid-template-columns:1fr}
 .wx-sheet .wx-side{border-left:0;padding-left:0;border-top:1px solid rgba(40,27,17,.16);padding-top:22px}
 .wx-sheet .wx-rows li{grid-template-columns:44px 27px minmax(0,1fr)}
@@ -95,16 +100,16 @@ html.wx-on body{overflow:hidden}
   const HTML = `
 <div class="wx-scrim" data-wx-scrim></div>
 <div class="wx-sheet" role="dialog" aria-modal="true" aria-labelledby="wx-title" tabindex="-1" data-wx-sheet>
-  <button class="wx-x" type="button" aria-label="Close" data-wx-x><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  <div class="wx-bar"><button class="wx-x" type="button" aria-label="Close" data-wx-x><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
   <div class="wx-grid">
     <div>
       <h2 id="wx-title">COS for Windows, in about twenty minutes.</h2>
-      <p class="wx-lede">This is an early test build. You get a file and a guide that gives you each line to paste. You do not need to know npm or PowerShell.</p>
+      <p class="wx-lede">This is an early test build of COS for Windows 11 on an Intel or AMD PC. You get a package file and a step-by-step guide, not an installer. The guide shows each line to copy into PowerShell.</p>
       <ol class="wx-rows">
         <li class="wx-now" data-wx-row>
           <span class="wx-min">Now</span><span class="wx-dot"></span>
           <div class="wx-step">
-            <b data-wx-pre>Tell us where to reach you</b><b data-wx-post hidden>Your download is ready</b>
+            <b data-wx-pre>Leave your email</b><b data-wx-post hidden>Your download is ready</b>
             <form class="wx-form" novalidate data-wx-form data-wx-pre>
               <label class="wx-field"><span>Email address</span><input type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" aria-describedby="wx-say wx-small" data-wx-email></label>
               <button class="wx-btn wx-go" type="submit" data-wx-submit>Unlock the download</button>
@@ -136,12 +141,15 @@ html.wx-on body{overflow:hidden}
     </div>
     <div class="wx-side">
       <h3>What works today</h3>
-      <p>COS chat in your browser, working through Claude on your own PC. You need Windows 11 and a paid Claude plan.</p>
-      <h3>Still Mac only</h3>
-      <ul><li>Meetings</li><li>Voice</li><li>Tasks and routines</li><li>Phone access</li><li>Glasses</li><li>Pictures, PDFs, videos</li><li>Automatic updates</li></ul>
+      <p>You chat with COS in your browser, through Claude on your own PC. You need a paid Claude plan.</p>
+      <p>Expect faults. When we wrote this, it had not been tried with a real Claude account.</p>
+      <h3>Does not work yet</h3>
+      <ul><li>Your AI sessions</li><li>Tasks and routines</li><li>Meetings</li><li>Voice</li><li>Pictures, PDFs and videos</li><li>Phone access</li><li>Glasses</li><li>Notifications</li><li>Automatic updates</li></ul>
       <div class="wx-care">
         <h3>Before you install</h3>
-        <p>In this build Claude can read files and search the web. COS does not let it run commands or change files. Do not use a PC with files you could not afford to leak. On a work laptop, ask IT first.</p>
+        <p>In this build Claude may read files and search the web, and COS does not let it run commands or change files, unless you set <code>COS_CLAUDE_TRUST_MODE</code>.</p>
+        <p>Something Claude reads on the web can carry hidden instructions that try to make it read a file and send it somewhere. Do not use this build on a PC with files you could not afford to leak.</p>
+        <p>On a work laptop, ask IT before you install anything.</p>
       </div>
     </div>
   </div>
@@ -167,7 +175,8 @@ html.wx-on body{overflow:hidden}
       if (flag === 'windows-gate-fail') throw new Error('Preview of a refused email.');
       return;
     }
-    const page = new URL('https://www.gotcos.com/control/#windows-access');
+    // The page the visitor signed up on, so the homepage and /control/ can be told apart in HubSpot. Path only, never the query.
+    const page = new URL('https://www.gotcos.com' + (location.pathname === '/' ? '/' : '/control/') + '#windows-access');
     const query = new URLSearchParams(location.search);
     for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id']) {
       const value = query.get(key);
