@@ -1,13 +1,13 @@
 (() => {
   'use strict';
 
-  // The sign-up for the Windows test build, on every page that loads this file (the homepage and /control/).
+  // The sign-up for the Windows guide, on every page that loads this file (the homepage and /control/).
   // It makes its own dialog and its own styles, so no page carries a copy. Every class and id it adds starts with wx-.
 
-  // The form is "gotcos.com Windows test build" in HubSpot. It is not on any page; only this script posts to it.
+  // The form is still called "gotcos.com Windows test build" in HubSpot, and so is the page name it is sent, so that all
+  // sign-ups stay in one list. It is not on any page; only this script posts to it.
   // While a value still starts with SET_, visitors see no button and nothing can be submitted.
   const WINDOWS_ACCESS_FORM_ID = '21db9e58-19c2-404f-a695-6d7d511cc7c0';
-  const WINDOWS_TEST_BUILD_URL = 'https://github.com/ukaoma/cos-starter/releases/download/windows-test-2026-12-22/glasses-server-7.0.198-dev-52ca16557e60.tgz';
   const WINDOWS_GUIDE_URL = '/control/windows/';
   // The same Node.js installer the guide names in its first step.
   const WINDOWS_NODE_URL = 'https://nodejs.org/dist/v22.24.0/node-v22.24.0-x64.msi';
@@ -17,7 +17,7 @@
   const HASH = '#windows-access';
   const UNLOCKED_KEY = 'cos_windows_access';
 
-  const ready = [WINDOWS_ACCESS_FORM_ID, WINDOWS_TEST_BUILD_URL, WINDOWS_GUIDE_URL]
+  const ready = [WINDOWS_ACCESS_FORM_ID, WINDOWS_GUIDE_URL]
     .every(value => !value.startsWith('SET_'));
   // On a local address the form never posts. ?preview=windows-gate shows it,
   // ?preview=windows-gate-fail shows what a visitor sees when HubSpot does not accept.
@@ -124,7 +124,7 @@ html.wx-on body{overflow:hidden}
   </div>
   <div class="wx-body" data-wx-body>
     <div data-wx-q="1">
-      <p class="wx-lede">This is an early test build of COS for Windows 11 on an Intel or AMD PC. You get a package file and a step-by-step guide, not an installer.</p>
+      <p class="wx-lede">COS on Windows is in early testing. It needs Windows 11 on an Intel or AMD PC. You get a step-by-step guide, not an installer.</p>
       <h3 tabindex="-1">Whose PC is this?</h3>
       <p class="wx-lede">COS reads files on the PC it runs on, so it matters who owns them.</p>
       <div class="wx-pick">
@@ -132,41 +132,40 @@ html.wx-on body{overflow:hidden}
         <button type="button" data-wx-owner="work">My employer's <small>A work laptop</small></button>
       </div>
       <div class="wx-note" data-wx-work hidden>
-        <p>Ask IT before you install anything. In this build Claude can read files and search the web, and a page it reads could try to make it send a file somewhere.</p>
+        <p>Ask IT before you install anything. On Windows Claude can read files and search the web, and a page it reads could try to make it send a file somewhere.</p>
         <button class="wx-btn wx-line" type="button" data-wx-ok>I have the OK, go on</button>
       </div>
     </div>
     <div data-wx-q="2" hidden>
       <h3 tabindex="-1">Do you have a paid Claude plan?</h3>
-      <p class="wx-lede">This build answers through Claude on your own PC. It does not come with a plan.</p>
+      <p class="wx-lede">COS answers through Claude on your own PC. It does not come with a plan.</p>
       <div class="wx-pick">
         <button type="button" data-wx-plan="yes">Yes <small>Pro, Max, Team or Enterprise</small></button>
-        <button type="button" data-wx-plan="no">Not yet <small>You can still get the file</small></button>
+        <button type="button" data-wx-plan="no">Not yet <small>You can still get the guide</small></button>
       </div>
       <button class="wx-back" type="button" data-wx-back>Back</button>
     </div>
     <div data-wx-q="3" hidden>
-      <h3 tabindex="-1">Where should we send new builds?</h3>
-      <p class="wx-lede">It is early. We will write when a better Windows build is out.</p>
+      <h3 tabindex="-1">Where should we write to you?</h3>
+      <p class="wx-lede">It is early. We will write when a better Windows version is out.</p>
       <form class="wx-form" novalidate data-wx-form data-hs-do-not-collect>
         <label class="wx-field" data-wx-named hidden><span>First name</span><input type="text" name="firstname" autocomplete="given-name" maxlength="80" data-wx-first></label>
         <label class="wx-field"><span>Email address</span><input type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" aria-describedby="wx-say wx-small" data-wx-email></label>
-        <button class="wx-btn wx-go" type="submit" data-wx-submit>Unlock the download</button>
+        <button class="wx-btn wx-go" type="submit" data-wx-submit>Get the guide</button>
       </form>
       <div role="status"><p class="wx-say" id="wx-say" data-wx-say></p></div>
-      <p class="wx-small" id="wx-small"><span data-wx-record>We record your email to unlock the download and to write to you about new Windows builds. Your answers stay in your browser.</span> <a href="/privacy/">Privacy policy</a></p>
+      <p class="wx-small" id="wx-small"><span data-wx-record>We record your email to unlock the guide and to write to you about new Windows versions. Your answers stay in your browser.</span> <a href="/privacy/">Privacy policy</a></p>
       <button class="wx-back" type="button" data-wx-back>Back</button>
     </div>
     <div data-wx-q="4" hidden>
-      <h3 tabindex="-1">Your download is ready.</h3>
-      <p class="wx-lede">Three steps, in order. About 20 minutes in all.</p>
+      <h3 tabindex="-1">Your guide is ready.</h3>
+      <p class="wx-lede">Two steps, in order. About 20 minutes in all.</p>
       <p class="wx-say" data-wx-local></p>
       <p class="wx-lede" data-wx-noplan hidden>COS cannot answer until you have a paid Claude plan. The free plan does not work.</p>
       <div data-wx-slot></div>
       <ol class="wx-steps">
         <li><b>Install Node.js</b><p>The free program COS runs on.</p><a class="wx-btn wx-line" rel="noopener" data-wx-node>Get the Node.js installer</a></li>
-        <li><b>Download COS</b><p>One file, 9.4 MB.</p><a class="wx-btn wx-go" data-wx-download>Download COS for Windows</a></li>
-        <li><b>Follow the guide</b><p>It gives you each line to paste into PowerShell.</p><a class="wx-btn wx-line" target="_blank" rel="noopener" data-wx-guide>Open the tester guide</a></li>
+        <li><b>Follow the guide</b><p>It gives you each line to paste into PowerShell. If you have the test build, it shows how to move over.</p><a class="wx-btn wx-go" target="_blank" rel="noopener" data-wx-guide>Open the guide</a></li>
       </ol>
     </div>
   </div>
@@ -181,8 +180,8 @@ html.wx-on body{overflow:hidden}
       <div class="wx-note" data-wx-care>
         <h4>Before you install</h4>
         <p>Expect faults. When we wrote this, it had not been tried with a real Claude account.</p>
-        <p>In this build Claude may read files and search the web, and COS does not let it run commands or change files, unless you set <code>COS_CLAUDE_TRUST_MODE</code>.</p>
-        <p>Something Claude reads on the web can carry hidden instructions that try to make it read a file and send it somewhere. Do not use this build on a PC with files you could not afford to leak.</p>
+        <p>On Windows Claude may read files and search the web, and COS does not let it run commands or change files, unless you set <code>COS_CLAUDE_TRUST_MODE</code>.</p>
+        <p>Something Claude reads on the web can carry hidden instructions that try to make it read a file and send it somewhere. Do not use COS on a PC with files you could not afford to leak.</p>
         <p>On a work laptop, ask IT before you install anything.</p>
       </div>
     </details>
@@ -200,15 +199,15 @@ html.wx-on body{overflow:hidden}
 
   const part = name => overlay.querySelector('[data-wx-' + name + ']');
   const sheet = part('sheet'), form = part('form'), email = part('email'), submit = part('submit'), say = part('say');
-  const node = part('node'), download = part('download'), guide = part('guide'), first = part('first');
+  const node = part('node'), guide = part('guide'), first = part('first');
   const UNLOCK = submit.textContent;
 
   const takes = name => WINDOWS_FORM_FIELDS.split(',').includes(name);
   const answers = { windows_pc_owner: '', windows_claude_plan: '' };
   part('named').hidden = !takes('firstname');
-  if (Object.keys(answers).every(takes)) part('record').textContent = 'We record your answers and your email to unlock the download and to write to you about new Windows builds.';
+  if (Object.keys(answers).every(takes)) part('record').textContent = 'We record your answers and your email to unlock the guide and to write to you about new Windows versions.';
 
-  // One question at a time. 4 is the unlocked page with the three steps.
+  // One question at a time. 4 is the unlocked page with the two steps.
   const pages = [...overlay.querySelectorAll('[data-wx-q]')];
   let at = 1;
   const start = () => at === 3 ? (takes('firstname') ? first : email) : pages[at - 1].querySelector('h3');
@@ -276,11 +275,10 @@ html.wx-on body{overflow:hidden}
 
   // The last page, with the steps. A returning visitor starts here.
   function unlock() {
-    // The panel links to the files only now. Anyone who reads this script can see the addresses.
+    // The panel links to the installer and the guide only now. Anyone who reads this script can see the addresses.
     node.href = WINDOWS_NODE_URL;
-    download.href = preview ? HASH : WINDOWS_TEST_BUILD_URL;
     guide.href = WINDOWS_GUIDE_URL;
-    part('local').textContent = preview ? 'Local preview. Nothing was sent, and the download goes nowhere.' : '';
+    part('local').textContent = preview ? 'Local preview. Nothing was sent.' : '';
     // One copy of the warnings: in the foot for everybody, and above the install steps from here on.
     part('slot').append(part('care'));
     part('summary').textContent = 'What works and what does not';
@@ -327,7 +325,7 @@ html.wx-on body{overflow:hidden}
     // The visitor may have closed the panel while it was sending. Then the cursor stays where they put it.
     if (isOpen()) (sent ? start() : email).focus();
   });
-  if (!preview) download.addEventListener('click', () => { window.gtag?.('event', 'windows_test_build_download'); });
+  if (!preview) guide.addEventListener('click', () => { window.gtag?.('event', 'windows_guide_open'); });
 
   // Opening and closing. The address in the bar says #windows-access while the panel is open, so a reload or a
   // copied link opens it again. replaceState does not scroll the page.
@@ -368,7 +366,7 @@ html.wx-on body{overflow:hidden}
     const link = event.target.closest?.('[data-windows-jump], a[href$="' + HASH + '"]');
     if (!link) return;
     event.preventDefault();
-    if (isOpen()) return; // the preview's download button, which goes nowhere
+    if (isOpen()) return;
     open(link);
     if (!preview) window.gtag?.('event', 'windows_access_jump');
   });

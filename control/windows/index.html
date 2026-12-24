@@ -12,8 +12,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COS on Windows: guide for the test build | GotCOS</title>
-<meta name="description" content="COS is a chat page in your browser that works through Claude on your own PC. This is an early test build for Windows.">
+<title>COS on Windows, in early testing: the guide | GotCOS</title>
+<meta name="description" content="COS is a chat page in your browser that works through Claude on your own PC. COS on Windows is in early testing, so expect faults.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://www.gotcos.com/control/windows/">
 <meta name="theme-color" content="#34140a">
@@ -312,10 +312,10 @@ footer{overflow:hidden}
 
 <main class="cd-page win-guide" id="content">
 <header class="hero wrap" id="top">
-  <h1>COS on Windows: guide for the test build</h1>
-  <p class="lead">COS is a chat page in your browser that works through Claude on your own PC. <strong>This is an early test build for Windows.</strong> When we wrote this guide, it had only run on our test machine. Steps marked "(not yet tried on a PC)" come from reading the code. Steps marked "(works on our test machine, not yet on a person's PC)" ran on a Windows machine with a stand-in for Claude.</p>
+  <h1>COS on Windows, in early testing: the guide</h1>
+  <p class="lead">COS is a chat page in your browser that works through Claude on your own PC. <strong>COS on Windows is in early testing, so expect faults.</strong> When we wrote this guide, it had only run on our test machine. Steps marked "(not yet tried on a PC)" come from reading the code. Steps marked "(works on our test machine, not yet on a person's PC)" ran on a Windows machine with a stand-in for Claude.</p>
   <p class="lead">If your company manages this PC, ask your IT team before you install anything.</p>
-  <p class="lead">Claude reads files on this PC and things on the web for you. Something it reads on the web can carry hidden instructions that try to make it read one of your files and send it somewhere. Do not use this build on a PC with files you could not afford to leak.</p>
+  <p class="lead">Claude reads files on this PC and things on the web for you. Something it reads on the web can carry hidden instructions that try to make it read one of your files and send it somewhere. Do not use COS on a PC with files you could not afford to leak.</p>
 </header>
 
 <section class="wrap chapter light" id="what-you-need">
@@ -323,7 +323,6 @@ footer{overflow:hidden}
   <div class="sub"><ul>
     <li>Windows 11 on a normal Intel or AMD PC, and about 20 minutes.</li>
     <li>A paid Claude plan (Pro, Max, Team or Enterprise). The free plan does not work.</li>
-    <li>The file you downloaded, <code>glasses-server-7.0.198-dev-52ca16557e60.tgz</code>. It must be in your Downloads folder, under exactly this name. Do not open or unpack it.</li>
   </ul></div>
 </section>
 
@@ -353,12 +352,12 @@ footer{overflow:hidden}
       <div class="cmd"><code>&amp; "$env:USERPROFILE\.local\bin\claude.exe" auth login</code><button type="button">Copy</button></div>
     </li>
     <li>
-      <p><strong>Install COS.</strong> The first line makes a folder for COS, called <code>cos-app</code>, in your user folder. The second line installs COS into it and takes about a minute. (works on our test machine, not yet on a person's PC)</p>
+      <p><strong>Install COS.</strong> The first line makes a folder for COS, called <code>cos-app</code>, in your user folder. The second line installs COS into it and takes about a minute. (works on our test machine from a file; installing it from npm is not yet tried on a PC)</p>
       <div class="cmd"><code>mkdir "$env:USERPROFILE\cos-app"; cd "$env:USERPROFILE\cos-app"; Set-Content package.json '{"private":true}'</code><button type="button">Copy</button></div>
-      <div class="cmd"><code>npm.cmd install "$env:USERPROFILE\Downloads\glasses-server-7.0.198-dev-52ca16557e60.tgz"</code><button type="button">Copy</button></div>
+      <div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@latest"</code><button type="button">Copy</button></div>
     </li>
   </ol>
-  <p>It worked when you see "added" and a number of packages. Type <code>npm.cmd</code>, not <code>npm</code>. Windows often blocks the short form.</p>
+  <p>It worked when you see "added" and a number of packages. Type <code>npm.cmd</code>, not <code>npm</code>, because Windows often blocks the short form. For the same reason, type <code>npx.cmd</code> in PowerShell where another page says <code>npx</code>.</p>
 </section>
 
 <section class="wrap chapter light" id="start-and-open">
@@ -369,13 +368,13 @@ footer{overflow:hidden}
       <div class="cmd"><code>&amp; "$env:USERPROFILE\cos-app\node_modules\.bin\glasses-server.cmd"</code><button type="button">Copy</button></div>
     </li>
     <li>
-      <p>Yellow warnings are normal. The first start also downloads one 26 MB file.</p>
+      <p>Yellow warnings are normal.</p>
     </li>
     <li>
       <p>If Windows asks whether Node.js may use the network, choose Cancel. COS does not need it. (not yet tried on a PC)</p>
     </li>
     <li>
-      <p>After about 20 seconds the window says <strong>COS is running</strong> and shows a link. Hold Ctrl and click it, or copy it into Edge or Chrome. It works once, for 2 minutes. (works on our test machine, not yet on a person's PC)</p>
+      <p>After about 20 seconds the window says <strong>COS is running</strong> and shows a link. Hold Ctrl and click it, or copy it into Edge or Chrome. It works once, for 2 minutes. Above the link, the window says that COS on Windows is in early testing. (works on our test machine, not yet on a person's PC)</p>
     </li>
     <li>
       <p><strong>Check what Claude may do.</strong> Below the link, the window says: <strong>Claude may read files and search the web. COS does not let it run commands or change files.</strong> If it says that Claude may run commands, press Ctrl+C and see "If something goes wrong". (works on our test machine, not yet on a person's PC)</p>
@@ -430,7 +429,7 @@ footer{overflow:hidden}
   <h2>If something goes wrong</h2>
   <div class="sub"><ul>
     <li><strong>"npm.cmd is not recognized":</strong> close PowerShell, open it again and repeat the line.</li>
-    <li><strong>The install says "no such file" or "ENOENT":</strong> look in your Downloads folder. The file must be there, and its name must be exactly <code>glasses-server-7.0.198-dev-52ca16557e60.tgz</code>. A second download often gets "(1)" in its name.</li>
+    <li><strong>The install says that a version was not found:</strong> check that you copied the whole line, with both quote marks.</li>
     <li><strong>"glasses-server.cmd is not recognized":</strong> the install did not finish. Run both install lines again, then the start line. If the first one says that the folder already exists, that is fine.</li>
     <li><strong>The window says that Claude may run commands and change files:</strong> someone set <code>COS_CLAUDE_TRUST_MODE</code> on this PC. Stop COS, close PowerShell, open it again and start COS. If it still says so, do not use COS, and write to us.</li>
     <li><strong>The link is too old, or you are signed out:</strong> stop COS, start it again, open the new link.</li>
@@ -441,6 +440,32 @@ footer{overflow:hidden}
 <section class="wrap chapter light" id="stop">
   <h2>Stop</h2>
   <p>Click the PowerShell window and press Ctrl+C once. It says "Stopping COS" and, within 10 seconds, "COS has stopped." If it then asks "Terminate batch job (Y/N)?", type <code>Y</code> and press Enter. If it says that COS did not stop cleanly, please tell us. (works on our test machine, not yet on a person's PC)</p>
+</section>
+
+<section class="wrap chapter light" id="update-cos-later">
+<h2>Update COS later</h2>
+<p>COS does not update itself on Windows. To update, stop it and run these two lines. Then start it again. (not yet tried on a PC)</p>
+<div class="cmd"><code>cd "$env:USERPROFILE\cos-app"</code><button type="button">Copy</button></div>
+<div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@latest"</code><button type="button">Copy</button></div>
+</section>
+
+<section class="wrap chapter light" id="move-over-from-the-test-build">
+<h2>Move over from the test build</h2>
+<p>Only for those who installed the test build from a file in Downloads. (not yet tried on a PC)</p>
+<ol class="steps">
+<li>
+<p><strong>Stop COS.</strong> Click the PowerShell window and press Ctrl+C.</p>
+</li>
+<li>
+<p><strong>Run these two lines.</strong> They replace the test build in the same folder.</p>
+<div class="cmd"><code>cd "$env:USERPROFILE\cos-app"</code><button type="button">Copy</button></div>
+<div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@latest"</code><button type="button">Copy</button></div>
+</li>
+<li>
+<p><strong>Start COS</strong> with the same line as before.</p>
+</li>
+</ol>
+<p>Your chats and settings are in another folder, <code>.cos-glasses</code>, so they should stay. You can delete the old file in Downloads.</p>
 </section>
 
 <section class="wrap chapter light" id="remove-it-completely">
