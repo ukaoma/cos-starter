@@ -37,7 +37,7 @@
 <script>document.documentElement.className+=' js';</script>
 <!--
   gotcos.com/control/docs · COS Control user guide for Mac.
-  Covers COS Control 0.5.497 (build 552) · server @gotcos/glasses-server 7.0.198.
+  Covers COS Control 0.5.504 (build 559) · server @gotcos/glasses-server 7.0.204.
   Source material includes the Control and server release notes, the app interface, What's New
   and copy already published on /control, /docs and /wizard.
   Recent release notes mirror the shipped facts documented in /docs.
@@ -61,7 +61,7 @@
     "name": "COS Control",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later, Apple Silicon",
-    "softwareVersion": "0.5.497",
+    "softwareVersion": "0.5.504",
     "url": "https://www.gotcos.com/control/"
   }
 }
@@ -505,7 +505,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 <aside class="docs-side" aria-label="Guide contents">
   <div class="sb-head">
     <span class="sb-title">Mac user guide</span>
-    <span class="sb-ver">Control 0.5.497</span>
+    <span class="sb-ver">Control 0.5.504</span>
   </div>
   <nav class="sb-nav" aria-label="Chapters">
     <a href="#top">Start</a>
@@ -535,8 +535,8 @@ p a.btn,.lead a.btn{text-decoration:none}
   <h1>COS Control, <span class="it goldt">from first run to fixes.</span></h1>
   <p class="lead">COS Control is the Mac companion for COS. It runs the COS server for you, puts your Claude, Codex and Cursor sessions in one place, dictates into any app, records Mac meetings and tracks Work. This guide covers every view and setting in the current release, and what to do when something looks stuck.</p>
   <div class="badges">
-    <span class="chip">Control <b>0.5.497</b> · build 552</span>
-    <span class="chip">Server <b>7.0.198</b></span>
+    <span class="chip">Control <b>0.5.504</b> · build 559</span>
+    <span class="chip">Server <b>7.0.204</b></span>
     <span class="chip">macOS 14+</span>
     <span class="chip">Apple silicon</span>
   </div>
@@ -544,6 +544,7 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="whatsnew" aria-labelledby="wn-h">
     <h2 id="wn-h">What&rsquo;s new</h2>
     <ul class="wn-list">
+      <li><a href="#release-504"><b>0.5.504 / server 7.0.204</b><span>Today is sorted into Now, Next and Later. Photos, videos and PDFs go in one question. You can choose how COS names voices in new glasses recordings.</span></a></li>
       <li><a href="#release-497"><b>0.5.497 / server 7.0.198</b><span>Check Background Worker availability in Sessions, return to the page you came from with Back and review the shared Coordination log in Work.</span></a></li>
       <li><a href="#release-476"><b>0.5.476 / server 7.0.182</b><span>The Even Dashboard Sessions widget can read from your own Mac with server 7.0.182, and Jedi Miles Windu has new Vaapad combat poses.</span></a></li>
       <li><a href="#release-474"><b>0.5.474 / server 7.0.181</b><span>Make your own COS the Even AI agent with Hey Even, set it up from Settings on the Mac or in Control Web, and build Routines step by step. Meeting chat works while you record.</span></a></li>
@@ -749,6 +750,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <li>A new install starts with both on. An updated install keeps its settings until you turn Hey Even on here.</li>
     <li><strong>Check again</strong> asks the server for a fresh answer. If the server is older, the card says to update COS on this Mac and still shows the steps.</li>
   </ul>
+  <p>With server 7.0.204, answers are about four short lines. Say &ldquo;Say more&rdquo; right after, within 10 minutes, for the rest.</p>
   <p>The full setup, the blue lantern test and what Hey Even reads are in the <a href="/docs/#hey-even">glasses guide</a>.</p>
   </div>
 
@@ -772,15 +774,14 @@ p a.btn,.lead a.btn{text-decoration:none}
         <thead><tr><th>Pill</th><th>When it shows</th><th>Click it to</th></tr></thead>
         <tbody>
           <tr><td data-label="Pill"><strong>REC</strong></td><td data-label="When it shows">While a meeting records on this Mac or on your glasses. It comes first, with a count when more than one records.</td><td data-label="Click it to">Open the live meeting.</td></tr>
-          <tr><td data-label="Pill"><strong>RUNNING</strong></td><td data-label="When it shows">Always, with the number of sessions at work.</td><td data-label="Click it to">Open the list of live sessions.</td></tr>
-          <tr><td data-label="Pill"><strong>DONE</strong></td><td data-label="When it shows">While a finished session is listed.</td><td data-label="Click it to">Open the finished sessions.</td></tr>
+          <tr><td data-label="Pill"><strong>RUNNING</strong></td><td data-label="When it shows">Always, with the number of sessions at work.</td><td data-label="Click it to">Open one list of your sessions, with the finished ones in it.</td></tr>
           <tr><td data-label="Pill"><strong>WAITING</strong></td><td data-label="When it shows">Only while a session waits on you, for a permission, a question or a plan approval.</td><td data-label="Click it to">Jump to it in its app. With several waiting, open the list.</td></tr>
           <tr><td data-label="Pill"><strong>DICTATIONS</strong></td><td data-label="When it shows">Once you have dictated anything. It never shows a count.</td><td data-label="Click it to">See your latest 10 dictations, copy one or fix a word.</td></tr>
         </tbody>
       </table>
     </div>
     <ul>
-      <li><strong>The list</strong> groups sessions under RUNNING, WAITING ON YOU and IDLE. Each row has <strong>Open in platform</strong>, a button that opens the session view in COS Control, a paperplane to message the session, and × to drop it from the list.</li>
+      <li><strong>The list</strong> groups sessions under RUNNING, WAITING ON YOU, DONE and IDLE. <strong>Close all</strong> clears the finished ones. A finished session that is still open goes to its own app when you click it, or opens in COS Control if COS runs it. You can message many of them from their row. Each row has <strong>Open in platform</strong>, a button that opens the session view in COS Control, a paperplane to message the session, and × to drop it from the list.</li>
       <li><strong>Message a session</strong>: the paperplane opens a card that names the session. Type and press Return to send it into the real thread; Option-Return starts a new line and Escape closes. A busy session queues the message, and the card lists what is queued with <strong>Edit</strong> and ×.</li>
       <li><strong>The figure</strong>: click it to open the focused session in its app, double-click it for the session list, right-click it for <strong>Full motion</strong>, <strong>Calm motion</strong>, <strong>No motion</strong>, <strong>Hide pet</strong>, <strong>Settings…</strong> and <strong>Setup guide…</strong>.</li>
       <li><strong>Move the pet</strong> by dragging the figure or the line under it. Since 0.5.352 this works on macOS 27.2, and a pet dropped partly off a screen moves back inside it.</li>
@@ -835,6 +836,8 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Today summary</h3>
     <p>New installs start with Today home on. On a Mac that had COS Control before, turn it on under Settings, General, Activity home. The separate <strong>Write the Today summary with a model</strong> switch stays off until you enable it. It uses Sonnet and shows the same server-written summary as Control Web. <strong>Summaries per day</strong> allows 1 to 100, default 100, and shows how many were used today. A server environment setting can lock the switch.</p>
     <p><strong>Refresh</strong> rereads Today&rsquo;s sources before asking for a summary and shows its countdown when throttled. An unread source is not reported as zero. A failed ask keeps the last summary; without one, Today uses its local headline. Recording, the daily cap and the failure pause still hold. After a recovered connection, one summary can start immediately within the reconnect spacing limit.</p>
+    <p><strong>Now, Next and Later.</strong> Since 0.5.504, Today has three parts. Now holds what needs your answer and what is running. Next holds your next meetings. Later holds what can wait, such as voices to name. The Activity cards are folded at the bottom. Click anywhere on a running session to open it. With server 7.0.204, Today in Control Web has the same three parts.</p>
+    <p><strong>One at a time</strong> is in Control Web with server 7.0.204. Say you have 15, 30 or 50 minutes. COS shows one task, why it was picked and a first draft that you can edit, copy or ask to change. Answer Done, Not today or Set a date, and the next task comes. Only Done changes your task list. It is off until you turn it on in Control Web, in Settings, General. Your task and the notes from its linked meeting go to Claude to write the draft, up to 40 drafts a day. None starts while a meeting records, and COS never sends a draft.</p>
   </div>
 
   <div class="sub" id="view-messages">
@@ -842,11 +845,13 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p>Every turn your glasses took, with the answer and any photo you were looking at. <strong>Message view</strong> switches between <strong>Recent</strong> and <strong>Archive</strong>, which lists every older day the server has stored. Search covers both; the <strong>Meaning</strong> switch searches by meaning and uses your Claude usage, up to 25 searches a day. Open a turn to <strong>Copy turn</strong>, or <strong>Copy + images</strong> to bring its pictures along. <strong>Copy handoff</strong> copies a text handoff of recent messages. COS answers written for the lens can show inline numbered lists on separate lines in the Markdown reader and Drop it chat. Only whitespace changes; existing Markdown structure stays intact, and Copy keeps the stored answer. A <strong>ROUTINE</strong> or <strong>TASK</strong> label marks a run your Mac started, such as the morning brief.</p>
     <p><strong>Drop it</strong> (since 0.5.371, off until you turn it on in Settings, Work and agents, Work chat; needs COS server 6.99.12 or newer) pins a COS chat above Recent. Type in its box: <strong>Ask</strong> (Return) gets an answer, <strong>Drop</strong> (Option-Return) files a thought, an ask or a reminder and replies with where it went, with <strong>Undo</strong> and <strong>Move</strong>. Attach up to five photos, videos, PDFs or documents with <strong>Add</strong>, paste or drag and drop. <strong>History</strong> lists everything you dropped. Since 0.5.373, reminders and follow-ups on your drops reach your Mac as notifications, and Settings, Work and agents, COS reaching out decides what may interrupt. See <a href="#release-371">Control 0.5.371</a> and <a href="#release-373">0.5.373</a>.</p>
     <p>On Mac, use <strong>Attach files</strong> in the COS chat or a reply to choose an existing file. In Control Web, use the paperclip in the composer to choose files from your device.</p>
+    <p>With server 7.0.204, photos, videos and PDFs can go in one question: up to 5 files from the Mac, up to 10 in Control Web. One or two videos then fit beside your other files. From the Mac or Control Web, a video can be up to 100 MB and 20 minutes long. A line on the answer says what was cut, such as &ldquo;Used 13 of 16 frames from clip.mov to fit 4 files.&rdquo; Photos and videos need ffmpeg on the Mac, and PDFs need poppler. Cursor cannot see pictures or video yet, so it answers without them.</p>
+    <p>When a question cannot start, COS Control usually says why and keeps your words and files. Three failed starts in a row within 15 minutes pause new ones for 15 minutes. A file COS cannot take does not count.</p>
   </div>
 
   <div class="sub" id="cos-conversation">
     <h3>A continuing COS conversation</h3>
-    <p>With <strong>Drop it</strong> on, Ask continues a bounded COS thread. When it reaches its context limit, COS carries a short mechanical summary into a fresh session. The same saved history opens on Mac and Control Web with day markers, older entries and whole-answer expansion. It opens at the latest entries; scroll back to pause following, then use <strong>Jump to latest</strong> to catch up. New chats here stay in the COS thread, apart from numbered Messages. A failed or interrupted turn offers an explicit retry. If only the start of an old answer was kept, COS says so. Drop it stays off until you enable it. Messages leads with the question, a short answer preview and quieter model and attachment details.</p>
+    <p>With <strong>Drop it</strong> on, Ask continues a bounded COS thread. When it reaches its context limit, COS carries a short mechanical summary into a fresh session. The same saved history opens on Mac and Control Web with day markers, older entries and whole-answer expansion. It opens at the latest entries; scroll back to pause following, then use <strong>Jump to latest</strong> to catch up. New chats here stay in the COS thread, apart from numbered Messages. A failed or interrupted turn offers an explicit retry. If only the start of an old answer was kept, COS says so. Since 0.5.504 each finished answer has <strong>Copy</strong>, which takes the whole answer, and you can drag to select across paragraphs. Where a list, a table or a heading would stop the drag, choose <strong>Select text</strong> first. Drop it stays off until you enable it. Messages leads with the question, a short answer preview and quieter model and attachment details.</p>
     <p><strong>Plan for Work</strong> lets Ask propose assignments for an existing task. Review the proposal and add it to Work; this does not start an agent or create a session. <strong>Send</strong> in Work is the execution step.</p>
   </div>
 
@@ -871,7 +876,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Prepare before the call</h3>
     <p><strong>Prep me</strong> opens a draft on Mac and COS Control Web. Add notes and up to 10 files, then press <strong>Prep</strong>. With no notes, Prep uses the default brief. Keep replying to steer the preparation; your ordinary Ask draft stays separate.</p>
     <p>When the call starts, choose <strong>Add prep to this meeting</strong> and check the title, date and context preview. This adds a frozen copy of your prep notes and ready files to that specific live recording, where Live Ask and saved review can use them. COS does not attach prep automatically by matching titles or times. Later draft edits need another explicit add. Files without readable text remain in the draft but add no text to the prompt.</p>
-    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.198</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
+    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.204</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
   </div>
 
   <div class="sub" id="view-memories">
@@ -903,7 +908,7 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="sec-head">
     <h2><span class="num">5.</span> Dictation</h2>
     <p class="ch-sub">Hold a key, talk, and the text lands where you were typing.</p>
-    <p class="lead">Dictation runs on this Mac with your COS dictionary, never the cloud. Glasses are optional. Dictation uses your microphone. <a href="#recording">Mac meeting recordings</a> have their own microphone setting.</p>
+    <p class="lead">Dictation is turned into text on this Mac with your COS dictionary. If you turn on AI polish, that text goes to Claude. Glasses are optional. Dictation uses your microphone. <a href="#recording">Mac meeting recordings</a> have their own microphone setting.</p>
   </div>
 
   <div class="sub" id="dictation-on">
@@ -1101,17 +1106,29 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="sub" id="record-end">
     <h3>End and save</h3>
     <ul>
-      <li>Choose <strong>Stop and save</strong>. The panel shows Saving, then Saved, usually within about five seconds. Audio stays on this Mac until the saved meeting is verified, then the meeting opens in Meetings. Saved Mac recordings appear in Meetings with server 6.73.14 or newer.</li>
+      <li>Choose <strong>Stop and save</strong>. The panel shows Saving, then Saved, usually within about five seconds. Once the save is verified, the meeting opens in Meetings. COS Control keeps its own copy of the audio in <code>~/cos-data/mac-recordings</code>, also after the save, and does not delete it by itself. Saved Mac recordings appear in Meetings with server 6.73.14 or newer.</li>
       <li>A Live now row that has been quiet for two minutes shows <strong>No audio for</strong> the time. A glasses meeting there offers <strong>End and save</strong>, confirmed first. A stopped Mac capture still uploading shows <strong>Finish saving</strong>.</li>
       <li>If COS misses a beat right after Stop, Control tries again quietly for about a minute and a quarter. After 20 seconds it offers Keep audio for later and Retry saving retained audio. If delivery then pauses on an error, the panel says Not saved yet and the audio is kept. <strong>Retry saving retained audio</strong> does not restart recording; <strong>Keep audio for later</strong> leaves it on the Mac.</li>
-      <li>A recording that never saved appears under <strong>Unsaved recordings</strong> with <strong>Recover</strong>, <strong>Recover all</strong> and <strong>Save</strong>. Reopening COS Control never resumes a capture.</li>
+      <li>A recording that never saved appears under <strong>Unsaved recordings</strong> with <strong>Recover</strong>, <strong>Recover all</strong> and <strong>Save</strong>. Reopening COS Control never resumes a capture. Since 0.5.504, if a Mac recording was never saved, the pet says so for 12 seconds when COS Control starts. With Today home on, a line at the top of Today says it too, until the recording is saved or you close the line.</li>
       <li>A retained Mac recording shows Recover with its title and chunk count. Before offering it, Control asks the server whether it already saved that recording, and hides the row if it did. When Recover is grayed out, a line under it says why.</li>
+      <li>If the server saved a meeting without all the audio of this Mac, its row says so. That audio stays on this Mac, and the row has no Recover button.</li>
+      <li>With server 7.0.204, audio from your glasses that reaches your Mac after its meeting was saved has a row marked <strong>Kept on your Mac</strong>, if COS cannot find it in that meeting. It is not turned into text and not added to the meeting. COS does not delete it by itself, and the row has no Recover button.</li>
     </ul>
     <h4>Limits</h4>
     <ul>
       <li>A Mac recording stops at two hours. Everything up to then is kept and saves as usual; start a new recording if the meeting is still going.</li>
       <li>It also stops when the Mac sleeps or the user session changes, after 15 seconds with no audio arriving, or when less than 512 MB of disk is free. If nothing is stored for 30 seconds while it records, the panel says when it stopped and Control tries once to restart the capture. If that does not help, one notification says so, and Stop and save keeps everything up to then.</li>
     </ul>
+  </div>
+  <div class="sub" id="voice-identity">
+    <h3>Voice identity for glasses recordings</h3>
+    <p>With server 7.0.204 you can choose how COS names voices in the glasses recordings you start from then on. It is in Settings, Meetings, and on a button in Meetings.</p>
+    <ul>
+      <li><strong>Standard</strong> names every voice it recognizes, weaker matches too. It is the choice until you pick another.</li>
+      <li><strong>High-confidence only</strong> names a voice when the match is strong.</li>
+      <li><strong>Anonymous / video</strong> names nobody.</li>
+    </ul>
+    <p>Choose the one in use to keep it, even if a later version changes the default. Mac recordings always use High-confidence only, and iPhone microphone recordings are always anonymous. On a new install, <strong>Voice setup</strong> downloads the voice model once, about 26 MB. Then <a href="/docs/#meetings">save your own voice on the glasses</a>.</p>
   </div>
   <div class="sub" id="record-voices">
     <h3>Speaker ID on Mac recordings</h3>
@@ -1262,7 +1279,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h2 id="worker-heading"><span class="num">8A.</span> Background Worker</h2>
     <p class="ch-sub">Start on your Mac. Check the result from your phone.</p>
     <p class="lead">Manage a Mac task in <strong>Sessions, Workers</strong>. Your request, steps, questions and answer stay together. You can leave the view and return while the task runs.</p>
-    <p class="note"><strong>Install on the Mac first.</strong> Control 0.5.497 offers Background Worker 1.0.9 as a separate, optional download on compatible Macs. <a href="#worker-help">What to do if Install is missing</a>.</p>
+    <p class="note"><strong>Install on the Mac first.</strong> Control 0.5.504 offers Background Worker 1.0.9 as a separate, optional download on compatible Macs. <a href="#worker-help">What to do if Install is missing</a>.</p>
     <p class="worker-links"><a href="#worker-setup">First task</a><a href="#worker-steer">Steer or stop</a><a href="#worker-voice">Voice</a><a href="#worker-phone">iPhone setup</a><a href="#worker-replay">Replay</a><a href="#worker-examples">Examples</a><a href="#worker-help">Fix a problem</a></p>
   </div>
 
@@ -1395,7 +1412,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 
   <div class="sub" id="meeting-assistant">
     <h3>Meeting assistant</h3>
-    <p>The <strong>Model</strong> used only when you ask during a meeting. Sonnet is the default for fresh settings; other chats keep their own models. <strong>Refresh models</strong> rereads what your AI offers. <strong>Home city</strong> is used only when a fact check needs a starting point: city and state, no street address. Leave it blank to use your phone's area.</p>
+    <p>The <strong>Model</strong> used only when you ask during a meeting. Sonnet is the default for fresh settings; other chats keep their own models. <strong>Refresh models</strong> rereads what your AI offers. <strong>Home city</strong> is where fact checks start: city and state, no street address. Leave it blank to use your phone's area.</p>
   </div>
 </section>
 
@@ -1422,7 +1439,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     </div>
     <div class="card">
       <h3>Safe restarts</h3>
-      <p><strong>Restart</strong>, <strong>Stop</strong> and <strong>Start</strong> sit under the status card. Restart and Update Server are off while a job or recording is active, or while a running server does not answer, and the card says why. Repair server in Settings brings an unresponsive server back. <strong>Background jobs</strong> (on by default) keeps replies running when the phone closes; it changes only once active work is done.</p>
+      <p><strong>Restart</strong>, <strong>Stop</strong> and <strong>Start</strong> sit under the status card. Restart and Update Server are off while a job or recording is active, or while a running server does not answer, and the card says why. Repair server in Settings brings an unresponsive server back. Since 0.5.504, if work starts just as you press, it is not cut off. Stop leaves COS on and says so. Restart and a server update wait up to 90 seconds and refuse new questions and recordings in that time. If the work still runs then, COS opens again, or a message says what to do. <strong>Background jobs</strong> (on by default) keeps replies running when the phone closes; it changes only once active work is done.</p>
     </div>
   </div>
 
@@ -1489,12 +1506,13 @@ p a.btn,.lead a.btn{text-decoration:none}
       <li><strong>What's New in COS Control</strong> opens with a summary and what changed. Choose <strong>Download and install</strong>, or Cancel. Return never installs.</li>
       <li>COS downloads, showing the megabytes and the time left, then checks the file's SHA-256 and the app's signature. It quits and reopens by itself, usually within a minute. The glasses server keeps running. After an update, What's New opens once on its own.</li>
     </ol>
-    <p>An update waits until a meeting and any video upload finish. If it cannot be installed, nothing changes and the banner says why, with <strong>Try again</strong>. Since 0.5.320, COS Control quits, installs and reopens by itself. If something holds it open for 75 seconds, the window says why nothing was installed instead of staying on Installing. The previous copy is kept outside Applications, at <code>~/Library/Application&nbsp;Support/COS&nbsp;Control/updates/previous/</code>, so macOS does not register it as your login app. There is no restore button for it in the app.</p>
+    <p>Before you install 0.5.504, finish recordings, uploads and running jobs yourself. COS Control checks for them only from the next update on. From then on, an update waits while a meeting or a Mac recording runs, while a Mac recording is sent or saved, while a video uploads, and while the server names other work. The download stays ready as <strong>Finish installing</strong>. If COS Control cannot tell whether work is running, it refuses the first time and asks &ldquo;Update now?&rdquo; the second time. If an update cannot be installed, nothing changes and the banner says why, with <strong>Try again</strong>. Since 0.5.320, COS Control quits, installs and reopens by itself. If something holds it open for 75 seconds, the window says why nothing was installed instead of staying on Installing. The previous copy is kept outside Applications, at <code>~/Library/Application&nbsp;Support/COS&nbsp;Control/updates/previous/</code>, so macOS does not register it as your login app. There is no restore button for it in the app.</p>
     <p><strong>Updating by hand:</strong> quit the old Control, replace <code>/Applications/COS&nbsp;Control.app</code>, then open that installed copy. Updating Control does not restart the server.</p>
   </div>
   <div class="sub" id="server-updates">
     <h3>Updating the server</h3>
-    <p><strong>Update Server</strong> downloads the new release and verifies it, stages it as a new generation and switches to it. It then waits for health and a real query on at least one installed AI provider. If that proof fails, it restores the previous generation and tells you. Update Server will not move a Mac backward: if this Mac already runs a newer server than the latest release, it stops before anything is staged and says so. <strong>Roll back server</strong>, in Settings, System and updates, Advanced, goes back to a retained earlier generation (up to two are kept) and verifies it. In Settings it asks first.</p>
+    <p><strong>Before the update to 7.0.204:</strong> stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</p>
+    <p><strong>Update Server</strong> downloads the new release and verifies it, stages it as a new generation and switches to it. It then waits for health and a real query on at least one installed AI provider. If that proof fails, it restores the previous generation and tells you. Update Server will not move a Mac backward: if this Mac already runs a newer server than the latest release, it stops before anything is staged and says so. If Update Server still says that 7.0.198 is up to date, the new server is not out yet. Try again a little later. <strong>Roll back server</strong>, in Settings, System and updates, Advanced, goes back to a retained earlier generation (up to two are kept) and verifies it. In Settings it asks first. If you go back to server 7.0.198 or earlier, your choice for naming voices no longer applies, and new glasses recordings use Standard again.</p>
   </div>
 </section>
 
@@ -1557,7 +1575,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     </div>
     <div class="card">
       <h3>A saved Mac recording is not in Meetings</h3>
-      <p>Saved Mac recordings appear in Meetings with server 6.73.14 or newer; update the server. If the meeting says <strong>Saved meeting not found yet</strong>, wait for finalizing and choose <strong>Refresh</strong>. Audio that did not save stays on the Mac under <strong>Unsaved recordings</strong>, with <strong>Recover</strong>.</p>
+      <p>Saved Mac recordings appear in Meetings with server 6.73.14 or newer; update the server. If the meeting says <strong>Saved meeting not found yet</strong>, wait for finalizing and choose <strong>Refresh</strong>. Audio that did not save stays on the Mac under <strong>Unsaved recordings</strong>, with <strong>Recover</strong>. A row marked <strong>Kept on your Mac</strong> is audio that arrived after its meeting was saved. It has no Recover button.</p>
     </div>
     <div class="card">
       <h3>Sessions is empty</h3>
@@ -1570,7 +1588,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     </div>
     <div class="card">
       <h3>Restart or Update Server is greyed out</h3>
-      <p>A job or recording is active, and COS will not interrupt it. The status card says what holds it. Save or end the meeting, let jobs finish, and the buttons come back. If the server is running but does not answer, the card says so and they stay off until it does; Repair server in Settings brings it back. Audio on disk with no server running does not hold them.</p>
+      <p>A job or recording is active, and COS will not interrupt it. The status card says what holds it. Save or end the meeting, let jobs finish, and the buttons come back. If the server is running but does not answer, the card says so and they stay off until it does; Repair server in Settings brings it back. Audio on disk with no server running does not hold them. If a video upload has stopped sending, use <strong>Clear stuck uploads</strong> in Settings.</p>
     </div>
     <div class="card">
       <h3>An update did not install</h3>
@@ -1608,11 +1626,11 @@ p a.btn,.lead a.btn{text-decoration:none}
     <details><summary>Do I need Homebrew, npm or Terminal?</summary><p>Not for core setup. COS Control brings its own runtime and downloads the server and voice tools for you. You may use Terminal once to install or sign in to your AI's command-line tool; COS shows the exact command.</p></details>
     <details><summary>Which AI do I need?</summary><p>One is enough: Claude Code, Codex or Cursor Agent, signed in on this Mac. Ollama is optional for local models. Your AI's subscription and usage limits still apply. With server 6.80.0 you can also <a href="#own-key">answer with your own key</a>, off by default.</p></details>
     <details><summary>What does it cost?</summary><p>COS Control and the server are free and open source. Prompts bill to the AI subscription you already use, or to your own key if you turn on <a href="#own-key">Answer with your own key</a>. Local Whisper and Parakeet transcription are free.</p></details>
-    <details><summary>Does dictation or recording send audio to the cloud?</summary><p>No. Dictation never uses the cloud, and meetings are transcribed on this Mac. Cloud transcription stays off unless a server administrator deliberately enables it with their own key.</p></details>
+    <details><summary>Does dictation or recording send audio to the cloud?</summary><p>No. Dictation and meetings are turned into text on this Mac. If you turn on AI polish, the text of a dictation goes to Claude. Meeting summaries and questions send text to your AI. Cloud transcription stays off unless a server administrator deliberately enables it with their own key.</p></details>
     <details><summary>Does Mac recording record my microphone?</summary><p>Yes, with your permission. To record only what the Mac plays, turn off <strong>Record my microphone</strong> in <strong>Settings → Meetings → Recording</strong> before you start. Let people know you are recording.</p></details>
     <details><summary>Does it run on an Intel Mac or on Windows?</summary><p>No. COS Control needs Apple silicon and macOS 14 or later. A Windows version of the COS server is in early testing.</p></details>
     <details><summary>Can I go back to running the server in Terminal?</summary><p>Yes. The runtime is the same <code>@gotcos/glasses-server</code>. Quit COS Control any time and go back to the plain <code>npx</code> command; your data does not change.</p></details>
-    <details><summary>Where is my data?</summary><p>On this Mac. The server keeps its configuration, recordings, meetings and messages in <code>~/.cos-glasses</code>; COS Control keeps its runtime and app data in <code>~/Library/Application&nbsp;Support/COS&nbsp;Control/</code>. There is no COS-hosted copy.</p></details>
+    <details><summary>Where is my data?</summary><p>Your meetings, notes and settings are kept on your own computer. What you ask, and the context needed to answer it or to summarize a meeting, goes to the AI service you signed in to or added a key for. The server keeps its configuration, recordings, meetings and messages in <code>~/.cos-glasses</code>; COS Control keeps its runtime and app data in <code>~/Library/Application&nbsp;Support/COS&nbsp;Control/</code>. There is no COS-hosted copy.</p></details>
     <details><summary>Where do I get help?</summary><p>Email <a href="mailto:dev@gotcos.com">dev@gotcos.com</a>, open an issue on <a href="https://github.com/ukaoma/cos-starter">GitHub</a>, or <a href="/connect/">book a working session</a>.</p></details>
   </div>
 </section>
@@ -1624,6 +1642,19 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p class="ch-sub">Recent COS Control releases, newest first.</p>
     <p class="lead">Each release also opens in What's New inside the app. The full history is in the COS Control changelog.</p>
   </div>
+    <section class="note" id="release-504"><h3>Control 0.5.504 / server 7.0.204</h3>
+    <p><strong>Before you update.</strong> Stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</p>
+    <p><strong>Updating COS Control.</strong> From the next update on, COS Control does not install an update while a Mac recording runs, is sent or is saved, or while the server names other work. The download stays ready as Finish installing.</p>
+    <p><strong>Stop, Restart and server updates.</strong> If work starts just as you press, it is not cut off. Stop leaves COS on and says so. Restart and a server update wait up to 90 seconds. If the work still runs then, COS opens again, or a message says what to do. <a href="#server">The managed server</a>.</p>
+    <p><strong>Today.</strong> With Today home on, Now holds what needs your answer and what is running, Next your next meetings, and Later what can wait. With server 7.0.204, Control Web has the same three parts. There you can also turn on One at a time. It shows one task, and sends it with its meeting notes to Claude for a first draft. <a href="#today-summary">Today</a>.</p>
+    <p><strong>Files.</strong> With server 7.0.204, photos, videos and PDFs can go in one question, up to 5 files from the Mac. A line on the answer says what was cut to fit. When a question cannot start, COS Control usually says why and keeps your words and files.</p>
+    <p><strong>Copy.</strong> Each finished COS answer in the chat has Copy, which takes the whole answer. You can also drag to select across paragraphs. With server 7.0.204, Control Web has Copy too.</p>
+    <p><strong>Recordings.</strong> When COS Control starts and a Mac recording was never saved, your pet says so. Open Meetings and press Recover. With server 7.0.204, COS keeps glasses audio that arrives after its meeting was saved, if it cannot find it in that meeting. <a href="#record-end">End and save</a>.</p>
+    <p><strong>Voices.</strong> With server 7.0.204, choose how COS names voices in new glasses recordings: Standard, High-confidence only or Anonymous / video. It is Standard until you choose. Named speakers can be set up on a new install again. <a href="#voice-identity">Voice identity</a>.</p>
+    <p><strong>Pet.</strong> The Done button is gone. Click Running for one list with the finished sessions in it. Close all clears those. A finished session that is still open goes to its own app when you click it, or opens in COS Control if COS runs it. You can message many of them from their row. Button labels that do not fit get shorter and stay on one line.</p>
+    <p><strong>Hey Even.</strong> With server 7.0.204, answers are about four short lines. Say &ldquo;Say more&rdquo; right after, within 10 minutes, for the rest. Forecasts name the state or country. When you say no, it says what did not happen.</p>
+    <p><strong>Also with server 7.0.204.</strong> Bookmarks and handoff codes stay after an update, and the ones from your last version come back.</p>
+    </section>
     <section class="note" id="release-497"><h3>Control 0.5.497 / server 7.0.198</h3>
     <p><strong>Sessions, Workers.</strong> Check whether the separate Background Worker download is available on this Mac. If Install is missing, check for a Control update. Some versions do not offer the download. With the Worker installed, you can steer a task, open its reply from the pet and review eligible window images on your Mac or enrolled phone.</p>
     <p><strong>Navigation and Work.</strong> Back remembers where you came from, including a session opened directly from Today. Work keeps its tabs visible. A saved Focus view opens on Your move. Open Coordination to read the shared log when your workspace has one.</p>

@@ -2,17 +2,33 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.497",
-      "build": 552,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.497/COS-Control-macOS-arm64-0.5.497.zip",
-      "sha256": "ab217c31ed45f7a144f80e5905d17844bfa974a732f720dede5da879d99ca229",
+      "version": "0.5.504",
+      "build": 559,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.504/COS-Control-macOS-arm64-0.5.504.zip",
+      "sha256": "4869961612732e0f1ce89d361cf0ba16e0e423675d7f7f2a4eb652f432916a1f",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.198",
-      "publishedAt": "2026-12-21T23:06:08Z",
-      "notes": "Install the optional Background Worker on a compatible Mac in the Workers tab of Sessions. Follow a task from an enrolled iPhone. Back now follows the pages you visit. Plus everything in 0.5.496.",
+      "serverTarget": "7.0.204",
+      "publishedAt": "2026-12-24T13:46:42Z",
+      "notes": "Before you update, stop any recording and wait until it shows as saved. Update COS Control first, then the server to 7.0.204. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. Finish uploads and running jobs too: COS Control waits for them by itself only from the next update on. New: it tells you when a recording was never saved, and has a new Today and a simpler pet. Plus everything in 0.5.497.",
       "whatsNew": {
-        "summary": "Install the optional Background Worker on a compatible Mac in the Workers tab of Sessions. Follow a task from an enrolled iPhone. Back now follows the pages you visit. Plus everything in 0.5.496.",
+        "summary": "Before you update, stop any recording and wait until it shows as saved. Update COS Control first, then the server to 7.0.204. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. Finish uploads and running jobs too: COS Control waits for them by itself only from the next update on. New: it tells you when a recording was never saved, and has a new Today and a simpler pet. Plus everything in 0.5.497.",
         "sections": [
+          {
+            "title": "0.5.504",
+            "items": [
+              "From the next update on, COS Control does not install an update while a Mac recording runs, is sent or is saved, or while the server names other work. The download stays ready as Finish installing. If COS Control cannot tell whether work is running, it refuses the first time and asks you the second time. It also refuses an update that our team has not signed.",
+              "If work starts just as you stop, restart or update the server, it is not cut off. Stop leaves COS on and says so. Restart and a server update wait up to 90 seconds. If the work still runs then, COS opens again, or a message says what to do. Before, COS could stay closed. If COS Control cannot tell whether work is running, it does not stop the server and says so.",
+              "When COS Control starts and a recording made on this Mac was never saved, your pet says so for 12 seconds. With Today home on, a line at the top of Today says it too, until the recording is saved or you close the line. Open Meetings and press Recover.",
+              "With server 7.0.204, COS keeps audio from your glasses that reaches your Mac after its meeting was saved, if it cannot find it in that meeting. It has a row in Meetings, marked \"Kept on your Mac\", and COS does not delete it by itself. Sound that the finished meeting already holds can also stay on your Mac. It is not listed.",
+              "With server 7.0.204, photos, videos and PDFs can go in one question, up to 5 files from the Mac. One or two videos then fit beside your other files, and a line on the answer says what was cut, such as \"Used 13 of 16 frames from clip.mov to fit 4 files.\" Photos and videos need ffmpeg on the Mac, and PDFs need poppler.",
+              "When a question cannot start, COS Control usually says why and keeps your words and files. If the server does not answer in time, it says that the question may still have started. Three failed starts in a row within 15 minutes pause new ones for 15 minutes. A file COS cannot take does not count.",
+              "Each finished COS answer in the chat has Copy, which takes the whole answer. You can also drag to select across paragraphs. Where a list, a table or a heading would stop the drag, choose Select text first. With server 7.0.204, Control Web has Copy too.",
+              "With Today home on, Today has three parts. Now holds what needs your answer and what is running, Next your next meetings, and Later what can wait. With server 7.0.204, Today in Control Web has them too. There you can also turn on One at a time in Settings, General. It shows one task, and sends it with its meeting notes to Claude for a first draft.",
+              "The pet's Done button is gone. Click Running to see finished sessions in the same list, with Close all. A finished session that is still open goes to its own app when you click it, or opens in COS Control if COS runs it. You can message many of them from their row. Button labels that do not fit get shorter and stay on one line.",
+              "With server 7.0.204, you can choose how COS names voices in new glasses recordings, in Settings, Meetings. Until you choose, it is Standard, which names every voice it recognizes, weaker matches too. High-confidence only names a voice when the match is strong. Anonymous / video names nobody.",
+              "With server 7.0.204, and with Hey Even turned on in Settings, a forecast names the state or country, such as Springfield, Illinois. When Hey Even waits for your yes and you say no, it says what did not happen, such as \"Nothing was sent.\" Answers are about four short lines. Say \"Say more\" right after, within 10 minutes, for the rest."
+            ]
+          },
           {
             "title": "0.5.497",
             "items": [
@@ -1618,6 +1634,6 @@
     "id": "control-update-timeout-20261027",
     "minBuild": 109,
     "title": "If an update says Download timed out",
-    "body": "COS Control 0.5.318 and earlier give an update about two minutes to download, and the update is now about 1.5 GB. If Install says Download timed out, or Downloading does not finish, go to gotcos.com/control/#unstuck. Download COS Control there, unzip it and move it into Applications, replacing the old copy. Or press Unstuck to have your AI app do it for you, after it checks nothing is recording. COS Control 0.5.319 and earlier can also stall on Installing: Force Quit COS Control (Option-Command-Escape) within a minute, and the update installs and reopens. Your meetings and the glasses server are not affected. From 0.5.320 on, updates download and install by themselves."
+    "body": "COS Control 0.5.318 and earlier give an update about two minutes to download, and the update is now about 1.6 GB. If Install says Download timed out, or Downloading does not finish, go to gotcos.com/control/#unstuck. Download COS Control there, unzip it and move it into Applications, replacing the old copy. Or press Unstuck to have your AI app do it for you, after it checks nothing is recording. COS Control 0.5.319 and earlier can also stall on Installing: Force Quit COS Control (Option-Command-Escape) within a minute, and the update installs and reopens. Your meetings and the glasses server are not affected. From 0.5.320 on, updates download and install by themselves."
   }
 }

@@ -49,7 +49,7 @@ html[data-dictation="hold"] .dt-tap{display:none!important}
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <!--
   gotcos.com/docs · canonical COS Glasses user guide.
-   Covers COS Glasses 6.11.681 (build 681, Hub pin 6.12.696) · server @gotcos/glasses-server 7.0.198 · COS Control 0.5.497.
+   Covers COS Glasses 6.11.681 (build 681, Hub pin 6.12.696) · server @gotcos/glasses-server 7.0.204 · COS Control 0.5.504.
   Every behavioral claim is grounded in cos-glasses-app / cos-glasses-server source.
   On each release: re-check against cos-glasses-app CHANGELOG.md and Settings labels.
 -->
@@ -810,14 +810,15 @@ section.light .hud-cap{color:rgba(46,31,16,.66)}
     <p class="lead">COS Glasses turns your Even Realities G2 into a heads-up chief of staff, powered by the AI agents already on your Mac. Ten minutes here and the glasses feel like muscle memory.</p>
     <div class="badges">
       <span class="chip">App <b>6.11.681</b> · build 681</span>
-      <span class="chip">Server <b>7.0.198</b></span>
-      <span class="chip">Control <b>0.5.497</b></span>
+      <span class="chip">Server <b>7.0.204</b></span>
+      <span class="chip">Control <b>0.5.504</b></span>
       <span class="chip">Even G2</span>
       <span class="chip">Even app 2.2.10+</span>
     </div>
     <div class="whatsnew" aria-labelledby="wn-h">
       <h2 id="wn-h">What&rsquo;s new</h2>
       <ul class="wn-list">
+      <li><a href="#release-control-504"><b>0.5.504 / server 7.0.204</b><span>Today is sorted into Now, Next and Later. Photos, videos and PDFs go in one question. You can choose how COS names voices in new glasses recordings.</span></a></li>
       <li><a href="#release-control-497"><b>0.5.497 / server 7.0.198</b><span>Check Background Worker availability in Sessions, return to the page you came from with Back and review the shared Coordination log in Work.</span></a></li>
       <li><a href="#release-control-476"><b>0.5.476 / server 7.0.182</b><span>The Even Dashboard Sessions widget can read from your own Mac with server 7.0.182, and Jedi Miles Windu has new Vaapad combat poses.</span></a></li>
       <li><a href="#release-control-474"><b>0.5.474 / server 7.0.181</b><span>Make your own COS the Even AI agent with Hey Even, set it up from Settings on the Mac or in Control Web, and build Routines step by step. Meeting chat works while you record.</span></a></li>
@@ -1042,7 +1043,7 @@ Tap=Latest  ↓ Menu  ↑ Messages
 <section class="wrap reveal" id="how" aria-label="How it works">
   <div class="sec-head">
     <h2>Three pieces, <span class="it">one loop.</span></h2>
-    <p class="lead">Ask from the glasses. The G2 relays over Bluetooth to the Even app on your iPhone, the iPhone reaches your Mac over Wi-Fi or Tailscale, and the server runs your prompt through your own signed-in Claude Code, Codex, or Cursor CLI. The answer renders on the lens. The history stays on your Mac.</p>
+    <p class="lead">Ask from the glasses. The G2 relays over Bluetooth to the Even app on your iPhone, the iPhone reaches your Mac over Wi-Fi or Tailscale, and the server runs your prompt through your own signed-in Claude Code, Codex, or Cursor CLI. The answer renders on the lens. The history is stored on your Mac.</p>
   </div>
   <div class="arch" role="img" aria-label="Even G2 connects over Bluetooth to the Even app on iPhone, which connects over Wi-Fi or Tailscale to the glasses server on your Mac">
     <div class="an"><b>Even G2</b><span>The lens. Taps, scrolls, voice in; answers out.</span></div>
@@ -1101,7 +1102,7 @@ Tap=Latest  ↓ Menu  ↑ Messages
   </div>
   <div class="note release" id="release-package">
     <p><strong>Local and hosted COS are separate.</strong> This guide describes the self-hosted server and COS Control. The authenticated app.gotcos.com service has its own tenant storage, source permissions and releases; local memory settings and deletion receipts do not govern hosted copies.</p>
-    <p><strong>Latest release package: Control 0.5.497, glasses 6.11.681, server 7.0.198.</strong> COS Control 0.5.497 is the public Mac download. COS Glasses 6.11.681 is the current companion pack: since November 10, 2026 it has been the canonical alias in the Hub repo, and Even Hub lists 6.12.696. Server identity is 7.0.198, which <code>npx --yes @gotcos/glasses-server@latest</code> installs and COS Control&rsquo;s Update Server brings in.</p>
+    <p><strong>Latest release package: Control 0.5.504, glasses 6.11.681, server 7.0.204.</strong> COS Control 0.5.504 is the public Mac download. COS Glasses 6.11.681 is the current companion pack: since November 10, 2026 it has been the canonical alias in the Hub repo, and Even Hub lists 6.12.696. Server identity is 7.0.204, which <code>npx --yes @gotcos/glasses-server@latest</code> installs and COS Control&rsquo;s Update Server brings in.</p>
     <p>Every change by version is in <a href="#releases">Release notes</a>.</p>
   </div>
   <div class="btns"><a class="btn primary" href="/wizard/">Open the setup wizard</a></div>
@@ -1139,11 +1140,11 @@ Tap=Latest  ↓ Menu  ↑ Messages
   </div>
   <div class="ccx" data-control-exhibit>
     <div class="ccx-stage">
-      <div class="ccp" role="img" aria-label="The COS Control menu bar panel: server managed on 7.0.198, ownership verified by direct process id, recovery scheduled, local Whisper ready, background jobs allowed, Fast preview on, Playback cleanup off with the original kept, transcription tier Max with Large-v3-Turbo for dictation preview and Large-v3 for canonical live meetings and save-time polish, meeting sync idle, and all three AI apps detected. Buttons for Open COS, Open Cursor, Run checks, and Restart Safely. As each chapter is read, the panel shows that feature: an update notice, the morning brief card, message origin labels, the task board, transcription tiers, sessions, and the desktop ledger." data-cc-panel>
+      <div class="ccp" role="img" aria-label="The COS Control menu bar panel: server managed on 7.0.204, ownership verified by direct process id, recovery scheduled, local Whisper ready, background jobs allowed, Fast preview on, Playback cleanup off with the original kept, transcription tier Max with Large-v3-Turbo for dictation preview and Large-v3 for canonical live meetings and save-time polish, meeting sync idle, and all three AI apps detected. Buttons for Open COS, Open Cursor, Run checks, and Restart Safely. As each chapter is read, the panel shows that feature: an update notice, the morning brief card, message origin labels, the task board, transcription tiers, sessions, and the desktop ledger." data-cc-panel>
         <div class="ccp-in">
           <div class="ccp-notice" data-cc-notice hidden></div>
           <div class="ccp-top"><span>COS Control</span><i>Running</i></div>
-          <div class="ccp-row" data-cc-row="server"><span>Server</span><b>Managed &#183; 7.0.198</b></div>
+          <div class="ccp-row" data-cc-row="server"><span>Server</span><b>Managed &#183; 7.0.204</b></div>
           <div class="ccp-row" data-cc-row="ownership"><span>Ownership</span><b>Verified direct PID</b></div>
           <div class="ccp-row" data-cc-row="recovery"><span>Recovery</span><b>Scheduled</b></div>
           <div class="ccp-row" data-cc-row="whisper"><span>Local Whisper</span><b>Ready</b></div>
@@ -1396,23 +1397,24 @@ Tap=Latest  ↓ Menu  ↑ Messages
     <p style="margin-top:8px">To stop this, open COS Control <strong>Settings</strong>, <strong>Glasses, phone and web</strong>, <strong>Hey Even</strong>, or the same card in Control Web, and turn off <strong>&ldquo;Let Hey Even start and steer agents&rdquo;</strong>. Answers, weather, notes, tasks and reminders keep working.</p>
   </div>
 
-  <!-- Hey Even capabilities and follow-ups through server 7.0.198. -->
+  <!-- Hey Even capabilities and follow-ups through server 7.0.204. -->
   <h3 id="hey-even-can" style="margin-top:30px">What you can ask</h3>
   <div class="tw"><table>
     <tr><th>Ask</th><th>What happens</th></tr>
-    <tr><td><strong>Questions</strong></td><td>Short spoken answers. It can search the web for current facts, which takes longer. It cannot open a specific web page.</td></tr>
-    <tr><td><strong>Your sessions</strong></td><td>&ldquo;What are my open sessions?&rdquo; or &ldquo;Which sessions are working?&rdquo; reads your Claude, Codex and Cursor sessions on the Mac. When COS cannot verify a session, for example a Claude Desktop scheduled task, it says so first, calls that session unknown, and will not nudge it.</td></tr>
+    <tr><td><strong>Questions</strong></td><td>Answers of about four short lines. With server 7.0.204, say &ldquo;Say more&rdquo; right after, within 10 minutes, for the rest. It can search the web for current facts, which takes longer. It cannot open a specific web page.</td></tr>
+    <tr><td><strong>Your sessions</strong></td><td>&ldquo;What are my open sessions?&rdquo; or &ldquo;Which sessions are working?&rdquo; reads your Claude, Codex and Cursor sessions on the Mac. When COS cannot verify a session, for example a Claude Desktop scheduled task, it says so first, calls that session unknown, and will not nudge it. With server 7.0.204, say &ldquo;Summarize each of these&rdquo; right after the list for one line on each, up to eight.</td></tr>
     <tr><td><strong>Follow up</strong></td><td>Ask about a session by name from the last 30 days. If two match, say “the newer one” or “both.” Then ask about progress or risks.</td></tr>
-    <tr><td><strong>Weather</strong></td><td>Ask for the afternoon forecast and say “keep going” for later hours. Name a city if COS cannot get your current location.</td></tr>
+    <tr><td><strong>Weather</strong></td><td>Ask for the afternoon forecast and say “keep going” for later hours. Name a city if COS cannot get your current location. With server 7.0.204 the forecast names the state or country, such as Springfield, Illinois.</td></tr>
     <tr><td><strong>Your day</strong></td><td>Ask what is coming up. COS answers from the same sources as Today on your Mac.</td></tr>
     <tr><td><strong>Keep a thought</strong></td><td>Say what you want to keep and COS saves it as a note on the Mac. Start with &ldquo;Remember this&rdquo; to save it to memory instead. The reply says where it went.</td></tr>
     <tr><td><strong>Look it up</strong></td><td>Ask for your recent notes, or ask who someone is, or what a company or project is. COS looks the name up in your memory.</td></tr>
   </table></div>
+  <p style="font-size:.95rem">When Hey Even waits for your yes, only a plain yes starts the step. With server 7.0.204, a no gets an answer that says what did not happen, such as &ldquo;Nothing was sent.&rdquo;</p>
   <p style="font-size:.95rem">It remembers the conversation. Say <strong>&ldquo;new conversation&rdquo;</strong> to start fresh; it also starts fresh after 8 hours without a message. To choose the model, open Control Web, Settings, Glasses, phone and web, and pick Sonnet or Haiku for Hey Even.</p>
 
   <div class="note" id="hey-even-privacy">
     <h3>What it reads, and where it goes</h3>
-    <p>The Even app passes what you say to the COS server on your Mac. To answer, COS reads what it already has on the Mac, such as your calendar, sessions, tasks, meetings and recent messages, and sends your question with that context to Claude, Anthropic&rsquo;s model, through Claude Code. If the Spark mail app is installed, mail subjects and senders can be read for a question about mail and go to Claude with it. A weather question sends your place, rounded to about 100 meters, to Open-Meteo. The answer goes back through the Even app to the lens. Apple is involved only if you turn on phone notifications. Your notes, memory, meeting recordings, session history and the token stay on your Mac.</p>
+    <p>The Even app passes what you say to the COS server on your Mac. To answer, COS reads what it already has on the Mac, such as your calendar, sessions, tasks, meetings and recent messages, and sends your question with that context to Claude, Anthropic&rsquo;s model, through Claude Code. If the Spark mail app is installed, mail subjects and senders can be read for a question about mail and go to Claude with it. A weather question sends your place, rounded to about 100 meters, to Open-Meteo. The answer goes back through the Even app to the lens. Apple is involved only if you turn on phone notifications. Your notes, memory, meeting recordings, session history and the token are stored on your Mac.</p>
   </div>
 
   <h3 id="hey-even-fixes" style="margin-top:30px">If something goes wrong</h3>
@@ -1471,7 +1473,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
   <div class="sec-head">
     <h2 class="ch"><span class="num">4.</span> Rich media</h2>
     <p class="ch-sub">Show it. Share it. <span class="it">Ask from the lens.</span></p>
-    <p class="lead">Tap <strong>+</strong> to attach photos, text files, Markdown, CSV, JSON, PDFs, MP4, or MOV. COS keeps the source durable through upload and retry, then gives Claude Code, Codex, or Cursor bounded text and representative visual frames instead of a fragile temporary link.</p>
+    <p class="lead">Tap <strong>+</strong> to attach photos, text files, Markdown, CSV, JSON, PDFs, MP4, or MOV. COS keeps the source durable through upload and retry, then gives Claude Code or Codex bounded text and representative visual frames instead of a fragile temporary link. Cursor cannot see pictures or video yet, so it answers without them.</p>
   </div>
 
   <div class="duo" role="img" aria-label="Left, the phone companion: a question reading what is this plant, with the media selector open offering Photo Library, Take Photo, Take Video, and Choose Files, and a tray holding three staged photos ready to send. Right, the G2 lens showing the answer: bigleaf hydrangea, blue flowers meaning acidic soil, morning sun with afternoon shade.">
@@ -1583,7 +1585,8 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
       <p>Generated images, research images, and email images the agent explicitly used can follow the completed answer into its phone gallery. Turn on <strong>Lens images</strong> to open a private 288×144 grayscale preview on G2. COS does not crawl arbitrary URLs or scan your mailbox for pictures.</p>
     </div>
   </div>
-  <div class="note"><p><strong>Durable and bounded.</strong> Attachments retain their retry, cancellation, and recovery state. Size and type are checked before processing; identifiers cross the message ledger instead of private filesystem paths. Nothing auto-paints over what you are reading, and lens images stay blocked during meetings or microphone-critical flows. Install <code>ffmpeg</code> on the server Mac for image and video processing: <code>brew install ffmpeg</code>.</p></div>
+  <div class="note"><p><strong>Several files in one question.</strong> With server 7.0.204, photos, videos and PDFs can go in one question: up to 10 files in Control Web, up to 5 from the Mac. One or two videos fit beside your other files. From the Mac or Control Web, a video can be up to 100 MB and 20 minutes long. When not everything fits, photos go first, then videos, then PDF pages, and a line on the answer says what was cut, such as &ldquo;Used 13 of 16 frames from clip.mov to fit 4 files.&rdquo;</p></div>
+  <div class="note"><p><strong>Durable and bounded.</strong> Attachments retain their retry, cancellation, and recovery state. Size and type are checked before processing; identifiers cross the message ledger instead of private filesystem paths. Nothing auto-paints over what you are reading, and lens images stay blocked during meetings or microphone-critical flows. Install <code>ffmpeg</code> on the server Mac for image and video processing: <code>brew install ffmpeg</code>. PDFs need <code>poppler</code>: <code>brew install poppler</code>.</p></div>
 </section>
 
 <!-- ── 05 THE LENS ── -->
@@ -1800,7 +1803,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
         <tr><td><strong>Home</strong></td><td>Tap for footer actions, scroll up once to Home, then tap. Or select Home in the tap-then-hold side menu. Recording continues; the REC indicator remains in navigation.</td></tr>
       </table></div>
       <p style="font-size:.95rem"><strong>Stop Meeting AI</strong> ends the session. <strong>Review Meetings</strong> then holds the transcript, summary, topics, decisions, and action items, readable right on the glasses.</p>
-      <p style="font-size:.95rem"><strong>Connection dropped? Keep talking.</strong> Every audio chunk enters a local write-ahead log before upload. Each meeting is pinned to the Mac that admitted it, and raw audio receipt, transcription completion, and the final canonical transcript are tracked separately &mdash; so a silent stretch counts as complete without being mistaken for transcript text, and a delivered-but-not-yet-transcribed chunk stays retryable. When the server returns, COS reconciles those ledgers, sends only the ranges that are missing, and keeps the phone copy until the Mac has durably stored both the audio and its received-range record. A retryable server response never discards the local chunk.</p>
+      <p style="font-size:.95rem"><strong>Connection dropped? Keep talking.</strong> Every audio chunk enters a local write-ahead log before upload. Each meeting is pinned to the Mac that admitted it, and raw audio receipt, transcription completion, and the final canonical transcript are tracked separately &mdash; so a silent stretch counts as complete without being mistaken for transcript text, and a delivered-but-not-yet-transcribed chunk stays retryable. When the server returns, COS reconciles those ledgers, sends only the ranges that are missing, and keeps the phone copy until the Mac has durably stored both the audio and its received-range record. A retryable server response never discards the local chunk. With server 7.0.204, when audio reaches your Mac after its meeting was saved, COS keeps what it cannot find in that meeting. It has a row in Meetings on the Mac and in Control Web. It is not turned into text and not added to the meeting, and COS does not delete it by itself.</p>
     </div>
     <div>
       <h3 id="meeting-ask-lens">Ask about the meeting while it runs</h3>
@@ -1837,12 +1840,14 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
       <p style="font-size:.95rem">Measured on a real mixed workload, post-stop batches ran <strong>6.1&times; faster per word on Metal than CPU</strong> (30.5 ms/word against 187.4). Note what this does <em>not</em> change: progressive checkpoints during a meeting still run on CPU by design, so the during-meeting path is unchanged. This is <strong>off by default</strong> &mdash; run a meeting-to-meeting smoke on your own machine first. <code>COS_BATCH_HQ_FORCE_CPU=1</code> is the blunt rollback and wins over everything.</p>
     </div>
     <div>
-      <h3>Named speakers need the voiceprint model</h3>
-      <p style="font-size:.95rem">Telling one voice from another uses a <strong>~26&nbsp;MB voiceprint model</strong> that is deliberately not bundled in the npm package. Server 6.37.3 fetches it during ordinary setup. Without it nothing breaks and nothing warns you on the glasses: every voice is simply recorded as <strong>Me</strong> or <strong>Ext</strong>.</p>
-      <p style="font-size:.95rem">If speakers are not being named, install it and restart the server: <code>npx --yes @gotcos/glasses-server@latest --setup-speaker-model</code>. Set <code>SKIP_SPEAKER_MODEL_DOWNLOAD=1</code> to opt out on a metered connection. COS Control (0.5.70 and newer) shows a banner on <strong>Review speakers</strong> with a Run guided setup button whenever the model is missing.</p>
+      <h3 id="voice-names">Named speakers need the voiceprint model</h3>
+      <p style="font-size:.95rem">Telling one voice from another uses a <strong>~26&nbsp;MB voiceprint model</strong> that is deliberately not bundled in the npm package. Server 7.0.204 downloads it once, from Voice setup in COS Control or when you start the server from the command line. New installs could not download it between November 19, 2026 and this release. Without it nothing breaks and nothing warns you on the glasses: every voice is simply recorded as <strong>Me</strong> or <strong>Ext</strong>.</p>
+      <p style="font-size:.95rem">If speakers are not being named, open <strong>Settings, Transcription and voice</strong> in COS Control. While the model is missing, a notice at the top says <strong>Named speakers are off</strong> and has the button <strong>Run guided setup</strong>. If you run the server yourself in Terminal, install the model and restart the server: <code>npx --yes @gotcos/glasses-server@latest --setup-speaker-model</code>. Set <code>SKIP_SPEAKER_MODEL_DOWNLOAD=1</code> to opt out on a metered connection.</p>
+      <p style="font-size:.95rem"><strong>Then save your own voice.</strong> After a new setup, COS names nobody on your glasses recordings until you do. On your glasses, open <strong>Quick Actions, Voice Commands, Enroll My Voice</strong> and talk for 30 seconds. From then on COS keeps short clips of voices it does not know for 72 hours, clips of people it recognizes and the voice patterns of each recording for up to 14 days, and a list of who was recognized, with match scores, with no end date. Voice patterns saved to a person&rsquo;s profile have no end date either. <strong>Standard</strong>, below, can add strong matches to a profile by itself. COS Control and Control Web do not have a button to remove a person yet. If COS already had the model, it goes on using it without waiting for your voice.</p>
+      <p style="font-size:.95rem"><strong>Choose how COS names voices.</strong> With server 7.0.204, <strong>Voice identity for new recordings</strong> is in Settings, Meetings, in COS Control and in Control Web. <strong>Standard</strong> names every voice it recognizes, weaker matches too, and its strong matches train the voice profiles. It is the choice until you pick another. <strong>High-confidence only</strong> names a voice when the match is strong. <strong>Anonymous / video</strong> names nobody. A change never reaches a recording your Mac already has. Mac recordings are always High-confidence only, and iPhone microphone recordings are always Anonymous.</p>
       <p style="font-size:.95rem"><strong>Name held audio or review a meeting.</strong> In <em>Activity window, Speakers, Samples to review</em>, listen to audio the server is still holding (72 hours), then choose a name or an existing voice suggestion. Since Control 0.5.223 with server 6.46.0, both Name and Add to a person open a preview before Apply. The preview separates samples used for training from transcript positions and shows matching segments only inside the samples&rsquo; own meetings. <em>Review speakers</em> still renames a voice inside a saved meeting; a new name with the &#8220;Just this meeting&#8221; scope also creates the profile.</p>
       <p style="font-size:.95rem"><strong>Review the result, and undo labels when needed.</strong> Apply reports each sample and meeting copy, including samples enrolled without a transcript position and any copy it could not safely change. Listen before applying a large set of matches, and acknowledge owner samples when asked. Undo restores this batch&rsquo;s labels; enrolled voice samples stay kept and deleted audio stays deleted. Interrupted naming offers a fresh preview or an explicit revert. A labels-newer-than-graph badge means the graph still needs to catch up; search refreshes at up to 10 meetings per sync.</p>
-      <p style="font-size:.95rem"><strong>Enrolment does not reach back past the model install.</strong> Voice evidence is only banked while the model is loaded, so meetings recorded before you installed it can be relabeled but cannot produce a voice profile. Record a fresh meeting after setup, or enrol from held audio inside the 72-hour window.</p>
+      <p style="font-size:.95rem"><strong>Enrolment does not reach back past the model install.</strong> Voice evidence is only banked while the model is loaded, so meetings recorded before you installed it can be relabeled but cannot produce a voice profile. Save your own voice and record a fresh meeting after setup, or enrol from held audio inside the 72-hour window.</p>
     </div>
     <div>
       <h3>Import and merge meetings</h3>
@@ -1857,7 +1862,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
     <div>
       <h3>Retries do not duplicate meetings</h3>
       <p style="font-size:.95rem">Saving is idempotent: repeating the same save request returns the original receipt and filename instead of creating another meeting. Closed-session markers also prevent delayed uploads from recreating a meeting after it has been saved.</p>
-      <p style="font-size:.95rem"><strong>Compatibility:</strong> glasses 6.11.681 plus server 7.0.198 is the current companion pair; Even Hub lists 6.12.696. The public store build also works with this server. Cue tuning and Open COS on the web are available with server 6.99.12 or newer.</p>
+      <p style="font-size:.95rem"><strong>Compatibility:</strong> glasses 6.11.681 plus server 7.0.204 is the current companion pair; Even Hub lists 6.12.696. The public store build also works with this server. Cue tuning and Open COS on the web are available with server 6.99.12 or newer.</p>
       <ul class="tight">
         <li>Server 6.42.0 and newer withhold display content unless the glasses app presents a display-stream ticket. 6.8.441 and 6.9.442 do; older glasses builds get lifecycle events only on the display, while meeting capture and sync keep working.</li>
         <li>The default Tiny configuration uses Mac Whisper while the Mac answers and the built-in phone model when it does not. Tiny or Base adds rolling provisional text without changing canonical capture, speaker attribution, save, HQ polish, recovery, or sync.</li>
@@ -1973,7 +1978,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
   <div class="sec-head">
     <h2 class="ch"><span class="num">10.</span> Models</h2>
     <p class="ch-sub">Choose your brain. <span class="it goldt">Keep it current.</span></p>
-    <p class="lead">Seven entries in Settings under Default chat model, spanning all three agent CLIs: Claude Code, Codex, and Cursor. Every slot resolves the newest model at the moment you send, so the picker never goes stale and the app never needs an update to follow a release. Run a local Ollama daemon and an eighth entry appears: a fourth model family that answers entirely on your Mac.</p>
+    <p class="lead">Seven entries in Settings under Default chat model, spanning all three agent CLIs: Claude Code, Codex, and Cursor. Every slot resolves the newest model at the moment you send, so the picker never goes stale and the app never needs an update to follow a release. Run a local Ollama daemon and an eighth entry appears: a fourth model family, from the models you add in Ollama.</p>
   </div>
   <div class="cards">
     <div class="card">
@@ -2032,7 +2037,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
     </div>
   </div>
   <h3 id="ollama" style="margin-top:30px">Local models via Ollama</h3>
-  <p style="max-width:74ch">Server 6.39.0 adds <strong>Ollama</strong> as a fourth model family beside Claude, Codex, and Cursor. The model runs entirely on your Mac, so a query never leaves the machine. Install Ollama (the Mac app from ollama.com, or Homebrew) and pull at least one model:</p>
+  <p style="max-width:74ch">Server 6.39.0 adds <strong>Ollama</strong> as a fourth model family beside Claude, Codex, and Cursor. A model that runs on your Mac keeps the question there. Ollama&rsquo;s cloud models, whose names end in <code>:cloud</code>, send it to Ollama. Install Ollama (the Mac app from ollama.com, or Homebrew) and pull at least one model:</p>
   <div class="cmd"><span class="p">$</span><code>brew install ollama &amp;&amp; brew services start ollama</code><button type="button">Copy</button></div>
   <div class="cmd"><span class="p">$</span><code>ollama pull qwen2.5-coder</code><button type="button">Copy</button></div>
   <p style="max-width:74ch">That is the whole setup. When the daemon answers on <code>127.0.0.1:11434</code> with at least one pulled model, <strong>Ollama</strong> appears in the glasses and companion pickers. When the daemon is down, the slot hides again, and a saved Ollama choice safely resets to Opus. Since server 6.40.1 a local model can search your meetings and memories and read one meeting, read-only, when the pulled tag advertises tool support and the COS pipeline is configured. Writes, Bash, MCP, web search and web fetch are not on this path. Still no vision, no Continue or Fork, no Live Cues.</p>
@@ -2049,8 +2054,8 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
 <section class="wrap reveal light" id="privacy">
   <div class="sec-head">
     <h2 class="ch"><span class="num">11.</span> Privacy</h2>
-    <p class="ch-sub">Private by architecture.</p>
-    <p class="lead">This self-hosted setup keeps COS history on your Mac. Signed-in Claude, Codex and Cursor CLIs send model requests to their providers; an Ollama model runs locally. Hosted COS is a separate service.</p>
+    <p class="ch-sub">Where your data goes.</p>
+    <p class="lead">Your meetings, notes and settings are kept on your own computer. What you ask, and the context needed to answer it or to summarize a meeting, goes to the AI service you signed in to or added a key for. A model that runs on your Mac keeps the question there. <a href="#ollama">Ollama&rsquo;s cloud models, whose names end in <code>:cloud</code></a>, send it to Ollama. Hosted COS is a separate service.</p>
   </div>
   <div class="cards">
     <div class="card">
@@ -2078,7 +2083,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
       <p>When Moonshine Tiny or Base succeeds, the iPhone turns audio into text before contacting the Mac. Rolling inference stays on the phone. At a settled Message or Meeting boundary, only bounded text may reach the authenticated finalizer; raw phone audio does not. A visible Mac fallback is the only path that uploads the durable Message WAV. Meeting audio continues through its existing local-first capture contract.</p>
     </div>
     <div class="card">
-      <h3>Offline meeting audio is temporary</h3>
+      <h3>Offline meeting audio on the phone is temporary</h3>
       <p>Meeting chunks wait in private phone storage only until the Mac acknowledges the complete canonical recording. Exact missing ranges are retried idempotently; acknowledged audio can then be removed without risking an un-uploaded tail.</p>
     </div>
     <div class="card">
@@ -2239,13 +2244,14 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
     <div class="card">
       <h3>Updating</h3>
       <p>For a Control app update, use the in-app Update action. For a manual download, quit the old Control, replace <code>/Applications/COS Control.app</code>, then open that installed copy. Keep rollback copies outside Applications so macOS does not register one as your login app. Updating Control does not restart the server.</p>
-      <p>Current supported versions are COS Control <strong>0.5.497</strong>, server <strong>7.0.198</strong>, and COS Glasses <strong>6.12.696</strong> from Even Hub&rsquo;s public channel. The newest versioned Hub pack is <strong>6.12.696</strong>; its beta submission is <strong>Published</strong>, separate from the public listing. Install <strong>6.11.681</strong> for the canonical companion alias; Even Hub lists 6.12.696. Earlier builds are retained as versioned sideloads from the Hub repo.</p>
+      <p>Current supported versions are COS Control <strong>0.5.504</strong>, server <strong>7.0.204</strong>, and COS Glasses <strong>6.12.696</strong> from Even Hub&rsquo;s public channel. The newest versioned Hub pack is <strong>6.12.696</strong>; its beta submission is <strong>Published</strong>, separate from the public listing. Install <strong>6.11.681</strong> for the canonical companion alias; Even Hub lists 6.12.696. Earlier builds are retained as versioned sideloads from the Hub repo.</p>
       <ul>
-        <li><strong>Update the server:</strong> rerun <code>npx --yes @gotcos/glasses-server@latest --setup-transcription --transcription-tier balanced</code>, then compare <code>/api/health</code> with <code>npm view @gotcos/glasses-server dist-tags.latest</code>. The <a href="https://raw.githubusercontent.com/ukaoma/cos-starter/main/skills/cos-glasses.md"><code>/cos-glasses</code> skill</a> handles server health and updates.</li>
+        <li><strong>Before the update to 7.0.204:</strong> stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</li>
+        <li><strong>Update the server:</strong> if COS Control runs your server, choose <strong>Update Server</strong> in COS Control. If you run the server yourself in Terminal, stop it with Control-C, then run <code>npx --yes @gotcos/glasses-server@latest</code>. Your voice settings stay as they are. Either way, compare <code>/api/health</code> with <code>npm view @gotcos/glasses-server dist-tags.latest</code> afterwards. The <a href="https://raw.githubusercontent.com/ukaoma/cos-starter/main/skills/cos-glasses.md"><code>/cos-glasses</code> skill</a> handles server health and updates.</li>
         <li><strong>Feature rollback:</strong> select <strong>Mac only</strong> under Settings, Voice, Transcription, or turn off Final polish.</li>
-        <li><strong>Previous Mac release:</strong> Control <a href="https://github.com/ukaoma/cos-starter/releases/tag/control-v0.5.461">0.5.461 (build 516)</a> shipped with server <code>7.0.132</code>. Keep your COS data and recordings when returning to that pair.</li>
-        <li><strong>Package rollback:</strong> the package-level rollback is COS Glasses <strong>6.11.679</strong> with the same server 7.0.198, or 6.11.677, the previous public build: the Hub release for 6.11.681 names them, and their complete versioned EHPKs are in the Hub repository. The current public Even Hub listing is 6.12.696; its own rollback is the versioned 6.12.695 pack in the Hub repository (on Even Hub, 6.12.695 is a private upload, not a public version). Server 6.67.0 is retained separately for runtime rollback; with it, Meeting Ask on the phone, the lens and the Mac shows an update message and recording keeps working. On Even App 2.2.9, 6.10.607 is the newest build that installs; its versioned pack is in the Hub repository. Builds 580 and earlier cannot read the protected v2 Sessions queue or pending speaker edits. Resolve pending work before an older downgrade; do not clear app storage to downgrade. Choose Sonnet before downgrading: the older picker does not understand the Luna preference. Let Saved turns drain before going below 6.9.563. That older store build lacks Work, the prompt overlay, later reader fixes and the current footer controls.</li>
-        <li><strong>Speaker naming after a server downgrade:</strong> server 6.45.5 ignores the new chunk confirmations and does not interpret the newer Undo records. Use server 6.46.0 or newer to review naming history or undo a naming. On an older server, do not re-enrol from a correction that was already undone.</li>
+        <li><strong>Previous Mac release:</strong> Control <a href="https://github.com/ukaoma/cos-starter/releases/tag/control-v0.5.497">0.5.497 (build 552)</a> shipped with server <code>7.0.198</code>. Keep your COS data and recordings when returning to that pair.</li>
+        <li><strong>Package rollback:</strong> the package-level rollback is COS Glasses <strong>6.11.679</strong> with the same server 7.0.204, or 6.11.677, the previous public build: the Hub release for 6.11.681 names them, and their complete versioned EHPKs are in the Hub repository. The current public Even Hub listing is 6.12.696; its own rollback is the versioned 6.12.695 pack in the Hub repository (on Even Hub, 6.12.695 is a private upload, not a public version). Server 6.67.0 is retained separately for runtime rollback; with it, Meeting Ask on the phone, the lens and the Mac shows an update message and recording keeps working. On Even App 2.2.9, 6.10.607 is the newest build that installs; its versioned pack is in the Hub repository. Builds 580 and earlier cannot read the protected v2 Sessions queue or pending speaker edits. Resolve pending work before an older downgrade; do not clear app storage to downgrade. Choose Sonnet before downgrading: the older picker does not understand the Luna preference. Let Saved turns drain before going below 6.9.563. That older store build lacks Work, the prompt overlay, later reader fixes and the current footer controls.</li>
+        <li><strong>Speaker naming after a server downgrade:</strong> if you go back to server 7.0.198 or earlier, your choice for naming voices no longer applies, and new glasses recordings use Standard again. Server 6.45.5 ignores the new chunk confirmations and does not interpret the newer Undo records. Use server 6.46.0 or newer to review naming history or undo a naming. On an older server, do not re-enrol from a correction that was already undone.</li>
         <li><strong>Never 6.8.334:</strong> that build carries the WKWebView loader defect. Check <code>npm view @gotcos/glasses-server@VERSION version</code> before pinning any server build.</li>
       </ul>
     </div>
@@ -2261,7 +2267,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
   <div class="faq">
     <details>
       <summary>Which hardware and app versions do I need?</summary>
-      <p>Even Realities G2 glasses with the Even Realities app 2.2.10 or newer for build 6.11.681. The current supported pair is COS Glasses 6.11.681 (Even Hub lists 6.12.696) and server 7.0.198; COS Control 0.5.497 is recommended on Apple silicon. Control bundles its runtime for core Mac setup. Manual terminal installations on macOS or Linux need Node.js 20.11 or newer. Phone-local Moonshine Tiny and Base are English-only; Tiny ships inside the app and Base downloads on demand. Mac Whisper remains required for canonical speaker-attributed meetings. Optional Kokoro spoken replies require Python 3.11 or 3.12, ffmpeg, and espeak-ng.</p>
+      <p>Even Realities G2 glasses with the Even Realities app 2.2.10 or newer for build 6.11.681. The current supported pair is COS Glasses 6.11.681 (Even Hub lists 6.12.696) and server 7.0.204; COS Control 0.5.504 is recommended on Apple silicon. Control bundles its runtime for core Mac setup. Manual terminal installations on macOS or Linux need Node.js 20.11 or newer. Phone-local Moonshine Tiny and Base are English-only; Tiny ships inside the app and Base downloads on demand. Mac Whisper remains required for canonical speaker-attributed meetings. Optional Kokoro spoken replies require Python 3.11 or 3.12, ffmpeg, and espeak-ng.</p>
     </details>
     <details>
       <summary>Do I need Claude Code, Codex, and Cursor?</summary>
@@ -2273,7 +2279,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
     </details>
     <details>
       <summary>Does anything leave my network?</summary>
-      <p>Prompts go to the AI provider behind your own signed-in CLI, exactly as they would from your terminal. History, meetings, settings, and indexes stay on your Mac and phone. There is no COS-hosted copy.</p>
+      <p>Yes. What you ask, and the context needed to answer it or to summarize a meeting, goes to the AI service you signed in to or added a key for. Your meetings, notes and settings are kept on your own computer, and the phone keeps its own saved copies. There is no COS-hosted copy.</p>
       <p>One optional feature adds to this. In COS Control, with Today home on, &#8984;K can find sessions by meaning. It is off until you say yes for your decision model, which is Jev by default, or SubQ if you choose it. After a yes, each search sends the words you type, plus the title and first 150 characters of the first prompt from up to 508 recent sessions, to that provider through your COS server. Emails, links, home-folder paths and key-shaped text are removed first. Names and other details are not. SubQ keeps what it is sent. Without a yes, typing in &#8984;K sends nothing off this Mac.</p>
     </details>
     <details>
@@ -2299,6 +2305,18 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
   </div>
   <div class="rn-wrap">
     <h3 class="rn-group">Server</h3>
+      <details class="release-detail rn" id="release-control-504"><summary><span class="rn-t">Control 0.5.504 / server 7.0.204</span><span class="rn-g">Today is sorted into Now, Next and Later. Photos, videos and PDFs go in one question. You can choose how COS names voices in new glasses recordings.</span></summary><div class="rn-b">
+    <p><strong>Before you update.</strong> Stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</p>
+    <p><strong>Files.</strong> Photos, videos and PDFs can go in one question, up to 10 files in Control Web and up to 5 from the Mac. A line on the answer says what was cut to fit. When a question is refused because of its files, COS says why and Control Web keeps your words and files. Photos and videos need ffmpeg on the Mac, and PDFs need poppler. Cursor cannot see pictures or video yet, and the answer says so.</p>
+    <p><strong>Today.</strong> Now holds what needs your answer and what is running. Next holds your next meetings. Later holds what can wait, such as voices to name. Control Web and the Mac have the same three parts.</p>
+    <p><strong>One at a time.</strong> In Control Web, say you have 15, 30 or 50 minutes and COS shows one task, why it was picked and a first draft. It is off until you turn it on in Settings, General. Your task and the notes from its linked meeting go to Claude to write the draft, up to 40 drafts a day. COS never sends a draft.</p>
+    <p><strong>Recordings.</strong> When audio from your glasses reaches your Mac after its meeting was saved, COS keeps what it cannot find in that meeting. It has a row in Meetings and COS does not delete it by itself. It is not turned into text and not added to the meeting. Earlier versions deleted it after 72 hours.</p>
+    <p><strong>Names on recordings.</strong> Choose how COS names voices in new glasses recordings: Standard, High-confidence only or Anonymous / video. It is Standard until you choose. Named speakers can be set up on a new install again. <a href="#meetings">Read about named speakers</a>.</p>
+    <p><strong>Hey Even.</strong> Answers are about four short lines. Say &ldquo;Say more&rdquo; right after, within 10 minutes, for the rest. When it waits for your yes and you say no, it says what did not happen, such as &ldquo;Nothing was sent.&rdquo; Forecasts name the state or country, such as Springfield, Illinois. After it reads your sessions, say &ldquo;Summarize each of these&rdquo; for one line on each.</p>
+    <p><strong>After an update.</strong> Bookmarks and handoff codes stay, and the ones from your last version come back. This is for a server that COS Control installed.</p>
+    <p><strong>Glasses.</strong> There is no new glasses build in this release.</p>
+    <p><a href="/control/docs/#release-504">Read the Mac release notes</a>.</p>
+    </div></details>
       <details class="release-detail rn" id="release-control-497"><summary><span class="rn-t">Control 0.5.497 / server 7.0.198</span><span class="rn-g">Check Background Worker availability in Sessions, return to the page you came from with Back and review the shared Coordination log in Work.</span></summary><div class="rn-b">
     <p><strong>Sessions, Workers.</strong> Check whether the separate Background Worker download is available on this Mac. If Install is missing, check for a Control update. Some versions do not offer the download. With the Worker installed, you can steer a task, open its reply from the pet and review eligible window images on your Mac or enrolled phone.</p>
     <p><strong>Navigation and Work.</strong> Back remembers where you came from, including a session opened directly from Today. Work keeps its tabs visible. A saved Focus view opens on Your move. Open Coordination to read the shared log when your workspace has one.</p>
@@ -2810,7 +2828,8 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
   } else {
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:.08});
+    // Not a share of the section: the release list is so tall that 8% of it is more than a phone shows.
+    }, {rootMargin:'0px 0px -8% 0px'});
     rs.forEach(function(e){ io.observe(e); });
   }
 })();
@@ -2905,7 +2924,7 @@ Dana owns the navigation review. Sam will confirm the final setup copy before th
     });
   });
 
-  // NEW / UPDATED badges (grounded vs glasses 6.11.681 / Control 0.5.497 / server 7.0.198, 2026-12-21; Hub packs to 6.12.696)
+  // NEW / UPDATED badges (grounded vs glasses 6.11.681 / Control 0.5.504 / server 7.0.204, 2026-12-24; Hub packs to 6.12.696)
   var BADGES = { 'ring-path':'NEW', sessions:'UPD', setup:'UPD', 'mac-control':'UPD', photos:'UPD', lens:'UPD', meetings:'NEW', dictation:'UPD', models:'UPD', settings:'UPD', privacy:'UPD', fixes:'UPD', faq:'UPD' };
   function badgeEl(kind, cls){ var s=document.createElement('span'); s.className=cls; s.textContent=kind; return s; }
   sideLinks.forEach(function(a){ var id=a.getAttribute('href').slice(1); if (BADGES[id]) a.appendChild(badgeEl(BADGES[id],'sb-badge')); });

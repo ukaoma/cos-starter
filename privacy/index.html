@@ -104,7 +104,7 @@ footer .foot-nav{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap
 
 <main>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: August 3, 2026</p>
+  <p class="updated">Last updated: December 24, 2026</p>
 
   <div class="tldr">
     <p><strong>The short version:</strong> COS is local-first by architecture. The software runs on your own machine, through your own AI accounts, and we operate no backend that stores your working data. What we do collect is small and listed plainly below: standard website analytics, an email address if you subscribe to updates, and your basic Google profile if you sign in to a COS service with Google.</p>
@@ -124,7 +124,9 @@ footer .foot-nav{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap
   <p><strong>Nothing that reaches us.</strong> The COS starter kit, glasses server, and COS Glasses app run entirely on hardware you control:</p>
   <ul>
     <li><strong>Queries and answers</strong> route from your devices to a server on your own computer, then to the AI provider through your own signed-in account (Claude Code or Codex) or your own API keys. We never see them.</li>
-    <li><strong>Voice audio</strong> is transcribed locally on your machine when local transcription is installed, or through your own OpenAI key if you configure it. Audio is not stored by default.</li>
+    <li><strong>Voice audio</strong> is transcribed locally on your machine when local transcription is installed, or through your own OpenAI key if you configure it.</li>
+    <li><strong>Meeting audio</strong> is kept on your computer. COS keeps it there so you can check a meeting, normally for 7 days and up to 8 GB in all. When you record a meeting with COS Control on a Mac, the app also keeps its own copy in <code>~/cos-data/mac-recordings</code>. COS does not delete that copy by itself. With server 7.0.204, audio from your glasses that arrives after its meeting was saved stays there too, if COS cannot find it in that meeting. COS does not delete it by itself. Sound that the meeting already holds can also stay.</li>
+    <li><strong>Voice clips and voice patterns</strong> are kept on your computer too. COS uses them to name speakers. <a href="/docs/#voice-names">How long COS keeps them</a>.</li>
     <li><strong>Mac meeting recordings</strong> include the audio your Mac plays. With permission, COS Control also records your microphone on a separate track by default. To leave it out, turn off Record my microphone in Settings → Meetings → Recording before you start.</li>
     <li><strong>Conversation history, context files, photos, and media</strong> are stored in files on your own machine. They are not transmitted to us.</li>
     <li><strong>No telemetry.</strong> The software contains no analytics, crash reporting, or usage tracking that reports to us.</li>

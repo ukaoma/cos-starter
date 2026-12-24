@@ -40,8 +40,8 @@
   "name": "COS Control",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "macOS 14 or later, Apple Silicon",
-  "softwareVersion": "0.5.497",
-  "downloadUrl": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.497/COS-Control-macOS-arm64-0.5.497.zip",
+  "softwareVersion": "0.5.504",
+  "downloadUrl": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.504/COS-Control-macOS-arm64-0.5.504.zip",
   "url": "https://www.gotcos.com/control/",
   "description": "A native macOS menu-bar controller for the open-source COS Glasses server. Monitor local transcription, background replies, meeting recovery, safe updates, rollback, and diagnostics.",
   "author": {"@type": "Person", "name": "Miles Ukaoma", "url": "https://milesukaoma.com"},
@@ -935,6 +935,8 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
 .t-run .path h3{color:var(--fg)}
 .t-run .path p,.paper .t-run .path p{color:var(--muted)}
 .paper .t-run .path p.sha{color:var(--muted)}
+.paper .t-run .path p a:not(.btn){color:var(--gold);text-decoration:underline}
+.paper .t-run .path p code{color:var(--fg);background:rgba(251,238,221,.1)}
 .t-match .part{border:0;padding:0;background:none}
 .t-match .part h3{margin:0 0 8px}
 @media (max-width:1079px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"life life" "panel panel" "web lens" "run run" "match match"}.t-panel .frag-panel{max-width:620px}}
@@ -1271,7 +1273,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
       <h1>Your AI sessions. One calm place.</h1>
       <p class="ah-sub">Meet COS Control, your Mac companion for Claude, Codex and Cursor. See what’s running and reply in the right thread. Check Sessions, Workers for the optional Background Worker download.</p>
       <div class="ah-cta">
-        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.497/COS-Control-macOS-arm64-0.5.497.zip" download>Download for Mac</a>
+        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.504/COS-Control-macOS-arm64-0.5.504.zip" download>Download for Mac</a>
         <a class="btn ghost ah-win" href="#windows-access" data-windows-jump hidden>Get the Windows test build</a>
         <a class="ah-ln" href="#install">Get running in a few steps</a>
         <a class="ah-ln" href="#background-worker">Explore Background Worker</a>
@@ -1359,7 +1361,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
     </div>
 
     <div class="cx-notes">
-      <p class="byline">v0.5.497 &middot; macOS 14+ &middot; Apple Silicon<br>Developer ID signed. Notarized by Apple. No Homebrew or npm needed for core setup.</p>
+      <p class="byline">v0.5.504 &middot; macOS 14+ &middot; Apple Silicon<br>Developer ID signed. Notarized by Apple. No Homebrew or npm needed for core setup.</p>
     </div>
   </div>
 </header>
@@ -1419,7 +1421,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           <div class="aw-side">
             <p class="aw-logo" aria-hidden="true"><img src="../assets/logo-mark.svg" alt="" width="16" height="17"><b>COS</b> Control</p>
             <div class="vtabs" role="tablist" aria-label="Activity views">
-              <button class="vtoday" role="tab" id="vt-today" aria-controls="vp-today" aria-selected="true" data-v="today"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 10 4l6.5 5.5M5 8.5V16h10V8.5"/></svg><span class="vs-t"><b>Today</b><small class="hot">1 recording, 3 need you</small></span></button>
+              <button class="vtoday" role="tab" id="vt-today" aria-controls="vp-today" aria-selected="true" data-v="today"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 10 4l6.5 5.5M5 8.5V16h10V8.5"/></svg><span class="vs-t"><b>Today</b><small class="hot">1 recording, 2 need you</small></span></button>
               <button class="vtab" role="tab" id="vt-messages" aria-controls="vp-messages" aria-selected="false" data-v="messages"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.2A1.7 1.7 0 0 1 4.7 3.5h10.6A1.7 1.7 0 0 1 17 5.2v6.1a1.7 1.7 0 0 1-1.7 1.7H7.6L4 16.2v-3.2h-.3A.7.7 0 0 1 3 12.3z"/></svg><span class="vs-t"><b>Messages <em>9</em></b><small>Morning brief reached the glasses at 7:00 AM</small></span></button>
               <button class="vtab" role="tab" id="vt-speakers" aria-controls="vp-speakers" aria-selected="false" data-v="speakers"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8v4M7 5.5v9M10 3v14M13 6.5v7M16 9v2"/></svg><span class="vs-t"><b>Speakers</b><small class="hot">2 voices to name</small></span></button>
               <button class="vtab" role="tab" id="vt-meetings" aria-controls="vp-meetings" aria-selected="false" data-v="meetings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 3v3M13 3v3"/></svg><span class="vs-t"><b>Meetings</b><small>Next at 3:30 PM</small></span></button>
@@ -1437,16 +1439,23 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
 
             <!-- Today -->
             <div class="vpanel aw-pane" role="tabpanel" id="vp-today" aria-labelledby="vt-today" data-open="true">
-              <div class="t-head aw-row"><p class="t-h">Today <small>Tuesday, June 9, 3:45 PM</small></p><span class="t-ask"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.4q1.3 5.3 6.6 6.6Q11.3 11.3 10 16.6 8.7 11.3 3.4 10 8.7 8.7 10 3.4Z"/></svg>Ask COS, start a recording, open a session<kbd>&#8984;K</kbd></span></div>
+              <div class="t-head aw-row"><p class="t-h">Today <small>Tuesday, June 9, 3:05 PM</small></p><span class="t-ask"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.4q1.3 5.3 6.6 6.6Q11.3 11.3 10 16.6 8.7 11.3 3.4 10 8.7 8.7 10 3.4Z"/></svg>Ask COS, start a recording, open a session<kbd>&#8984;K</kbd></span></div>
               <div class="t-rec aw-row"><i class="dot"></i><span><b>Recording from 1:00 PM</b><small>Recording on your glasses, 2 h 44 min</small></span><span class="t-rec-r">Stop it on the glasses<span class="b">Live view</span></span></div>
-              <p class="t-brief aw-row">Three things need you, and the Q3 launch review starts at 3:30 PM. Two agents are working.</p>
+              <p class="t-brief aw-row">Two things need you, and the Q3 launch review starts at 3:30 PM. Two agents are working.</p>
               <div class="t-cols">
-                <div class="t-needs">
-                  <div class="t-card-h aw-row"><b>Needs you <em>3</em></b><span class="b">Next <kbd>&#8984;]</kbd></span></div>
-                  <div class="t-need aw-row"><p><b>Name a voice from Lakeside parity walkthrough (G2)</b><time>1 d</time></p><small>Sounds like Priya Raman, similarity 0.71.</small><span class="t-acts"><span class="b">Yes, Priya Raman</span><span class="b">Someone else</span><span class="ln">Listen</span></span><small>6 samples held</small></div>
-                  <div class="t-need aw-row"><p><b>Name a voice from Pipeline review (G2)</b><time>1 d</time></p><small>Sounds like Jordan Pierce, similarity 0.58.</small><span class="t-acts"><span class="b">Yes, Jordan Pierce</span><span class="b">Someone else</span><span class="ln">Listen</span></span><small>4 samples held</small></div>
-                  <div class="t-need aw-row"><p><b>Review Northwind renewal follow-up</b><time>2 h</time></p><small>The Work card is waiting on your review before it moves on.</small><span class="t-acts"><span class="b">Review</span><span class="ln">Open in Work</span></span><small>In Work</small></div>
-                  <p class="t-more aw-row">Show 1 more: review 4 memories</p>
+                <div class="t-side">
+                  <div class="t-needs">
+                    <div class="t-card-h aw-row"><b>Needs you <em>2</em></b><span class="b">Next <kbd>&#8984;]</kbd></span></div>
+                    <div class="t-need aw-row"><p><b>Agent routing</b><time>2 min</time></p><small>Waiting on a permission.</small><span class="t-acts"><span class="b">Open session</span></span><small>In Cursor</small></div>
+                    <div class="t-need aw-row"><p><b>Review Northwind renewal follow-up</b><time>2 h</time></p><small>The Work card is waiting on your review before it moves on.</small><span class="t-acts"><span class="b">Review</span><span class="ln">Open in Work</span></span><small>In Work</small></div>
+                  </div>
+                  <div class="t-next aw-row">
+                    <b class="t-nh">Later</b>
+                    <p><b>Name a voice from Lakeside parity walkthrough (G2)</b><small>Sounds like Priya Raman, similarity 0.71.</small></p>
+                    <span class="t-acts"><span class="b">Yes, Priya Raman</span><span class="b">Someone else</span><span class="ln">Listen</span></span>
+                    <p><b>Name a voice from Pipeline review (G2)</b><small>Sounds like Jordan Pierce, similarity 0.58.</small></p>
+                    <p><b>Review 4 memories</b></p>
+                  </div>
                 </div>
                 <div class="t-side">
                   <div class="t-run">
@@ -1458,7 +1467,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
                     <div class="t-srow aw-row"><span class="pv o">Claude Code</span><span class="t-s"><b>Session search rework</b><small>finished 4 min ago</small></span><span class="ln">Open</span></div>
                   </div>
                   <div class="t-next aw-row">
-                    <b class="t-nh">Next up</b>
+                    <b class="t-nh">Next</b>
                     <p><b>3:30 PM Q3 launch review</b><small>Starts at 3:30 PM</small></p>
                     <span class="t-acts"><span class="b pri">Prep me</span><span class="ln">Open meeting</span><span class="ln">Add context</span></span>
                   </div>
@@ -1589,7 +1598,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
       </div>
       <p class="aw-cap">A recreation of the Activity window with invented names, not a screenshot.</p>
       <div class="vlines">
-        <p class="vline" data-v="today">Today: what needs you, what is running, and what is next. <a href="/control/docs/#activity">In the guide</a></p>
+        <p class="vline" data-v="today">Today: what needs you, what is running, what is next, and what can wait. <a href="/control/docs/#activity">In the guide</a></p>
         <p class="vline" data-v="messages" hidden>Every turn your glasses took, with what it was looking at. <a href="/control/docs/#view-messages">In the guide</a></p>
         <p class="vline" data-v="speakers" hidden>Listen. Name. Review what changes. <a href="/control/docs/#view-speakers">In the guide</a></p>
         <p class="vline" data-v="meetings" hidden>Ask live or after saving. <a href="/control/docs/#view-meetings">In the guide</a></p>
@@ -2016,10 +2025,10 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           <p>An update stages a new generation, runs a real query on every installed provider, and switches only once one proves; if proof fails, the prior version is restored.</p>
         </article>
         <article class="tile t-panel">
-          <div class="frag frag-panel"><div class="rig cc" role="img" aria-label="COS Control menu-bar panel: managed server healthy on 7.0.198 with verified ownership, Memory and threads ready through the authenticated notes folder bridge, scheduled recovery, local transcription, meeting sync, and AI apps.">
+          <div class="frag frag-panel"><div class="rig cc" role="img" aria-label="COS Control menu-bar panel: managed server healthy on 7.0.204 with verified ownership, Memory and threads ready through the authenticated notes folder bridge, scheduled recovery, local transcription, meeting sync, and AI apps.">
       <div class="rig-top"><b>COS Control</b><span><i class="lamp"></i>running</span></div>
       <div class="cc-panel">
-        <div class="cc-row"><span class="cc-k">Server</span><b class="cc-v ok">Managed &middot; 7.0.198</b></div>
+        <div class="cc-row"><span class="cc-k">Server</span><b class="cc-v ok">Managed &middot; 7.0.204</b></div>
         <div class="cc-row"><span class="cc-k">Ownership</span><b class="cc-v ok">Verified direct PID</b></div>
         <div class="cc-row"><span class="cc-k">Recovery</span><b class="cc-v ok">Scheduled</b></div>
         <div class="cc-row"><span class="cc-k">Local Whisper</span><b class="cc-v ok">Ready</b></div>
@@ -2067,12 +2076,12 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           <span class="ptag">Recommended</span>
           <h3>COS Control</h3>
           <p>Best for daily use. Guided setup once, automatic launch at login, menu-bar status, checks, safe restart, update, and rollback. Already run your own server? It can adopt and manage that in place, with no reinstall and no re-pairing.</p>
-          <div class="actions"><a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.497/COS-Control-macOS-arm64-0.5.497.zip" download>Download v0.5.497</a></div>
+          <div class="actions"><a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.504/COS-Control-macOS-arm64-0.5.504.zip" download>Download v0.5.504</a></div>
           <details class="verify">
             <summary>Verify this download</summary>
             <p>Confirm the file matches before you run it:</p>
-            <div class="cmd"><span class="p">$</span><code>shasum -a 256 COS-Control-macOS-arm64-0.5.497.zip</code></div>
-            <p class="sha">SHA-256<br>ab217c31ed45f7a144f80e5905d17844bfa974a732f720dede5da879d99ca229</p>
+            <div class="cmd"><span class="p">$</span><code>shasum -a 256 COS-Control-macOS-arm64-0.5.504.zip</code></div>
+            <p class="sha">SHA-256<br>4869961612732e0f1ce89d361cf0ba16e0e423675d7f7f2a4eb652f432916a1f</p>
           </details>
         </div>
             <div class="path">
@@ -2085,7 +2094,7 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
           </div>
         </article>
         <article class="tile t-match">
-          <div class="part" id="matched-release"><h3>Control 0.5.497 and server 7.0.198</h3><p>Check Background Worker availability in Sessions, return to the page you came from with Back and review the shared Coordination log in Work. <a href="/control/docs/#release-497">Read the release notes</a>.</p></div>
+          <div class="part" id="matched-release"><h3>Control 0.5.504 and server 7.0.204</h3><p>Today is sorted into Now, Next and Later. Photos, videos and PDFs go in one question. You can choose how COS names voices in new glasses recordings. Before you update, stop any recording and wait until it shows as saved. Update COS Control first, then the server. <a href="/control/docs/#release-504">Read the release notes</a>.</p></div>
         </article>
       </div>
     </div>
@@ -2096,11 +2105,11 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
       <h2>Take the terminal out of the loop.</h2>
       <p>Install once and the server just runs. Update, diagnose and recover from the menu bar, with the same open-source runtime underneath.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.497/COS-Control-macOS-arm64-0.5.497.zip" download>Download for Mac</a>
+        <a class="btn primary" href="https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.504/COS-Control-macOS-arm64-0.5.504.zip" download>Download for Mac</a>
         <a class="btn ghost" href="https://github.com/ukaoma/cos-starter" rel="noopener">View on GitHub</a>
         <a class="btn ghost" href="/harness/">See the harness</a>
       </div>
-      <p class="byline">v0.5.497 &middot; macOS 14+ &middot; Apple silicon &middot; one AI app signed in &middot; open source</p>
+      <p class="byline">v0.5.504 &middot; macOS 14+ &middot; Apple silicon &middot; one AI app signed in &middot; open source</p>
       <ol class="cl-steps" aria-label="Get running"><li>Download</li><li>Unzip</li><li>Move to Applications</li><li>Open COS and choose Set up everything or Set up step by step</li><li>When COS says it is ready, choose Open Activity</li><li>Send your first task</li></ol>
       <p class="cl-guide"><a href="/control/docs/">Read the Mac guide</a></p>
     </div>
@@ -2119,8 +2128,8 @@ button.aw-b{cursor:pointer;font-family:inherit;min-height:32px}
             <div class="ua-rows ua-inline" id="uaRows" hidden><a class="ua-go" data-ua="claude" href="#unstuck">Claude</a><a class="ua-go" data-ua="codex" href="#unstuck">Codex</a><a class="ua-go" data-ua="cursor" href="#unstuck">Cursor</a><button class="ua-go" type="button" id="uaCopy">Copy prompt</button></div>
             <p class="ua-status" id="uaStatus" role="status" aria-live="polite"></p>
             <p class="ua-note">Claude and Codex open a new chat with the prompt filled in. Cursor shows a box to confirm and needs a folder open. Copy prompt works with any AI app that can run commands on your Mac.</p>
-            <details class="help-d2"><summary>Do it by hand</summary><ol class="ua-steps"><li><b>Download the current COS Control.</b> Use <strong>Download for Mac</strong> in the menu above, or <a href="https://github.com/ukaoma/cos-starter/releases/latest/download/COS-Control-macOS-arm64-latest.zip" download>this direct link</a>. The file is large, about 1.5 GB, so give it a few minutes.</li><li><b>Unzip it.</b> Open the ZIP from your Downloads folder. You get <code>COS Control.app</code>.</li><li><b>Replace the old copy.</b> If a meeting is recording, stop and save it first. Then quit COS Control from its menu bar icon, drag the new <code>COS Control.app</code> into your Applications folder, and choose <strong>Replace</strong>. Open it.</li></ol></details>
-            <details class="ua-prompt" id="uaPrompt"><summary>Read the exact prompt</summary><pre id="unstuckPrompt">I need you to update COS Control on my Mac by hand. The in-app update shows "Download timed out" because the new download is about 1.5 GB and older copies of the app only wait about two minutes for it. You will download the update yourself, check it, and swap it in. Run the commands yourself, one step at a time. After each step, tell me in one or two plain sentences what you found. If a check fails, or anything differs from this runbook, stop and tell me. Do not improvise.
+            <details class="help-d2"><summary>Do it by hand</summary><ol class="ua-steps"><li><b>Download the current COS Control.</b> Use <strong>Download for Mac</strong> in the menu above, or <a href="https://github.com/ukaoma/cos-starter/releases/latest/download/COS-Control-macOS-arm64-latest.zip" download>this direct link</a>. The file is large, about 1.6 GB, so give it a few minutes.</li><li><b>Unzip it.</b> Open the ZIP from your Downloads folder. You get <code>COS Control.app</code>.</li><li><b>Replace the old copy.</b> If a meeting is recording, stop and save it first. Then quit COS Control from its menu bar icon, drag the new <code>COS Control.app</code> into your Applications folder, and choose <strong>Replace</strong>. Open it.</li></ol></details>
+            <details class="ua-prompt" id="uaPrompt"><summary>Read the exact prompt</summary><pre id="unstuckPrompt">I need you to update COS Control on my Mac by hand. The in-app update shows "Download timed out" because the new download is about 1.6 GB and older copies of the app only wait about two minutes for it. You will download the update yourself, check it, and swap it in. Run the commands yourself, one step at a time. After each step, tell me in one or two plain sentences what you found. If a check fails, or anything differs from this runbook, stop and tell me. Do not improvise.
 
 Hard rules:
 - Never use sudo. Never use pkill or killall. Never use rm -rf. Never turn off Gatekeeper. Never remove the quarantine flag.
@@ -2141,7 +2150,7 @@ b. Ask me: "Is COS Control or COS Glasses recording a meeting right now? Check t
 Step 3. Download the latest release. There is no time limit, because this is the part that timed out.
 Make the folder: mktemp -d
 Check free space with df -h on that folder. I need at least 8 GB free.
-The ZIP is about 1.5 GB and your shell tool may stop long commands, so run the download in the background and check on it until it finishes. If it is cut off, run the same command again; -C - resumes it.
+The ZIP is about 1.6 GB and your shell tool may stop long commands, so run the download in the background and check on it until it finishes. If it is cut off, run the same command again; -C - resumes it.
 curl -L --fail --retry 5 -C - -o "&lt;temp folder&gt;/COS-Control.zip" "https://github.com/ukaoma/cos-starter/releases/latest/download/COS-Control-macOS-arm64-latest.zip"
 curl -L --fail -o "&lt;temp folder&gt;/COS-Control.zip.sha256" "https://github.com/ukaoma/cos-starter/releases/latest/download/COS-Control-macOS-arm64-latest.zip.sha256"
 Then print two values:
