@@ -354,7 +354,7 @@ footer{overflow:hidden}
     <li>
       <p><strong>Install COS.</strong> The first line makes a folder for COS, called <code>cos-app</code>, in your user folder. The second line installs COS into it and takes about a minute. (works on our test machine from a file; installing it from npm is not yet tried on a PC)</p>
       <div class="cmd"><code>mkdir "$env:USERPROFILE\cos-app"; cd "$env:USERPROFILE\cos-app"; Set-Content package.json '{"private":true}'</code><button type="button">Copy</button></div>
-      <div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@latest"</code><button type="button">Copy</button></div>
+      <div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@windows"</code><button type="button">Copy</button></div>
     </li>
   </ol>
   <p>It worked when you see "added" and a number of packages. Type <code>npm.cmd</code>, not <code>npm</code>, because Windows often blocks the short form. For the same reason, type <code>npx.cmd</code> in PowerShell where another page says <code>npx</code>.</p>
@@ -446,7 +446,7 @@ footer{overflow:hidden}
 <h2>Update COS later</h2>
 <p>COS does not update itself on Windows. To update, stop it and run these two lines. Then start it again. (not yet tried on a PC)</p>
 <div class="cmd"><code>cd "$env:USERPROFILE\cos-app"</code><button type="button">Copy</button></div>
-<div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@latest"</code><button type="button">Copy</button></div>
+<div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@windows"</code><button type="button">Copy</button></div>
 </section>
 
 <section class="wrap chapter light" id="move-over-from-the-test-build">
@@ -459,7 +459,7 @@ footer{overflow:hidden}
 <li>
 <p><strong>Run these two lines.</strong> They replace the test build in the same folder.</p>
 <div class="cmd"><code>cd "$env:USERPROFILE\cos-app"</code><button type="button">Copy</button></div>
-<div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@latest"</code><button type="button">Copy</button></div>
+<div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@windows"</code><button type="button">Copy</button></div>
 </li>
 <li>
 <p><strong>Start COS</strong> with the same line as before.</p>

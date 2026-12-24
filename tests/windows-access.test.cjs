@@ -479,8 +479,9 @@ test('the guide page stays out of search and only the sign-up links to it',()=>{
 
 // COS comes by name from npm since 7.0.204. A line that still names the file of the test build would install the old one.
 test('the guide installs COS by name from npm, and nothing offers the file of the test build any more',()=>{
-  const line='<div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@latest"</code>';
+  const line='<div class="cmd"><code>npm.cmd install "@gotcos/glasses-server@windows"</code>';
   assert.equal(guide.split(line).length-1,3,'install, update, and move over from the test build');
+  assert.ok(!guide.includes('glasses-server@latest'),'Windows testers get the version made for them');
   for(const text of [source,guide])assert.ok(!/\.tgz|releases\/download|PACKAGE_FILE_NAME|26 MB/.test(text));
   assert.ok(guide.indexOf('id="install"')<guide.indexOf('id="update-cos-later"')&&guide.indexOf('id="update-cos-later"')<guide.indexOf('id="move-over-from-the-test-build"'));
   // Nobody has done these on a PC yet, and the guide says so.
