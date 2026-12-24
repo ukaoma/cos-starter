@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "2026-11-24.1",
- "published": "2026-11-24",
+ "version": "2026-12-24.1",
+ "published": "2026-12-24",
  "models": [
   {
    "provider": "Anthropic",
@@ -21,6 +21,20 @@
   {
    "provider": "Anthropic",
    "ids": [
+    "claude-opus-5-6"
+   ],
+   "status": "priced",
+   "input": 4,
+   "output": 20,
+   "cacheRead": 0.2,
+   "cacheWrite": 5,
+   "cacheWriteLong": 8,
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "read": "2026-12-24"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
     "claude-opus-5-5"
    ],
    "status": "priced",
@@ -31,6 +45,20 @@
    "cacheWriteLong": 8,
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
    "read": "2026-11-09"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-sonnet-5-6"
+   ],
+   "status": "priced",
+   "input": 2,
+   "output": 10,
+   "cacheRead": 0.1,
+   "cacheWrite": 2.5,
+   "cacheWriteLong": 4,
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "read": "2026-12-24"
   },
   {
    "provider": "Anthropic",
@@ -176,6 +204,31 @@
    "cacheWriteLong": 2,
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
    "read": "2026-11-09"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-6.3-astra"
+   ],
+   "status": "priced",
+   "input": 8.0,
+   "output": 40.0,
+   "cacheRead": 0.4,
+   "cacheWrite": 10.0,
+   "cacheWriteLong": 20.0,
+   "tiers": [
+    {
+     "promptOver": 272000,
+     "input": 16.0,
+     "output": 60.0,
+     "cacheRead": 0.8,
+     "cacheWrite": 20.0,
+     "cacheWriteLong": 40.0
+    }
+   ],
+   "pricesCacheWrites": false,
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "read": "2026-12-24"
   },
   {
    "provider": "OpenAI",
