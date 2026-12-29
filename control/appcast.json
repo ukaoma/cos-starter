@@ -2,17 +2,34 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.504",
-      "build": 559,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.504/COS-Control-macOS-arm64-0.5.504.zip",
-      "sha256": "4869961612732e0f1ce89d361cf0ba16e0e423675d7f7f2a4eb652f432916a1f",
+      "version": "0.5.516",
+      "build": 571,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.516/COS-Control-macOS-arm64-0.5.516.zip",
+      "sha256": "465d4ca0fd0b5d784677824eb9904b0d93d1a19edc6f32c7037adfc252c35dc0",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.204",
-      "publishedAt": "2026-12-24T13:46:42Z",
-      "notes": "Before you update, stop any recording and wait until it shows as saved. Update COS Control first, then the server to 7.0.204. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. Finish uploads and running jobs too: COS Control waits for them by itself only from the next update on. New: it tells you when a recording was never saved, and has a new Today and a simpler pet. Plus everything in 0.5.497.",
+      "serverTarget": "7.0.218",
+      "publishedAt": "2026-12-29T02:03:08Z",
+      "notes": "Update COS Control first, then the server to 7.0.218. If you have a version before 0.5.504, stop any recording and wait until it shows as saved, and finish uploads and running jobs. From 0.5.504 on, COS Control holds the update by itself while they run. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. New: answer a permission from your phone while the Mac still asks, a message is not sent twice when COS cannot tell whether it arrived, Hey Even can use your home city, and Usage has list prices for three newer models. Plus everything in 0.5.504.",
       "whatsNew": {
-        "summary": "Before you update, stop any recording and wait until it shows as saved. Update COS Control first, then the server to 7.0.204. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. Finish uploads and running jobs too: COS Control waits for them by itself only from the next update on. New: it tells you when a recording was never saved, and has a new Today and a simpler pet. Plus everything in 0.5.497.",
+        "summary": "Update COS Control first, then the server to 7.0.218. If you have a version before 0.5.504, stop any recording and wait until it shows as saved, and finish uploads and running jobs. From 0.5.504 on, COS Control holds the update by itself while they run. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. New: answer a permission from your phone while the Mac still asks, a message is not sent twice when COS cannot tell whether it arrived, Hey Even can use your home city, and Usage has list prices for three newer models. Plus everything in 0.5.504.",
         "sections": [
+          {
+            "title": "0.5.516",
+            "items": [
+              "With server 7.0.218, Control Web on your phone can show a permission that a Claude session on your Mac asks for, while the Mac still asks. Allow and Deny each take a second tap, and Allow counts only when the button stood still under your finger. Open Control Web on your phone once. For requests that come while you use the Mac, choose Reinstall hooks on Sessions here.",
+              "With server 7.0.218, when COS cannot tell whether your message reached a session, your words come back to the box and it says so. While that notice stands, sending the same words again does not send them twice. A paused session offers \"Release and send\" when you have something to send, and \"Release this session\" when you do not.",
+              "With server 7.0.218, answers you tap now get through while a session's helpers are still working. If the question was answered somewhere else first, yours is not sent, and the card says so. An answered question no longer asks, on the list and the dots too. It says \"Answered, waiting to land\" until your answer has landed, and it asks again if you take the answer back or it does not go through.",
+              "With server 7.0.218, a session's question also shows inside the open session on Control Web. When you answer from Messages, your message stays under that session and shows whether it is queued, delivered, being worked on or answered. If the session is still busy, your answer waits in line and lands at its next step. You can take it back until then.",
+              "With server 7.0.218, Messages in Control Web can show only your own messages and COS's answers. The switch is at the top and is off until you turn it on. Work > Coordination shows the latest update or reply, and Steer now sends a message to a listening Codex session. Queued in Codex means it is waiting on the Mac.",
+              "With server 7.0.218, Control Web opens with the COS mark coming together in amber glass while the app loads. A tap ends it. Changing tabs has depth: the page you leave clears away and the next one is already under it. With Reduce Motion on, the opening does not play and tabs change at once.",
+              "With server 7.0.218, and with Hey Even turned on, save your home city with its state in Settings, Meeting assistant. One you saved earlier for fact checks counts too. A weather question that names no place is then answered for that city and says \"(saved home)\". \"What's the weather at home?\" works wherever you are. Hey Even still asks which city when something says you are elsewhere.",
+              "A question to Hey Even such as \"Where can we eat tonight?\" also uses your home city. For this, its name goes to the forecast service and to the assistant you chose for Hey Even. To turn it off, clear the home city. Fact checks then start from your phone's area.",
+              "With server 7.0.218, and with Hey Even turned on, say \"Tell the orchestrator\" and your words. Hey Even names the session it found, reads your words back and sends them only after your yes. You can also ask how the work stands.",
+              "With server 7.0.218, when a web search does not find the exact product you named, Hey Even is told to say so and to ask, and not to answer for a similar one. It also says when a note could not be saved to memory. After a pause, or when you call somebody by name, it weighs whether your words were meant for it.",
+              "Usage has list prices for Opus 5.6, Sonnet 5.6 and GPT-6.3 Astra. On the day you update, and on days recorded before it, amounts for Opus 5.6 and Sonnet 5.6 can read too low and show a plus sign. With server 7.0.218, Usage in Control Web also fills in days that were recorded without a price. An amount worked out from a similar model says est.",
+              "Settings, System and updates names the newest public version and the version before yours, with a button that takes the server back to it. With server 7.0.218, a permission on your glasses shows more of the command. When the Background Worker asks you a question on a low screen, Yes and No are in view."
+            ]
+          },
           {
             "title": "0.5.504",
             "items": [

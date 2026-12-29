@@ -37,7 +37,7 @@
 <script>document.documentElement.className+=' js';</script>
 <!--
   gotcos.com/control/docs · COS Control user guide for Mac.
-  Covers COS Control 0.5.504 (build 559) · server @gotcos/glasses-server 7.0.204.
+  Covers COS Control 0.5.516 (build 571) · server @gotcos/glasses-server 7.0.218.
   Source material includes the Control and server release notes, the app interface, What's New
   and copy already published on /control, /docs and /wizard.
   Recent release notes mirror the shipped facts documented in /docs.
@@ -61,7 +61,7 @@
     "name": "COS Control",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later, Apple Silicon",
-    "softwareVersion": "0.5.504",
+    "softwareVersion": "0.5.516",
     "url": "https://www.gotcos.com/control/"
   }
 }
@@ -505,7 +505,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 <aside class="docs-side" aria-label="Guide contents">
   <div class="sb-head">
     <span class="sb-title">Mac user guide</span>
-    <span class="sb-ver">Control 0.5.504</span>
+    <span class="sb-ver">Control 0.5.516</span>
   </div>
   <nav class="sb-nav" aria-label="Chapters">
     <a href="#top">Start</a>
@@ -535,8 +535,8 @@ p a.btn,.lead a.btn{text-decoration:none}
   <h1>COS Control, <span class="it goldt">from first run to fixes.</span></h1>
   <p class="lead">COS Control is the Mac companion for COS. It runs the COS server for you, puts your Claude, Codex and Cursor sessions in one place, dictates into any app, records Mac meetings and tracks Work. This guide covers every view and setting in the current release, and what to do when something looks stuck.</p>
   <div class="badges">
-    <span class="chip">Control <b>0.5.504</b> · build 559</span>
-    <span class="chip">Server <b>7.0.204</b></span>
+    <span class="chip">Control <b>0.5.516</b> · build 571</span>
+    <span class="chip">Server <b>7.0.218</b></span>
     <span class="chip">macOS 14+</span>
     <span class="chip">Apple silicon</span>
   </div>
@@ -544,6 +544,7 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="whatsnew" aria-labelledby="wn-h">
     <h2 id="wn-h">What&rsquo;s new</h2>
     <ul class="wn-list">
+      <li><a href="#release-516"><b>0.5.516 / server 7.0.218</b><span>Answer a permission from your phone while the Mac still asks. A message is not sent twice when COS cannot tell whether it arrived. Hey Even can use your home city.</span></a></li>
       <li><a href="#release-504"><b>0.5.504 / server 7.0.204</b><span>Today is sorted into Now, Next and Later. Photos, videos and PDFs go in one question. You can choose how COS names voices in new glasses recordings.</span></a></li>
       <li><a href="#release-497"><b>0.5.497 / server 7.0.198</b><span>Check Background Worker availability in Sessions, return to the page you came from with Back and review the shared Coordination log in Work.</span></a></li>
       <li><a href="#release-476"><b>0.5.476 / server 7.0.182</b><span>The Even Dashboard Sessions widget can read from your own Mac with server 7.0.182, and Jedi Miles Windu has new Vaapad combat poses.</span></a></li>
@@ -876,7 +877,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Prepare before the call</h3>
     <p><strong>Prep me</strong> opens a draft on Mac and COS Control Web. Add notes and up to 10 files, then press <strong>Prep</strong>. With no notes, Prep uses the default brief. Keep replying to steer the preparation; your ordinary Ask draft stays separate.</p>
     <p>When the call starts, choose <strong>Add prep to this meeting</strong> and check the title, date and context preview. This adds a frozen copy of your prep notes and ready files to that specific live recording, where Live Ask and saved review can use them. COS does not attach prep automatically by matching titles or times. Later draft edits need another explicit add. Files without readable text remain in the draft but add no text to the prompt.</p>
-    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.204</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
+    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.218</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
   </div>
 
   <div class="sub" id="view-memories">
@@ -1237,7 +1238,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p><strong>The chart.</strong> One line sets it: <strong>All tokens</strong>, <strong>New tokens</strong> or <strong>API value</strong>, by tool, model or token type, per day, week or month, as stacked bars or lines. New tokens are input, output and cache writes. Weeks and months that are only partly over are lighter and stay out of the average line. Hover a bar to see what is in it. Click it, or use the arrows on the panel beside the chart, to see that period there, and <strong>Show the whole period</strong> to go back.</p>
     <p><strong>Day by day.</strong> For a period of about three weeks or more, a calendar shows every day, and each weekday row ends in that weekday&rsquo;s average. Click a day to look at it. An empty square means no logs, or no records when a tool or model is selected, which is not the same as zero. Past a year, the calendar shows the most recent weeks that fit, with a line saying so. <strong>Daily breakdown</strong> lists recorded days and sorts by date, tokens, records or API value.</p>
     <p><strong>The table.</strong> One table covers every tool and model, with share bars. <strong>Columns</strong> adds or removes Records, Cache reads, Per 1M new and Last used, and remembers your choice. Click a tool or model to filter to it. <strong>Copy data</strong> copies the selection as CSV or JSON.</p>
-    <p><strong>What the numbers mean.</strong> A + on a figure means some records have no verified price, and the footer names those models. A day or period with no price is left out of averages and never counts as $0. Neither cache counts nor API value measure subscription savings. Plan balances, reset times and distinct session counts are not in this ledger.</p>
+    <p><strong>What the numbers mean.</strong> A + on a figure means some records have no verified price, and the footer names those models. With server 7.0.218, Usage in Control Web also fills in days that were recorded without a price. An amount worked out from a similar model says est. A day or period with no price is left out of averages and never counts as $0. Neither cache counts nor API value measure subscription savings. Plan balances, reset times and distinct session counts are not in this ledger.</p>
     <p><strong>Settings.</strong> The gear pauses tracking with <strong>Track session usage on this Mac</strong>. While it is paused, a bar at the top says so and offers <strong>Resume tracking</strong>, which reads new logs at once; the page shows Paused in place of the update time and drops the month estimate, and Refresh shows what is recorded and reads no new logs. <strong>Count Cursor tokens</strong> shows when Cursor is on this Mac, and is off until you turn it on. It reads the Cursor command line sign-in from this Mac&rsquo;s Keychain and asks Cursor for your usage. If the sign-in is missing or expired, Usage offers a command to copy into Terminal, and if the Cursor command line itself is missing, the copy button gives the install command. If the Keychain gives no answer, COS asks again after 15 minutes, then less often, up to every 6 hours; a denial, or four timeouts in a row, stops it for 30 days.</p>
     <p><strong>COS cost.</strong> This view shows what COS itself used over 30 days, by job, apart from the sessions you run. Dollars are API value, not a bill. Most of what it shows today is an estimate: a row built only from character counts says Estimated and stays out of the measured total, and a + on a figure means some calls have no verified price. The optional monthly price field, which lets COS cost show COS&rsquo;s share, stays in this Mac&rsquo;s preferences and is never sent. COS cost reads only while its page is open, from the server&rsquo;s named ledgers, Work receipts and the session logs of Work and G2 runs, and a paused Usage reads no session logs for it either.</p>
     <p><strong>Codex logs.</strong> Most Codex logs are compressed. While tracking is on, Control reads them in the background from the moment it opens, a few seconds at a time, so Codex numbers climb over several passes and settle higher than before. You did not use more: older logs are now counted. Pausing tracking stops it.</p>
@@ -1279,7 +1280,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h2 id="worker-heading"><span class="num">8A.</span> Background Worker</h2>
     <p class="ch-sub">Start on your Mac. Check the result from your phone.</p>
     <p class="lead">Manage a Mac task in <strong>Sessions, Workers</strong>. Your request, steps, questions and answer stay together. You can leave the view and return while the task runs.</p>
-    <p class="note"><strong>Install on the Mac first.</strong> Control 0.5.504 offers Background Worker 1.0.9 as a separate, optional download on compatible Macs. <a href="#worker-help">What to do if Install is missing</a>.</p>
+    <p class="note"><strong>Install on the Mac first.</strong> Control 0.5.516 offers Background Worker 1.0.9 as a separate, optional download on compatible Macs. <a href="#worker-help">What to do if Install is missing</a>.</p>
     <p class="worker-links"><a href="#worker-setup">First task</a><a href="#worker-steer">Steer or stop</a><a href="#worker-voice">Voice</a><a href="#worker-phone">iPhone setup</a><a href="#worker-replay">Replay</a><a href="#worker-examples">Examples</a><a href="#worker-help">Fix a problem</a></p>
   </div>
 
@@ -1412,7 +1413,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 
   <div class="sub" id="meeting-assistant">
     <h3>Meeting assistant</h3>
-    <p>The <strong>Model</strong> used only when you ask during a meeting. Sonnet is the default for fresh settings; other chats keep their own models. <strong>Refresh models</strong> rereads what your AI offers. <strong>Home city</strong> is where fact checks start: city and state, no street address. Leave it blank to use your phone's area.</p>
+    <p>The <strong>Model</strong> used only when you ask during a meeting. Sonnet is the default for fresh settings; other chats keep their own models. <strong>Refresh models</strong> rereads what your AI offers. <strong>Home city</strong> is where fact checks start: city and state, no street address. Leave it blank to use your phone's area. With server 7.0.218 and Hey Even turned on, weather and questions such as where to eat use this city too. <a href="/docs/#hey-even-privacy">Where its name goes</a>.</p>
   </div>
 </section>
 
@@ -1506,13 +1507,13 @@ p a.btn,.lead a.btn{text-decoration:none}
       <li><strong>What's New in COS Control</strong> opens with a summary and what changed. Choose <strong>Download and install</strong>, or Cancel. Return never installs.</li>
       <li>COS downloads, showing the megabytes and the time left, then checks the file's SHA-256 and the app's signature. It quits and reopens by itself, usually within a minute. The glasses server keeps running. After an update, What's New opens once on its own.</li>
     </ol>
-    <p>Before you install 0.5.504, finish recordings, uploads and running jobs yourself. COS Control checks for them only from the next update on. From then on, an update waits while a meeting or a Mac recording runs, while a Mac recording is sent or saved, while a video uploads, and while the server names other work. The download stays ready as <strong>Finish installing</strong>. If COS Control cannot tell whether work is running, it refuses the first time and asks &ldquo;Update now?&rdquo; the second time. If an update cannot be installed, nothing changes and the banner says why, with <strong>Try again</strong>. Since 0.5.320, COS Control quits, installs and reopens by itself. If something holds it open for 75 seconds, the window says why nothing was installed instead of staying on Installing. The previous copy is kept outside Applications, at <code>~/Library/Application&nbsp;Support/COS&nbsp;Control/updates/previous/</code>, so macOS does not register it as your login app. There is no restore button for it in the app.</p>
+    <p>If you have a version before 0.5.504, finish recordings, uploads and running jobs yourself before you update. From 0.5.504 on, COS Control checks for them: an update waits while a meeting or a Mac recording runs, while a Mac recording is sent or saved, while a video uploads, and while the server names other work. The download stays ready as <strong>Finish installing</strong>. If COS Control cannot tell whether work is running, it refuses the first time and asks &ldquo;Update now?&rdquo; the second time. If an update cannot be installed, nothing changes and the banner says why, with <strong>Try again</strong>. Since 0.5.320, COS Control quits, installs and reopens by itself. If something holds it open for 75 seconds, the window says why nothing was installed instead of staying on Installing. The previous copy is kept outside Applications, at <code>~/Library/Application&nbsp;Support/COS&nbsp;Control/updates/previous/</code>, so macOS does not register it as your login app. There is no restore button for it in the app.</p>
     <p><strong>Updating by hand:</strong> quit the old Control, replace <code>/Applications/COS&nbsp;Control.app</code>, then open that installed copy. Updating Control does not restart the server.</p>
   </div>
   <div class="sub" id="server-updates">
     <h3>Updating the server</h3>
-    <p><strong>Before the update to 7.0.204:</strong> stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</p>
-    <p><strong>Update Server</strong> downloads the new release and verifies it, stages it as a new generation and switches to it. It then waits for health and a real query on at least one installed AI provider. If that proof fails, it restores the previous generation and tells you. Update Server will not move a Mac backward: if this Mac already runs a newer server than the latest release, it stops before anything is staged and says so. If Update Server still says that 7.0.198 is up to date, the new server is not out yet. Try again a little later. <strong>Roll back server</strong>, in Settings, System and updates, Advanced, goes back to a retained earlier generation (up to two are kept) and verifies it. In Settings it asks first. If you go back to server 7.0.198 or earlier, your choice for naming voices no longer applies, and new glasses recordings use Standard again.</p>
+    <p><strong>Before the update to 7.0.218:</strong> stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</p>
+    <p><strong>Update Server</strong> downloads the new release and verifies it, stages it as a new generation and switches to it. It then waits for health and a real query on at least one installed AI provider. If that proof fails, it restores the previous generation and tells you. Update Server will not move a Mac backward: if this Mac already runs a newer server than the latest release, it stops before anything is staged and says so. If Update Server still says that 7.0.204 is up to date, the new server is not out yet. Try again a little later. <strong>Roll back server</strong>, in Settings, System and updates, Advanced, goes back to a retained earlier generation (up to two are kept) and verifies it. In Settings it asks first. If you go back to server 7.0.198 or earlier, your choice for naming voices no longer applies, and new glasses recordings use Standard again.</p>
   </div>
 </section>
 
@@ -1642,6 +1643,15 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p class="ch-sub">Recent COS Control releases, newest first.</p>
     <p class="lead">Each release also opens in What's New inside the app. The full history is in the COS Control changelog.</p>
   </div>
+    <section class="note" id="release-516"><h3>Control 0.5.516 / server 7.0.218</h3>
+    <p><strong>Before you update.</strong> Stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</p>
+    <p><strong>Permissions on your phone.</strong> With server 7.0.218, Control Web can show a permission that a Claude session on your Mac asks for, while the Mac still asks. Allow and Deny each take a second tap. If a request is too long to show or hides a password, you can only deny it there. Open Control Web on your phone once. For requests that come while you use the Mac, choose <strong>Reinstall hooks</strong> on Sessions; COS Control reminds you until you do. Every device signed in to Control Web can answer, so keep sign-in links private. To go back to showing them only when nobody is at the Mac, set <code>COS_APPROVAL_BESIDE_MAC=0</code> for the server.</p>
+    <p><strong>Messages to your sessions.</strong> With server 7.0.218, when COS cannot tell whether your message reached a session, your words come back to the box and it says so. While that notice stands, sending the same words again does not send them twice. Answers you tap get through while a session&rsquo;s helpers are still working. If the session is busy, your answer waits in line, and you can take it back until it lands.</p>
+    <p><strong>Control Web.</strong> With server 7.0.218, Messages can show only your own messages and COS&rsquo;s answers. The switch is off until you turn it on. Coordination in Work shows who is at work and the latest update or reply. The app opens with a short animation, which a tap ends, and changing tabs has depth. With Reduce Motion on, neither plays.</p>
+    <p><strong>Hey Even.</strong> With server 7.0.218, a weather question that names no place is answered for the home city you saved. Say &ldquo;Tell the orchestrator&rdquo; and your words, and Hey Even reads them back and sends them only after your yes. <a href="/docs/#hey-even-can">What you can ask</a>.</p>
+    <p><strong>Usage.</strong> Opus 5.6, Sonnet 5.6 and GPT-6.3 Astra have list prices. On the day you update, and on days recorded before it, amounts for Opus 5.6 and Sonnet 5.6 can read too low and show a plus sign.</p>
+    <p><strong>System and updates.</strong> It names the newest public version and the version before yours, with a button that takes the server back to it.</p>
+    </section>
     <section class="note" id="release-504"><h3>Control 0.5.504 / server 7.0.204</h3>
     <p><strong>Before you update.</strong> Stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</p>
     <p><strong>Updating COS Control.</strong> From the next update on, COS Control does not install an update while a Mac recording runs, is sent or is saved, or while the server names other work. The download stays ready as Finish installing.</p>
