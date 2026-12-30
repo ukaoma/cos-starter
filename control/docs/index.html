@@ -37,7 +37,7 @@
 <script>document.documentElement.className+=' js';</script>
 <!--
   gotcos.com/control/docs · COS Control user guide for Mac.
-  Covers COS Control 0.5.516 (build 571) · server @gotcos/glasses-server 7.0.218.
+  Covers COS Control 0.5.517 (build 572) · server @gotcos/glasses-server 7.0.219.
   Source material includes the Control and server release notes, the app interface, What's New
   and copy already published on /control, /docs and /wizard.
   Recent release notes mirror the shipped facts documented in /docs.
@@ -51,7 +51,7 @@
   "url": "https://www.gotcos.com/control/docs/",
   "mainEntityOfPage": "https://www.gotcos.com/control/docs/",
   "inLanguage": "en",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-29",
   "proficiencyLevel": "Beginner",
   "image": "https://www.gotcos.com/assets/banner.png?v=2",
   "author": {"@type": "Person", "name": "Miles Ukaoma", "url": "https://milesukaoma.com"},
@@ -61,7 +61,7 @@
     "name": "COS Control",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 14 or later, Apple Silicon",
-    "softwareVersion": "0.5.516",
+    "softwareVersion": "0.5.517",
     "url": "https://www.gotcos.com/control/"
   }
 }
@@ -505,7 +505,7 @@ p a.btn,.lead a.btn{text-decoration:none}
 <aside class="docs-side" aria-label="Guide contents">
   <div class="sb-head">
     <span class="sb-title">Mac user guide</span>
-    <span class="sb-ver">Control 0.5.516</span>
+    <span class="sb-ver">Control 0.5.517</span>
   </div>
   <nav class="sb-nav" aria-label="Chapters">
     <a href="#top">Start</a>
@@ -535,8 +535,8 @@ p a.btn,.lead a.btn{text-decoration:none}
   <h1>COS Control, <span class="it goldt">from first run to fixes.</span></h1>
   <p class="lead">COS Control is the Mac companion for COS. It runs the COS server for you, puts your Claude, Codex and Cursor sessions in one place, dictates into any app, records Mac meetings and tracks Work. This guide covers every view and setting in the current release, and what to do when something looks stuck.</p>
   <div class="badges">
-    <span class="chip">Control <b>0.5.516</b> · build 571</span>
-    <span class="chip">Server <b>7.0.218</b></span>
+    <span class="chip">Control <b>0.5.517</b> · build 572</span>
+    <span class="chip">Server <b>7.0.219</b></span>
     <span class="chip">macOS 14+</span>
     <span class="chip">Apple silicon</span>
   </div>
@@ -544,6 +544,7 @@ p a.btn,.lead a.btn{text-decoration:none}
   <div class="whatsnew" aria-labelledby="wn-h">
     <h2 id="wn-h">What&rsquo;s new</h2>
     <ul class="wn-list">
+      <li><a href="#release-517"><b>0.5.517 / server 7.0.219</b><span>Claude Opus and Claude Fable can answer Hey Even too, and your choice of today stays. COS answers sooner after it starts on a Mac with many saved meetings.</span></a></li>
       <li><a href="#release-516"><b>0.5.516 / server 7.0.218</b><span>Answer a permission from your phone while the Mac still asks. A message is not sent twice when COS cannot tell whether it arrived. Hey Even can use your home city.</span></a></li>
       <li><a href="#release-504"><b>0.5.504 / server 7.0.204</b><span>Today is sorted into Now, Next and Later. Photos, videos and PDFs go in one question. You can choose how COS names voices in new glasses recordings.</span></a></li>
       <li><a href="#release-497"><b>0.5.497 / server 7.0.198</b><span>Check Background Worker availability in Sessions, return to the page you came from with Back and review the shared Coordination log in Work.</span></a></li>
@@ -749,6 +750,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <li>Copy the agent name, COS, this Mac&rsquo;s Tailscale address and the token, then paste them into the Even App, Even AI, Settings, Agent configuration, Custom agent. The token is copied, never shown, and the clipboard clears in 60 seconds.</li>
     <li>Two switches: <strong>Hey Even</strong> and <strong>Let Hey Even start and steer agents</strong>. Turning on agents shows the warning first: a spoken yes near your glasses can start a new agent session, nudge a running one or run a routine on this Mac, and those agents run without asking permission.</li>
     <li>A new install starts with both on. An updated install keeps its settings until you turn Hey Even on here.</li>
+    <li><strong>Hey Even model</strong> chooses who answers. With COS Control 0.5.517 and server 7.0.219 you can choose Claude Sonnet, Haiku, Opus or Fable, here and on Control Web. The model you use now stays until you choose another. Under the list COS says how long the chosen one usually takes on your Mac. Codex, Cursor and Ollama are in the list too, but cannot be chosen for Hey Even yet.</li>
     <li><strong>Check again</strong> asks the server for a fresh answer. If the server is older, the card says to update COS on this Mac and still shows the steps.</li>
   </ul>
   <p>With server 7.0.204, answers are about four short lines. Say &ldquo;Say more&rdquo; right after, within 10 minutes, for the rest.</p>
@@ -877,7 +879,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h3>Prepare before the call</h3>
     <p><strong>Prep me</strong> opens a draft on Mac and COS Control Web. Add notes and up to 10 files, then press <strong>Prep</strong>. With no notes, Prep uses the default brief. Keep replying to steer the preparation; your ordinary Ask draft stays separate.</p>
     <p>When the call starts, choose <strong>Add prep to this meeting</strong> and check the title, date and context preview. This adds a frozen copy of your prep notes and ready files to that specific live recording, where Live Ask and saved review can use them. COS does not attach prep automatically by matching titles or times. Later draft edits need another explicit add. Files without readable text remain in the draft but add no text to the prompt.</p>
-    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.218</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
+    <p>Native Prep needs <strong>Control 0.5.376 and server 6.99.20 or newer</strong>; the current matched server is <strong>7.0.219</strong>. Without the required server capability, COS keeps the existing Ask path.</p>
   </div>
 
   <div class="sub" id="view-memories">
@@ -1280,7 +1282,7 @@ p a.btn,.lead a.btn{text-decoration:none}
     <h2 id="worker-heading"><span class="num">8A.</span> Background Worker</h2>
     <p class="ch-sub">Start on your Mac. Check the result from your phone.</p>
     <p class="lead">Manage a Mac task in <strong>Sessions, Workers</strong>. Your request, steps, questions and answer stay together. You can leave the view and return while the task runs.</p>
-    <p class="note"><strong>Install on the Mac first.</strong> Control 0.5.516 offers Background Worker 1.0.9 as a separate, optional download on compatible Macs. <a href="#worker-help">What to do if Install is missing</a>.</p>
+    <p class="note"><strong>Install on the Mac first.</strong> Control 0.5.517 offers Background Worker 1.0.9 as a separate, optional download on compatible Macs. <a href="#worker-help">What to do if Install is missing</a>.</p>
     <p class="worker-links"><a href="#worker-setup">First task</a><a href="#worker-steer">Steer or stop</a><a href="#worker-voice">Voice</a><a href="#worker-phone">iPhone setup</a><a href="#worker-replay">Replay</a><a href="#worker-examples">Examples</a><a href="#worker-help">Fix a problem</a></p>
   </div>
 
@@ -1512,8 +1514,8 @@ p a.btn,.lead a.btn{text-decoration:none}
   </div>
   <div class="sub" id="server-updates">
     <h3>Updating the server</h3>
-    <p><strong>Before the update to 7.0.218:</strong> stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</p>
-    <p><strong>Update Server</strong> downloads the new release and verifies it, stages it as a new generation and switches to it. It then waits for health and a real query on at least one installed AI provider. If that proof fails, it restores the previous generation and tells you. Update Server will not move a Mac backward: if this Mac already runs a newer server than the latest release, it stops before anything is staged and says so. If Update Server still says that 7.0.204 is up to date, the new server is not out yet. Try again a little later. <strong>Roll back server</strong>, in Settings, System and updates, Advanced, goes back to a retained earlier generation (up to two are kept) and verifies it. In Settings it asks first. If you go back to server 7.0.198 or earlier, your choice for naming voices no longer applies, and new glasses recordings use Standard again.</p>
+    <p><strong>Before the update to 7.0.219:</strong> stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</p>
+    <p><strong>Update Server</strong> downloads the new release and verifies it, stages it as a new generation and switches to it. It then waits for health and a real query on at least one installed AI provider. If that proof fails, it restores the previous generation and tells you. Update Server will not move a Mac backward: if this Mac already runs a newer server than the latest release, it stops before anything is staged and says so. If Update Server still says that 7.0.218 is up to date, the new server is not out yet. Try again a little later. <strong>Roll back server</strong>, in Settings, System and updates, Advanced, goes back to a retained earlier generation (up to two are kept) and verifies it. In Settings it asks first. If you go back to server 7.0.198 or earlier, your choice for naming voices no longer applies, and new glasses recordings use Standard again. If you chose Opus or Fable for Hey Even and go back to server 7.0.218 or earlier, Haiku answers until you choose Sonnet or Haiku.</p>
   </div>
 </section>
 
@@ -1643,6 +1645,15 @@ p a.btn,.lead a.btn{text-decoration:none}
     <p class="ch-sub">Recent COS Control releases, newest first.</p>
     <p class="lead">Each release also opens in What's New inside the app. The full history is in the COS Control changelog.</p>
   </div>
+    <section class="note" id="release-517"><h3>Control 0.5.517 / server 7.0.219</h3>
+    <p><strong>Before you update.</strong> Stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. If your Even address names Codex, Cursor or Ollama, Hey Even stops answering on it after this update and asks you to change the model there. Name a Claude model instead.</p>
+    <p><strong>The model that answers Hey Even.</strong> With server 7.0.219, choose Claude Opus or Claude Fable beside Sonnet and Haiku, in Settings, Glasses, phone and web, here and on Control Web. The model you use now stays until you choose another. Under the list COS says how long the chosen one usually takes on your Mac. When the chosen model cannot answer, for example because it is used up on your Claude plan, COS says why and names the one that answers instead.</p>
+    <p><strong>Not yet with Hey Even.</strong> Codex, Cursor and Ollama are in the list, but are not offered for Hey Even yet, in Settings or in the Even address.</p>
+    <p><strong>More to ask.</strong> With server 7.0.219, ask Hey Even &ldquo;How is my print doing?&rdquo; when a program on your Mac writes your 3D printer&rsquo;s state into the COS data folder. COS only reads it. <a href="/docs/#hey-even-can">What you can ask</a>.</p>
+    <p><strong>After a start.</strong> With server 7.0.219, COS no longer stands still for some seconds after it starts on a Mac with many saved meetings. Retry on a meeting works on that meeting only.</p>
+    <p><strong>Coordination.</strong> With server 7.0.219, a piece of work you named shows its name in Work on Control Web.</p>
+    <p><strong>Windows.</strong> COS on Windows is in early testing and stays on server 7.0.207 for now. The <a href="/control/#windows-access">Windows guide</a> installs that version.</p>
+    </section>
     <section class="note" id="release-516"><h3>Control 0.5.516 / server 7.0.218</h3>
     <p><strong>Before you update.</strong> Stop any recording and wait until it shows as saved. Update COS Control first, then the server. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working.</p>
     <p><strong>Permissions on your phone.</strong> With server 7.0.218, Control Web can show a permission that a Claude session on your Mac asks for, while the Mac still asks. Allow and Deny each take a second tap. If a request is too long to show or hides a password, you can only deny it there. Open Control Web on your phone once. For requests that come while you use the Mac, choose <strong>Reinstall hooks</strong> on Sessions; COS Control reminds you until you do. Every device signed in to Control Web can answer, so keep sign-in links private. To go back to showing them only when nobody is at the Mac, set <code>COS_APPROVAL_BESIDE_MAC=0</code> for the server.</p>

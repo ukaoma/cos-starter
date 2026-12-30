@@ -2,17 +2,25 @@
   "schemaVersion": 1,
   "channels": {
     "stable": {
-      "version": "0.5.516",
-      "build": 571,
-      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.516/COS-Control-macOS-arm64-0.5.516.zip",
-      "sha256": "465d4ca0fd0b5d784677824eb9904b0d93d1a19edc6f32c7037adfc252c35dc0",
+      "version": "0.5.517",
+      "build": 572,
+      "url": "https://github.com/ukaoma/cos-starter/releases/download/control-v0.5.517/COS-Control-macOS-arm64-0.5.517.zip",
+      "sha256": "43650be71c125c21313550ae86589ebd814feab6bbcbc8922195a149cd84a29e",
       "minMacOS": "14.0",
-      "serverTarget": "7.0.218",
-      "publishedAt": "2026-12-29T02:03:08Z",
-      "notes": "Update COS Control first, then the server to 7.0.218. If you have a version before 0.5.504, stop any recording and wait until it shows as saved, and finish uploads and running jobs. From 0.5.504 on, COS Control holds the update by itself while they run. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. New: answer a permission from your phone while the Mac still asks, a message is not sent twice when COS cannot tell whether it arrived, Hey Even can use your home city, and Usage has list prices for three newer models. Plus everything in 0.5.504.",
+      "serverTarget": "7.0.219",
+      "publishedAt": "2026-12-30T21:10:29Z",
+      "notes": "Update COS Control first, then the server to 7.0.219. If you have a version before 0.5.504, stop any recording and wait until it shows as saved, and finish uploads and running jobs. From 0.5.504 on, COS Control holds the update by itself while they run. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. New: Claude Opus and Claude Fable can answer Hey Even, and COS answers sooner after it starts when you have many saved meetings. Plus everything in 0.5.516.",
       "whatsNew": {
-        "summary": "Update COS Control first, then the server to 7.0.218. If you have a version before 0.5.504, stop any recording and wait until it shows as saved, and finish uploads and running jobs. From 0.5.504 on, COS Control holds the update by itself while they run. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. New: answer a permission from your phone while the Mac still asks, a message is not sent twice when COS cannot tell whether it arrived, Hey Even can use your home city, and Usage has list prices for three newer models. Plus everything in 0.5.504.",
+        "summary": "Update COS Control first, then the server to 7.0.219. If you have a version before 0.5.504, stop any recording and wait until it shows as saved, and finish uploads and running jobs. From 0.5.504 on, COS Control holds the update by itself while they run. Where Phone approvals is on, an older COS Control cannot approve a new phone with this server. Phones you already approved keep working. New: Claude Opus and Claude Fable can answer Hey Even, and COS answers sooner after it starts when you have many saved meetings. Plus everything in 0.5.516.",
         "sections": [
+          {
+            "title": "0.5.517",
+            "items": [
+              "With server 7.0.219, you can choose which model answers Hey Even here too, in Settings, Glasses, phone and web. Claude Opus and Claude Fable are new beside Sonnet and Haiku, on Control Web as well. The model you use now stays until you choose another. Under the list COS says how long the chosen one usually takes on your Mac.",
+              "Codex, Cursor and Ollama are in that list too, but cannot be chosen for Hey Even yet. When the model you chose cannot answer, for example because it is used up on your Claude plan, COS says why and names the one that answers instead.",
+              "With server 7.0.219, COS no longer stands still for some seconds after it starts on a Mac with many saved meetings. On Control Web, Work > Coordination shows the name of a work that you named."
+            ]
+          },
           {
             "title": "0.5.516",
             "items": [
